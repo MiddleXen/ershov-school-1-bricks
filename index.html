@@ -147,6 +147,59 @@
     color: #ffd5b5;
   }
 
+  /* Variant page switcher (Flat vs On-Edge) */
+  .variant-switch {
+    display: inline-flex;
+    background: #0c121a;
+    border: 1px solid var(--border-bright);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .variant-switch a.v-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .variant-switch a.v-link small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--text-dim);
+    font-family: var(--mono);
+  }
+
+  .variant-switch a.v-link .v-icon {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  .variant-switch a.v-link:hover {
+    background: var(--bg-elev);
+    color: var(--text);
+  }
+
+  .variant-switch a.v-link.active {
+    background: linear-gradient(135deg, rgba(229, 138, 72, 0.22), rgba(229, 138, 72, 0.10));
+    border-color: var(--accent);
+    color: #ffe2c9;
+  }
+
+  .variant-switch a.v-link.active small {
+    color: #f6b98b;
+  }
+
   /* ==================== MAIN LAYOUT ==================== */
   main {
     max-width: 1720px;
@@ -695,9 +748,20 @@
       </div>
     </div>
 
+    <div class="variant-switch" aria-label="Вариант кладки кирпича">
+      <a href="./index.html" class="v-link active" title="Классическая кладка плашмя (высота ряда 4 мм)">
+        <span class="v-icon">▬</span>
+        <span>Плашмя<small>17 рядов · 7.1 см</small></span>
+      </a>
+      <a href="./vertical.html" class="v-link" title="Вертикальная кладка на ребро (высота ряда 7.5 мм + фундамент плашмя)">
+        <span class="v-icon">▮</span>
+        <span>На ребро<small>14 рядов · 10.1 см</small></span>
+      </a>
+    </div>
+
     <div class="kpi-strip">
-      <div class="kpi-pill accent"><span class="k">Масштаб:</span> <strong id="kpi-scale">1:119</strong></div>
-      <div class="kpi-pill"><span class="k">Габарит:</span> <strong id="kpi-dims">52.6 × 19.5 × 7.6 см</strong></div>
+      <div class="kpi-pill accent"><span class="k">Масштаб:</span> <strong id="kpi-scale">1:122</strong></div>
+      <div class="kpi-pill"><span class="k">Габарит:</span> <strong id="kpi-dims">51.1 × 18.9 × 7.1 см</strong></div>
       <div class="kpi-pill"><span class="k">Кирпичей:</span> <strong id="kpi-bricks">1 313 шт</strong></div>
       <div class="kpi-pill green"><span class="k">Прогресс:</span> <strong id="kpi-progress">0 / 17</strong></div>
     </div>
@@ -757,9 +821,9 @@
             <button data-color="real">Реалистичный гипс</button>
           </div>
 
-          <div class="seg-group" id="seg-seam" title="Расчёт габаритов под выбранный клей">
-            <button class="active" data-seam="mortar">Шов 1 мм (раствор)</button>
-            <button data-seam="pva">Шов 0.5 мм (ПВА)</button>
+          <div class="seg-group" id="seg-seam" title="Расчёт габаритов под выбранный клей (по умолчанию ПВА Столяр)">
+            <button class="active" data-seam="pva">ПВА Столяр (~0.5 мм)</button>
+            <button data-seam="mortar">Раствор (1 мм)</button>
           </div>
         </div>
       </div>
@@ -1099,7 +1163,7 @@
     ghostPrev2D: true,
     viewMode: "cum",       // 'cum' | 'single' | 'xray'
     colorMode: "scheme",   // 'scheme' | 'real'
-    seamMode: "mortar",    // 'mortar' | 'pva'
+    seamMode: "pva",       // 'pva' (ПВА Столяр по умолчанию) | 'mortar'
     selectedWall: null,    // wall id highlight or null
     hoveredBrickIdx: -1,
     playing: false,
@@ -1373,7 +1437,8 @@
 
   function setCameraPreset(preset) {
     if (!webglOK) return;
-    const ty = (state.course * 4.5) * 0.45;
+    const pitch = (state.seamMode === "mortar") ? 4.5 : 4.2;
+    const ty = (state.course * pitch) * 0.45;
     controls.target.set(0, ty, 0);
     if (preset === "iso")   camera.position.set(-395, 315, 420);
     if (preset === "west")  camera.position.set(-540, 120, 0);
