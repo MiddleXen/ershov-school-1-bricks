@@ -17,9 +17,8 @@ FLAT-LAID FOUNDATION ("плашмя") + ON-EDGE WALLS ("на ребро") engine
   * 1 BTI grid unit (1.00 m real) = 4Q = 16.60 mm -> TRUE ISOTROPIC SCALE ~1:61 (X, Y, AND Z!)
   * Same physical cut lengths for BOTH flat foundation and on-edge walls:
     F = 16.00 mm (4Q), T = 11.85 mm (3Q), H = 7.70 mm (2Q)!
-  * Window rough masonry opening = 6Q + 0.60 = 25.50 mm wide x 5 on-edge courses = 38.75 mm tall
-  * With 3.0 mm projecting PVC/gypsum windowsill (подоконник) -> EXACT 25.5 x 35.5 mm clear pocket
-    (+0.5 mm slip-fit glue clearance around 25.0 x 35.0 mm windows!).
+  * Window masonry opening = 6Q + 0.60 = 25.50 mm wide x 5 on-edge courses = 38.75 mm tall
+    (clean bare masonry pocket with zero windowsills — fits 25.0 x 35.0 mm windows with full headroom!).
 - Structural reinforcement with Ø1.0 mm annealed copper wire (медная проволока Ø1 мм):
   * 4 continuous TWIN-RAIL horizontal armopoyas / lintel belts (top of Courses 4, 10, 12, 18)
     with two parallel Ø1.0 mm copper wires spaced 2.0 mm apart inside the 4.0 mm wall width
@@ -49,21 +48,17 @@ WIRE_DIAM = 1.00                  # Ø1.0 mm annealed copper wire (twin parallel
 WIRE_BED_GAP = 1.25               # 1.00 mm copper wire + 0.25 mm PVA+gypsum paste bed
 WIRE_BELT_EXTRA = WIRE_BED_GAP - JOINT_V  # +1.00 mm extra height at each wire belt
 
-SILL_THICKNESS = 3.00             # 3.0 mm projecting PVC/gypsum windowsill (reduces 38.75 -> 35.50 mm net!)
-SILL_OVERHANG_OUT = 1.50          # 1.5 mm exterior windowsill drip projection
-SILL_OVERHANG_IN = 0.50           # 0.5 mm interior sill ledge
-
 FOUNDATION_LEDGE = (BRICK_W - BRICK_H) / 2.0  # 1.75 mm symmetrical ledge (outward plinth + inward shelf!)
 
 # Course schedule (20 courses total = 4 flat plinth + 16 on-edge walls -> 144.75 mm = 14.5 cm -> 1:60.8!)
 NUM_FOUNDATION_COURSES = 4        # Courses 1-4: flat-laid ("плашмя") 7.5 mm wide foundation (16.75 mm tall)
-C_1F_SILL = NUM_FOUNDATION_COURSES + 1        # 5  (1F sill + 1F doors open)
-C_1F_WIN_START = C_1F_SILL + 1                # 6  (1F windows start + 3 mm sills)
+C_1F_SILL = NUM_FOUNDATION_COURSES + 1        # 5  (1F base wall row + 1F doors open)
+C_1F_WIN_START = C_1F_SILL + 1                # 6  (1F windows start)
 C_1F_WIN_END = C_1F_WIN_START + 4             # 10 (1F windows & doors end; Belt #2 on top)
 C_1F_LINTEL = C_1F_WIN_END + 1                # 11 (1F lintels on Belt #2)
 C_INTERFLOOR = C_1F_LINTEL + 1                # 12 (Inter-floor belt; Belt #3 on top)
-C_2F_SILL = C_INTERFLOOR + 1                  # 13 (2F sill + 2F interior doors open)
-C_2F_WIN_START = C_2F_SILL + 1                # 14 (2F windows start + 3 mm sills)
+C_2F_SILL = C_INTERFLOOR + 1                  # 13 (2F base wall row + 2F interior doors open)
+C_2F_WIN_START = C_2F_SILL + 1                # 14 (2F windows start)
 C_2F_WIN_END = C_2F_WIN_START + 4             # 18 (2F windows & interior doors end; Belt #4 on top)
 C_2F_LINTEL = C_2F_WIN_END + 1                # 19 (2F lintels on Belt #4)
 C_CORNICE = C_2F_LINTEL + 1                   # 20 (Top cornice belt under roof)
@@ -521,24 +516,19 @@ def generate_copper_wire_belts():
     return wires
 
 
-def generate_windowsills_and_frames():
+def generate_window_frames():
     """
-    Generate:
-    1. 3.0 mm projecting architectural windowsills (подоконники) sitting on Courses 5 & 13
-       inside every window opening (94 windows total on Liter A), turning the 38.75 mm 5-course
-       rough opening into an EXACT 35.50 x 25.50 mm net pocket for 3.5 x 2.5 cm windows!
-    2. Exact 25.0 x 35.0 x 3.0 mm preview window frame boxes (toggleable in 3D viewer to prove fit!).
+    Generate exact 25.0 x 35.0 x 3.0 mm preview window frame boxes (toggleable in 3D viewer to prove fit
+    inside the clean 25.50 x 38.75 mm bare masonry openings, without any windowsills).
     """
-    sills = []
     frames = []
     clear_open_w = round(6 * Q_UNIT + JOINT_H, 3)  # 25.50 mm
 
     for floor_idx, open_start_c in ((1, C_1F_WIN_START), (2, C_2F_WIN_START)):
-        z_sill_base = course_top_h(open_start_c - 1)         # top of sill course (25.50 / 89.50 mm)
-        z_frame_base = z_sill_base + SILL_THICKNESS + 0.25   # 28.75 / 92.75 mm (+0.25 mm glue)
+        z_frame_base = course_top_h(open_start_c - 1) + 0.25  # directly on bottom brick course (+0.25 mm glue)
 
         for w in LITER_A_WALLS:
-            wid, _, d, fix_g, _, _, out_n, w1, _, w2, _ = w
+            wid, _, d, fix_g, _, _, _, w1, _, w2, _ = w
             wins = w1 if floor_idx == 1 else w2
             c_fix = grid_center(fix_g)
             wall_min = c_fix - BRICK_H / 2.0
@@ -546,16 +536,6 @@ def generate_windowsills_and_frames():
                 oa, ob = opening_q_span(k)
                 open_start_mm = onedge_q_to_mm(oa) - JOINT_H
                 if d == "H":
-                    if out_n[1] < 0:
-                        sy0 = wall_min - SILL_OVERHANG_OUT
-                    else:
-                        sy0 = wall_min - SILL_OVERHANG_IN
-                    sdy = BRICK_H + SILL_OVERHANG_OUT + SILL_OVERHANG_IN  # 6.0 mm
-                    sills.append({
-                        "c": open_start_c, "floor": floor_idx, "wall": wid, "k": k,
-                        "x0": round(open_start_mm + 0.1, 3), "y0": round(sy0, 3), "z0": round(z_sill_base + 0.05, 3),
-                        "dx": round(clear_open_w - 0.2, 3), "dy": round(sdy, 3), "dz": round(SILL_THICKNESS - 0.05, 3),
-                    })
                     frames.append({
                         "c": open_start_c, "floor": floor_idx, "wall": wid, "k": k,
                         "x0": round(open_start_mm + (clear_open_w - 25.0) / 2.0, 3),
@@ -564,16 +544,6 @@ def generate_windowsills_and_frames():
                         "dx": 25.0, "dy": 3.0, "dz": 35.0,
                     })
                 else:
-                    if out_n[0] < 0:
-                        sx0 = wall_min - SILL_OVERHANG_OUT
-                    else:
-                        sx0 = wall_min - SILL_OVERHANG_IN
-                    sdx = BRICK_H + SILL_OVERHANG_OUT + SILL_OVERHANG_IN  # 6.0 mm
-                    sills.append({
-                        "c": open_start_c, "floor": floor_idx, "wall": wid, "k": k,
-                        "x0": round(sx0, 3), "y0": round(open_start_mm + 0.1, 3), "z0": round(z_sill_base + 0.05, 3),
-                        "dx": round(sdx, 3), "dy": round(clear_open_w - 0.2, 3), "dz": round(SILL_THICKNESS - 0.05, 3),
-                    })
                     frames.append({
                         "c": open_start_c, "floor": floor_idx, "wall": wid, "k": k,
                         "x0": round(wall_min + 0.5, 3),
@@ -582,10 +552,10 @@ def generate_windowsills_and_frames():
                         "dx": 3.0, "dy": 25.0, "dz": 35.0,
                     })
 
-    return sills, frames
+    return frames
 
 
-def validate_physics(bricks, wires, sills, frames):
+def validate_physics(bricks, wires, frames):
     """8-suite strict physical & architectural verification."""
     by_course = defaultdict(list)
     for b in bricks:
@@ -756,22 +726,22 @@ def validate_physics(bricks, wires, sills, frames):
                             f"ALIGNED VERTICAL JOINTS {wid} c={c1}->{c2}: {p1:.2f} vs {p2:.2f} (dist={dist:.2f}mm)"
                         )
 
-    # Suite 6: Exact 35.0 x 25.0 mm window frame fit inside EVERY one of the 94 openings (ZERO brick/wire/sill clash!)
+    # Suite 6: Exact 35.0 x 25.0 mm window frame fit inside EVERY one of the 94 bare openings (ZERO brick/wire clash!)
     for fr in frames:
         fc_start = C_1F_WIN_START if fr["floor"] == 1 else C_2F_WIN_START
         fc_end = C_1F_WIN_END if fr["floor"] == 1 else C_2F_WIN_END
-        sill_top = course_top_h(fc_start - 1) + SILL_THICKNESS
+        open_bot = course_top_h(fc_start - 1)
         belt_bot = belt_z_center(fc_end) - WIRE_DIAM / 2.0
-        if fr["z0"] < sill_top - 1e-6 or fr["z0"] + fr["dz"] > belt_bot + 1e-6:
+        if fr["z0"] < open_bot - 1e-6 or fr["z0"] + fr["dz"] > belt_bot + 1e-6:
             errors.append(
                 f"WINDOW HEIGHT CLASH {fr['wall']} f={fr['floor']} k={fr['k']}: "
-                f"frame [{fr['z0']}..{fr['z0']+fr['dz']}] vs clear [{sill_top}..{belt_bot}]"
+                f"frame [{fr['z0']}..{fr['z0']+fr['dz']}] vs clear [{open_bot}..{belt_bot}]"
             )
         # Also verify tight PVA mode clearance >= 35.0 mm
-        sill_top_tight = course_top_h(fc_start - 1, 4.15, 7.65, 0.95) + SILL_THICKNESS
+        open_bot_tight = course_top_h(fc_start - 1, 4.15, 7.65, 0.95)
         belt_bot_tight = belt_z_center(fc_end, 4.15, 7.65, 0.95, 0.15) - WIRE_DIAM / 2.0
-        if belt_bot_tight - sill_top_tight < 35.0 + 0.15:
-            errors.append(f"TIGHT-MODE WINDOW CLEARANCE TOO SMALL f={fr['floor']}: {belt_bot_tight - sill_top_tight:.2f} mm")
+        if belt_bot_tight - open_bot_tight < 35.0 + 0.15:
+            errors.append(f"TIGHT-MODE WINDOW CLEARANCE TOO SMALL f={fr['floor']}: {belt_bot_tight - open_bot_tight:.2f} mm")
         for c in range(fc_start, fc_end + 1):
             for b in by_course[c]:
                 if b["wall"] != fr["wall"]:
@@ -834,7 +804,7 @@ def validate_physics(bricks, wires, sills, frames):
             errors.append(f"BELT #1 WIRE TOO CLOSE TO PLINTH EDGE {wr['wall']}: offset={abs(coord-c_fix):.2f} mm")
 
     # Check tight PVA mode (xy_scale=0.992, pitch_flat=4.15, pitch_vert=7.65, joint_v=0.15, wire_extra=0.95)
-    # has ZERO brick-brick, sill-brick, and frame-brick 3D collisions!
+    # has ZERO brick-brick and frame-brick 3D collisions!
     ext_all = [b for b in bricks if b["part"] in ("foundation", "main")]
     cx_mid = max(b["x0"] + b["dx"] for b in ext_all) * 0.5
     cy_mid = max(b["y0"] + b["dy"] for b in ext_all) * 0.5
@@ -857,23 +827,10 @@ def validate_physics(bricks, wires, sills, frames):
                 b = tboxes[j]
                 if min(a[3], b[3]) - max(a[0], b[0]) > 1e-6 and min(a[4], b[4]) - max(a[1], b[1]) > 1e-6:
                     errors.append(f"TIGHT-MODE BRICK COLLISION c={c}: {blist[i]['wall']} vs {blist[j]['wall']}")
-    for s in sills:
-        sx_c = (s["x0"] + s["dx"] * 0.5 - cx_mid) * tight_xy + cx_mid
-        sy_c = (s["y0"] + s["dy"] * 0.5 - cy_mid) * tight_xy + cy_mid
-        sdx = s["dx"] * tight_xy if s["dx"] > s["dy"] else s["dx"]
-        sdy = s["dy"] * tight_xy if s["dy"] > s["dx"] else s["dy"]
-        sz0 = course_top_h(s["c"] - 1, 4.15, 7.65, 0.95) + 0.05
-        sb = (sx_c - sdx * 0.5, sy_c - sdy * 0.5, sz0, sx_c + sdx * 0.5, sy_c + sdy * 0.5, sz0 + s["dz"])
-        for c in (s["c"] - 1, s["c"], s["c"] + 1):
-            for idx_b, bb in enumerate(tight_boxes_by_c.get(c, ())):
-                if (min(sb[3], bb[3]) - max(sb[0], bb[0]) > 1e-4
-                        and min(sb[4], bb[4]) - max(sb[1], bb[1]) > 1e-4
-                        and min(sb[5], bb[5]) - max(sb[2], bb[2]) > 1e-4):
-                    errors.append(f"TIGHT-MODE SILL COLLISION {s['wall']} c={s['c']} vs {by_course[c][idx_b]['wall']} c={c}")
     for fr in frames:
         fx_c = (fr["x0"] + fr["dx"] * 0.5 - cx_mid) * tight_xy + cx_mid
         fy_c = (fr["y0"] + fr["dy"] * 0.5 - cy_mid) * tight_xy + cy_mid
-        fz0 = course_top_h(fr["c"] - 1, 4.15, 7.65, 0.95) + SILL_THICKNESS + 0.15
+        fz0 = course_top_h(fr["c"] - 1, 4.15, 7.65, 0.95) + 0.15
         fb = (fx_c - fr["dx"] * 0.5, fy_c - fr["dy"] * 0.5, fz0, fx_c + fr["dx"] * 0.5, fy_c + fr["dy"] * 0.5, fz0 + fr["dz"])
         for c in range(fr["c"], fr["c"] + 5):
             for idx_b, bb in enumerate(tight_boxes_by_c.get(c, ())):
@@ -884,15 +841,7 @@ def validate_physics(bricks, wires, sills, frames):
                         and min(fb[5], bb[5]) - max(fb[2], bb[2]) > 1e-4):
                     errors.append(f"TIGHT-MODE FRAME COLLISION {fr['wall']} c={c} k={fr['k']}")
 
-    # Suite 8: Exact BTI opening counts & zero sill-brick 3D collisions
-    for s in sills:
-        for b in bricks:
-            ox = min(s["x0"] + s["dx"], b["x0"] + b["dx"]) - max(s["x0"], b["x0"])
-            oy = min(s["y0"] + s["dy"], b["y0"] + b["dy"]) - max(s["y0"], b["y0"])
-            oz = min(s["z0"] + s["dz"], b["z0"] + b["dz"]) - max(s["z0"], b["z0"])
-            if ox > 1e-4 and oy > 1e-4 and oz > 1e-4:
-                errors.append(f"SILL-BRICK COLLISION {s['wall']} f={s['floor']} vs c={b['c']} {b['wall']}")
-
+    # Suite 8: Exact BTI opening counts
     w_map = {w[0]: w for w in LITER_A_WALLS}
     assert len(w_map["W1"][7]) == 4 and len(w_map["W1"][8]) == 0 and len(w_map["W1"][9]) == 4 and len(w_map["W1"][10]) == 0
     assert len(w_map["W9"][7]) == 14 and len(w_map["W9"][9]) == 15
@@ -902,11 +851,10 @@ def validate_physics(bricks, wires, sills, frames):
     assert len(w_map["W10"][7]) == 6 and len(w_map["W11"][7]) == 6
     assert len(w_map["W12"][7]) == 4 and len(w_map["W12"][8]) == 1 and len(w_map["W12"][9]) == 5
     assert len(w_map["W2"][7]) == 4 and len(w_map["W2"][8]) == 1 and len(w_map["W2"][9]) == 5
-    assert len(sills) == 94 and len(frames) == 94
+    assert len(frames) == 94
 
     clear_open_w = round(6 * Q_UNIT + JOINT_H, 2)
-    rough_open_h = round(5 * PITCH_VERT, 2)
-    net_open_h = round(rough_open_h - SILL_THICKNESS - 0.25, 2)
+    clear_open_h = round(5 * PITCH_VERT, 2)
 
     return errors, {
         "min_support_pct": round(min_support_ratio * 100.0, 1),
@@ -914,15 +862,14 @@ def validate_physics(bricks, wires, sills, frames):
         "min_joint_stagger_mm": round(min_joint_stagger, 3),
         "lintel_bricks_wire_verified": lintel_wire_verified,
         "window_clear_w_mm": clear_open_w,
-        "window_rough_h_mm": rough_open_h,
-        "window_net_h_mm": net_open_h,
+        "window_clear_h_mm": clear_open_h,
         "windows_verified": len(frames),
         "foundation_height_mm": round(course_top_h(NUM_FOUNDATION_COURSES), 2),
         "foundation_ledge_mm": round(FOUNDATION_LEDGE, 2),
     }
 
 
-def summarize(bricks, wires, sills):
+def summarize(bricks, wires):
     stats = {}
     for p in ("foundation", "main", "interior"):
         pb = [b for b in bricks if b["part"] == p]
@@ -969,15 +916,11 @@ def summarize(bricks, wires, sills):
         "interior_net_m": wire_int_m,
         "all_with_15pct_m": math.ceil((wire_main_m + wire_int_m) * 1.15),
     }
-    stats["windowsills"] = {
-        "count": len(sills),
-        "size_mm": "25.5 x 6.0 x 3.0",
-    }
     return stats
 
 
-def export_obj(bricks, wires, sills, model_dims, out_path):
-    """Export 3D brick-by-brick + copper wire belts + windowsills OBJ model in millimeters (Y-up)."""
+def export_obj(bricks, wires, model_dims, out_path):
+    """Export 3D brick-by-brick + copper wire belts OBJ model in millimeters (Y-up)."""
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("# Historic School No. 1, Ershov (1939) — Flat-Laid Foundation + On-Edge Walls Gypsum Brick Shell\n")
         f.write(
@@ -989,7 +932,7 @@ def export_obj(bricks, wires, sills, model_dims, out_path):
         )
         f.write(
             f"# Walls: Courses {NUM_FOUNDATION_COURSES+1}-{NUM_COURSES} ON-EDGE (4.0 mm wide x 7.5 mm tall) | "
-            f"Windows: 25.5 x 35.5 mm clear + 3.0 mm sills + 4 twin Ø1mm copper wire belts\n"
+            f"Windows: 25.5 x 38.75 mm clean openings + 4 twin Ø1mm copper wire belts\n"
         )
         v_idx = 1
 
@@ -1033,14 +976,6 @@ def export_obj(bricks, wires, sills, model_dims, out_path):
                 wx0, wx1 = min(w["x0"], w["x1"]), max(w["x0"], w["x1"])
                 wy0, wy1 = min(w["y0"], w["y1"]), max(w["y0"], w["y1"])
                 write_box(wx0 - r, w["z"] - r, wy0 - r, wx1 + r, w["z"] + r, wy1 + r)
-
-        # Export 3.0 mm windowsills
-        f.write("\ng windowsills_3mm\n")
-        for s in sills:
-            write_box(
-                s["x0"], s["z0"], s["y0"],
-                s["x0"] + s["dx"], s["z0"] + s["dz"], s["y0"] + s["dy"]
-            )
 
 
 def export_1to1_a4_pdf(bricks, stats, model_dims, out_path):
@@ -1250,9 +1185,9 @@ def export_1to1_a4_pdf(bricks, stats, model_dims, out_path):
 def main():
     bricks = generate_all_bricks()
     wires = generate_copper_wire_belts()
-    sills, frames = generate_windowsills_and_frames()
-    errors, metrics = validate_physics(bricks, wires, sills, frames)
-    stats = summarize(bricks, wires, sills)
+    frames = generate_window_frames()
+    errors, metrics = validate_physics(bricks, wires, frames)
+    stats = summarize(bricks, wires)
 
     print("=== FLAT FOUNDATION (4 COURSES) + ON-EDGE WALLS (16 COURSES) VALIDATION RESULT ===")
     if errors:
@@ -1269,7 +1204,7 @@ def main():
             f"min joint stagger = {metrics['min_joint_stagger_mm']} mm across all {NUM_COURSES-1} transitions & 16 walls, "
             f"{metrics['lintel_bricks_wire_verified']} lintel bricks verified on twin Ø1mm copper wires, "
             f"12/12 corners locked, alternating & flat-corner bonded (>=3mm lap), "
-            f"all {metrics['windows_verified']}/94 windows verified ({metrics['window_clear_w_mm']} x {metrics['window_net_h_mm']} mm for 25x35 mm frames)!"
+            f"all {metrics['windows_verified']}/94 windows verified ({metrics['window_clear_w_mm']} x {metrics['window_clear_h_mm']} mm clean openings for 25x35 mm frames)!"
         )
 
     print("\n=== BILL OF MATERIALS (FLAT FOUNDATION + ON-EDGE WALLS, SCALE 1:61) ===")
@@ -1285,7 +1220,6 @@ def main():
         f"Liter A = {cw['main_net_m']} m (+15% = {cw['main_with_15pct_m']} m) | "
         f"with interior = {cw['all_with_15pct_m']} m"
     )
-    print(f"  windowsills       : {stats['windowsills']['count']} pcs ({stats['windowsills']['size_mm']} mm)")
 
     out_dir = os.path.dirname(os.path.abspath(__file__))
 
@@ -1313,10 +1247,6 @@ def main():
     ]
 
     # Format: [c, floor, wall_id, x0, y0, z0, dx, dy, dz]
-    compact_sills = [
-        [s["c"], s["floor"], s["wall"], s["x0"], s["y0"], s["z0"], s["dx"], s["dy"], s["dz"]]
-        for s in sills
-    ]
     compact_frames = [
         [fr["c"], fr["floor"], fr["wall"], fr["x0"], fr["y0"], fr["z0"], fr["dx"], fr["dy"], fr["dz"]]
         for fr in frames
@@ -1368,12 +1298,12 @@ def main():
         {"c": 4, "flat": True, "belt_after": True, "stage": "Верх фундамента 4/4 + МЕДЬ #1",
          "title": "Ряд 4 — Верх плоского фундамента (16.8 мм ≈ 1.0 м в реале) + 🟠 АРМОПОЯС №1 (медь Ø1 мм)",
          "desc": "Завершаем монолитный 4-рядный фундамент плашмя (ширина 7.5 мм, высота 16.75 мм — идеальная пропорция 1-метрового цоколя в масштабе 1:61!). Дайте ПВА схватиться 20 мин, затем строго по центру 7.5-мм цоколя уложите 🟠 АРМОПОЯС №1 из ДВУХ параллельных жил медной проволоки Ø1 мм (на расстоянии 2 мм друг от друга) в пасту ПВА+гипс — на широкой 7.5-мм полке делать это максимально удобно!"},
-        {"c": 5, "flat": False, "belt_after": False, "stage": "Подоконный ряд 1-го эт. (двери)",
+        {"c": 5, "flat": False, "belt_after": False, "stage": "Нижний ряд 1-го эт. (двери)",
          "title": "Ряд 5 — Переход на кладку НА РЕБРО (4.0 мм) + открытие 2 наружных дверей",
          "desc": "Ставим кирпичи НА РЕБРО (толщина стены 4.0 мм, высота 7.5 мм) строго по центру плоского фундамента поверх медного пояса №1! Снаружи по всему периметру образуется аккуратный классический цокольный уступ +1.75 мм (≈ 11 см в реале!), а внутри — такая же полка +1.75 мм! Открываются 2 наружные двери (главный южный вход W2 и вход спортзала W12) шириной 25.5 мм."},
-        {"c": 6, "flat": False, "belt_after": False, "stage": "Окна 1-го эт. (1/5) + Подоконники",
-         "title": "Ряд 6 — Старт окон 1-го этажа (1 из 5) + подоконники 3 мм под окна 3.5×2.5 см",
-         "desc": "Открываются все 45 окон 1-го этажа строго по БТИ! Ширина каждого проёма — ровно 25.5 мм (под ваши окна 2.5 см с зазором 0.25 мм на сторону). На дно каждого оконного проёма кладётся полоска-подоконник 25.5×6×3 мм из 3-мм ПВХ — она формирует чистую высоту проёма ровно 35.5 мм под ваши окна 3.5 см!"},
+        {"c": 6, "flat": False, "belt_after": False, "stage": "Окна 1-го эт. (1/5)",
+         "title": "Ряд 6 — Старт окон 1-го этажа (1 из 5, чистые проёмы под окна 3.5×2.5 см)",
+         "desc": "Открываются все 45 окон 1-го этажа строго по БТИ! Ширина каждого проёма — ровно 25.5 мм (под ваши окна 2.5 см с зазором 0.25 мм на сторону), полная высота 5 рядов на ребро — 38.8 мм (чистый проём без подоконников, ваши окна 3.5 см встают свободно с запасом по высоте)."},
         {"c": 7, "flat": False, "belt_after": False, "stage": "Окна 1-го эт. (2/5)",
          "title": "Ряд 7 — Простенки 1-го этажа (2 из 5, перевязка швов)",
          "desc": "Поднимаем простенки 1-го этажа на ребро со строгим смещением всех вертикальных швов минимум на 4.15 мм. Вставляйте временный шаблон-калибр шириной ровно 25.5 мм в проёмы при склейке!"},
@@ -1385,19 +1315,19 @@ def main():
          "desc": "Четвёртый ряд окон 1-го этажа (высота 56.5 мм). Следите, чтобы узкие простенки-половинки (7.7 мм) между тройными классными окнами стояли строго вертикально."},
         {"c": 10, "flat": False, "belt_after": True, "stage": "Окна 1-го эт. (5/5) + МЕДЬ #2!",
          "title": "Ряд 10 — Верх окон 1-го эт. (5 из 5) + 🟠 АРМОПОЯС-ПЕРЕМЫЧКА №2 (ОБЯЗАТЕЛЬНО!)",
-         "desc": "Завершаем 5-й ряд проёмов 1-го этажа (черновой проём 38.75 мм, чистый с подоконником 3 мм — ровно 35.5×25.5 мм под окна 3.5×2.5 см!). Дайте ПВА схватиться 20–30 мин, затем уложите по всему периметру 🟠 АРМОПОЯС №2: ДВЕ параллельные медные проволоки Ø1 мм с загибом 90° на всех 12 углах! Именно медь несёт кладку над 25.5-мм проёмами!"},
+         "desc": "Завершаем 5-й ряд проёмов 1-го этажа (чистый проём 25.5×38.8 мм под ваши окна 3.5×2.5 см!). Дайте ПВА схватиться 20–30 мин, затем уложите по всему периметру 🟠 АРМОПОЯС №2: ДВЕ параллельные медные проволоки Ø1 мм с загибом 90° на всех 12 углах! Именно медь несёт кладку над 25.5-мм проёмами!"},
         {"c": 11, "flat": False, "belt_after": False, "stage": "Перемычки 1-го эт. (на меди)",
          "title": "Ряд 11 — ПЕРЕМЫЧКИ 1-го этажа поверх двойной медной проволоки Ø1 мм",
          "desc": "Сплошной ряд кладки на ребро по всему периметру! Над всеми 47 проёмами (25.5 мм) кирпичи ложатся на две параллельные рельсы медной проволоки Ø1 мм с пастой ПВА+гипс — без провисания и без качания. Стыки специально разнесены вразбежку с краями простенков!"},
         {"c": 12, "flat": False, "belt_after": True, "stage": "Междуэтажный пояс + МЕДЬ #3",
          "title": "Ряд 12 — Междуэтажное перекрытие + 🟠 АРМОПОЯС №3 (жёсткость метровой стены)",
          "desc": "Сплошной обвязочный ряд между этажами (высота 80.8 мм). Поверх ряда укладываем 🟠 АРМОПОЯС №3 из двойной медной проволоки Ø1 мм — он намертво стягивает метровую 4-мм коробку на середине высоты перед началом 2-го этажа!"},
-        {"c": 13, "flat": False, "belt_after": False, "stage": "Подоконный ряд 2-го этажа",
-         "title": "Ряд 13 — Сплошной подоконный ряд 2-го этажа (высота 89.5 мм)",
-         "desc": "Сплошной наружный ряд, задающий идеально ровный горизонт подоконников 2-го этажа (если включены внутренние перегородки — в них открываются коридорные проходы 2-го этажа)."},
-        {"c": 14, "flat": False, "belt_after": False, "stage": "Окна 2-го эт. (1/5) + Подоконники",
-         "title": "Ряд 14 — Старт окон 2-го этажа (1 из 5, 49 окон БТИ) + подоконники 3 мм",
-         "desc": "Открываются все 49 окон 2-го этажа строго по БТИ (15 окон на главном западном фасаде, 2 на СЗ-крыле, окна над южным входом и дверью спортзала). В каждый проём кладём 3-мм подоконник 25.5×6 мм — чистая высота под ваши окна 3.5×2.5 см снова ровно 35.5×25.5 мм!"},
+        {"c": 13, "flat": False, "belt_after": False, "stage": "Нижний ряд 2-го этажа",
+         "title": "Ряд 13 — Сплошной нижний ряд 2-го этажа под окнами (высота 89.5 мм)",
+         "desc": "Сплошной наружный ряд, задающий идеально ровный горизонт низа окон 2-го этажа (если включены внутренние перегородки — в них открываются коридорные проходы 2-го этажа)."},
+        {"c": 14, "flat": False, "belt_after": False, "stage": "Окна 2-го эт. (1/5)",
+         "title": "Ряд 14 — Старт окон 2-го этажа (1 из 5, 49 окон БТИ)",
+         "desc": "Открываются все 49 окон 2-го этажа строго по БТИ (15 окон на главном западном фасаде, 2 на СЗ-крыле, окна над южным входом и дверью спортзала). Чистый проём 25.5×38.8 мм без подоконников под ваши окна 3.5×2.5 см!"},
         {"c": 15, "flat": False, "belt_after": False, "stage": "Окна 2-го эт. (2/5)",
          "title": "Ряд 15 — Простенки 2-го этажа (2 из 5)",
          "desc": "Второй ряд простенков 2-го этажа (высота 105.0 мм). Пользуйтесь калибром 25.5 мм и угольником."},
@@ -1470,9 +1400,7 @@ def main():
                 "half_L": round(2 * Q_UNIT - JOINT_H, 2),                         # 7.70 mm
                 "three_quarter_L": round(3 * Q_UNIT - JOINT_H, 2),                # 11.85 mm
                 "opening_W": clear_open_w,                                        # 25.50 mm
-                "opening_H_rough": metrics["window_rough_h_mm"],                  # 38.75 mm
-                "sill_H": SILL_THICKNESS,                                         # 3.00 mm
-                "opening_H_net": metrics["window_net_h_mm"],                      # 35.50 mm
+                "opening_H": metrics["window_clear_h_mm"],                        # 38.75 mm
                 "user_window_mm": "25.0 x 35.0",
             },
             "model_mm_pva": model_mm_pva,
@@ -1490,7 +1418,6 @@ def main():
         "openings": openings_by_course,
         "bricks": compact_bricks,
         "wires": compact_wires,
-        "sills": compact_sills,
         "frames": compact_frames,
     }
 
@@ -1505,7 +1432,7 @@ def main():
         f.write(";\n")
 
     obj_path = os.path.join(out_dir, "ershov_school1_bricks_shell.obj")
-    export_obj(bricks, wires, sills, model_mm_pva, obj_path)
+    export_obj(bricks, wires, model_mm_pva, obj_path)
 
     pdf_path = os.path.join(out_dir, "base_template_1to1_A4.pdf")
     export_1to1_a4_pdf(bricks, stats, model_mm_pva, pdf_path)

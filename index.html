@@ -31,7 +31,6 @@
     --brick-t: #f472b6;
     --brick-lintel: #f97316;
     --brick-collar: #94b4d8;
-    --brick-sill: #e2e8f0;
     --radius: 12px;
     --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
     --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
@@ -829,7 +828,7 @@
       <div>
         <strong>Фундамент ПЛАШМЯ (4 ряда) + Стены НА РЕБРО (16 рядов) под окна 3.5×2.5 см:</strong>
         Ряды <strong>1–4</strong> — монолитный <strong>цоколь плашмя 7.5 мм</strong> в 1 кирпич (высота <strong>16.8 мм ≈ 1.0 м</strong> в реале, перевязка всех 12 углов, классический уступ <strong>±1.75 мм</strong> снаружи и внутри!);
-        ряды <strong>5–20</strong> — стены <strong>на ребро 4.0 мм</strong> с 94 окнами БТИ <strong>25.5 × 35.5 мм</strong> (5 рядов + 3-мм подоконники);
+        ряды <strong>5–20</strong> — стены <strong>на ребро 4.0 мм</strong> с 94 чистыми оконными проёмами БТИ <strong>25.5 × 38.8 мм</strong> (5 рядов на ребро под ваши окна 3.5×2.5 см, без подоконников);
         <strong>4 армопояса из двойной меди Ø1 мм</strong> (над рядами <strong>4, 10, 12, 18</strong>) — без провисания перемычек и качания стен!
       </div>
       <button class="btn copper-btn" id="btn-cam-window" style="padding:5px 11px;font-size:12px;">🔍 Приблизить цоколь, окна + медь Ø1 мм</button>
@@ -860,10 +859,6 @@
           <label class="toggle-chip copper-chip" title="Показать 4 двойных армопояса из медной проволоки Ø1.0 мм (поверх рядов 4, 10, 12, 18) в 3D и 2D">
             <input type="checkbox" id="chk-wires" checked>
             Медная проволока Ø1 мм (4 пояса)
-          </label>
-          <label class="toggle-chip" title="Показать 94 подоконника толщиной 3.0 мм из ПВХ — формируют чистую высоту 35.5 мм под окна 3.5×2.5 см">
-            <input type="checkbox" id="chk-sills" checked>
-            Подоконники 3 мм
           </label>
           <label class="toggle-chip" title="Показать полупрозрачную примерку ваших окон 2.5×3.5 см в каждом из 94 проёмов (для проверки посадки)">
             <input type="checkbox" id="chk-frames">
@@ -929,7 +924,6 @@
           <span class="leg-item"><span class="swatch" style="background:var(--brick-h)"></span> Половинка (½) 7.7 мм</span>
           <span class="leg-item"><span class="swatch" style="background:var(--brick-t)"></span> 3/4 (¾) 11.85 мм</span>
           <span class="leg-item"><span class="swatch" style="background:var(--brick-lintel)"></span> Перемычка на меди (ряды 11 и 19)</span>
-          <span class="leg-item"><span class="swatch" style="background:var(--brick-sill)"></span> Подоконник 3 мм</span>
         </div>
       </div>
 
@@ -1166,8 +1160,7 @@
         <h3>1. Подгонка под ваши окна 35 × 25 мм (идеальный масштаб 1:61!)</h3>
         <ul>
           <li><strong>Ширина проёма:</strong> <code>6Q + 0.60 мм = 25.50 мм</code> — ваши окна шириной <strong>25.0 мм</strong> входят с идеальным монтажным зазором <strong>0.25 мм с каждой стороны</strong> под клей!</li>
-          <li><strong>Почему 5 рядов на ребро в высоту, а не 4?</strong> 4 ряда на ребро дают <code>4 × 7.75 = 31.0 мм</code> (даже с проволокой 1 мм между каждым слоем вышло бы всего <code>34.0 мм</code> — окно <strong>35.0 мм физически не влезет!</strong>). А <strong>5 рядов</strong> дают черновой проём <strong>38.75 мм</strong>.</li>
-          <li><strong>Секрет точной высоты 35.5 мм — подоконник 3.0 мм!</strong> В нижнюю часть каждого оконного проёма вклеивается полоска <strong>25.5 × 6.0 × 3.0 мм</strong> из 3-мм ПВХ (или слегка сточенного наждачкой плоского кирпича): <code>38.75 − 3.0 − 0.25 = 35.50 мм</code>! Вы получаете и <strong>настоящие выступающие белые подоконники</strong> как у реальной школы 1939 г., и гарантированный запас 0.5 мм под ваши окна 3.5 см!</li>
+          <li><strong>Почему 5 рядов на ребро в высоту, а не 4?</strong> 4 ряда на ребро дают <code>4 × 7.75 = 31.0 мм</code> (даже с проволокой 1 мм между каждым слоем вышло бы всего <code>34.0 мм</code> — окно <strong>35.0 мм физически не влезет!</strong>). А <strong>5 рядов на ребро</strong> дают чистый проём <strong>38.75 мм</strong> — ваши окна высотой <strong>35.0 мм</strong> встают свободно с запасом ~3.5 мм по высоте (сможете оформить верх/низ окна как захотите позже).</li>
           <li><strong>Идеальный изотропный масштаб по всем 3 осям:</strong> 62.5 м → <code>102.0 см</code> (<strong>1:61.3</strong>), 22.85 м → <code>37.3 см</code> (<strong>1:61.3</strong>), 8.8 м → <code>14.5 см</code> (<strong>1:60.8</strong>)! Включите галочку <strong>«Примерка окон 3.5×2.5 см»</strong> в 3D, чтобы убедиться своими глазами!</li>
         </ul>
 
@@ -1188,13 +1181,13 @@
           <tbody>
             <tr style="background:rgba(148,180,216,0.08)"><td><strong>Фундамент / цоколь ПЛАШМЯ</strong></td><td class="mono">1–4</td><td>4 ряда <strong>плашмя</strong>, монолит <strong>7.5 мм</strong> (уступ ±1.75 мм, 2 цикла замка 12 углов)</td><td class="mono">16.75 мм</td><td class="mono">16.8 мм</td></tr>
             <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 АРМОПОЯС №1 (Цокольный)</strong></td><td class="mono">над 4</td><td>Двойная медная проволока Ø1 мм строго по центру 7.5-мм цоколя в пасте ПВА+гипс</td><td class="mono">1.25 мм</td><td class="mono">18.0 мм</td></tr>
-            <tr><td><strong>Подоконный ряд 1-го этажа</strong> (двери открыты)</td><td class="mono">5</td><td>1-й ряд <strong>на ребро 4.0 мм</strong> (снаружи остаётся цокольный уступ +1.75 мм!)</td><td class="mono">7.50 мм</td><td class="mono">25.5 мм</td></tr>
-            <tr><td><strong>Окна 1-го этажа</strong> (45 окон + 2 двери по БТИ)</td><td class="mono">6–10</td><td>5 рядов на ребро (<strong>38.75 мм</strong> черн. − 3 мм подоконник = <strong>35.5 × 25.5 мм</strong>!)</td><td class="mono">38.75 мм</td><td class="mono">64.3 мм</td></tr>
+            <tr><td><strong>Нижний ряд 1-го этажа</strong> (двери открыты)</td><td class="mono">5</td><td>1-й ряд <strong>на ребро 4.0 мм</strong> (снаружи остаётся цокольный уступ +1.75 мм!)</td><td class="mono">7.50 мм</td><td class="mono">25.5 мм</td></tr>
+            <tr><td><strong>Окна 1-го этажа</strong> (45 окон + 2 двери по БТИ)</td><td class="mono">6–10</td><td>5 рядов на ребро — чистый проём <strong>25.5 × 38.8 мм</strong> под окна 3.5×2.5 см</td><td class="mono">38.75 мм</td><td class="mono">64.3 мм</td></tr>
             <tr style="background:rgba(234,122,61,0.14)"><td><strong>🟠 АРМОПОЯС №2 (ПЕРЕМЫЧКИ 1-го этажа!)</strong></td><td class="mono">над 10</td><td><strong>ОБЯЗАТЕЛЬНО!</strong> Двойная медь Ø1 мм несёт кладку над 47 проёмами 25.5 мм</td><td class="mono">1.25 мм</td><td class="mono">65.5 мм</td></tr>
             <tr><td><strong>Перемычки 1-го эт. + Междуэтажный пояс</strong></td><td class="mono">11–12</td><td>2 сплошных ряда на ребро поверх медного армопояса</td><td class="mono">15.25 мм</td><td class="mono">80.8 мм</td></tr>
             <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 АРМОПОЯС №3 (Междуэтажный)</strong></td><td class="mono">над 12</td><td>Двойная медь Ø1 мм — жёсткость метровой стены на середине высоты</td><td class="mono">1.25 мм</td><td class="mono">82.0 мм</td></tr>
-            <tr><td><strong>Подоконный ряд 2-го этажа</strong></td><td class="mono">13</td><td>Сплошной наружный ряд (внутр. перегородки — проходы)</td><td class="mono">7.50 мм</td><td class="mono">89.5 мм</td></tr>
-            <tr><td><strong>Окна 2-го этажа</strong> (49 окон по БТИ)</td><td class="mono">14–18</td><td>5 рядов на ребро (<strong>38.75 мм</strong> черн. − 3 мм подоконник = <strong>35.5 × 25.5 мм</strong>!)</td><td class="mono">38.75 мм</td><td class="mono">128.3 мм</td></tr>
+            <tr><td><strong>Нижний ряд 2-го этажа</strong></td><td class="mono">13</td><td>Сплошной наружный ряд (внутр. перегородки — проходы)</td><td class="mono">7.50 мм</td><td class="mono">89.5 мм</td></tr>
+            <tr><td><strong>Окна 2-го этажа</strong> (49 окон по БТИ)</td><td class="mono">14–18</td><td>5 рядов на ребро — чистый проём <strong>25.5 × 38.8 мм</strong> под окна 3.5×2.5 см</td><td class="mono">38.75 мм</td><td class="mono">128.3 мм</td></tr>
             <tr style="background:rgba(234,122,61,0.14)"><td><strong>🟠 АРМОПОЯС №4 (ПЕРЕМЫЧКИ 2-го этажа!)</strong></td><td class="mono">над 18</td><td><strong>ОБЯЗАТЕЛЬНО!</strong> Двойная медь Ø1 мм несёт верх над 49 окнами</td><td class="mono">1.25 мм</td><td class="mono">129.5 мм</td></tr>
             <tr><td><strong>Перемычки 2-го эт. + Карниз под крышу</strong></td><td class="mono">19–20</td><td>2 сплошных ряда на ребро — идеально ровный верхний обрез</td><td class="mono">15.25 мм</td><td class="mono" style="color:var(--green);font-weight:800;">144.8 мм (14.5 см)</td></tr>
           </tbody>
@@ -1283,7 +1276,7 @@
           <li><strong>Внутренние перегородки жёсткости (очень рекомендуем!):</strong> при длине главного западного фасада W9 ~73 см и высоте 14.5 см 4 поперечные перегородки <strong>I1–I4</strong> (галочка в 3D; в рядах 1–4 тоже плашмя, с ряда 5 — на ребро) превращают длинный узкий корпус в монолитную пространственную ферму, которую невозможно сжать или выгнуть!</li>
           <li><strong>Калибр для окон 25.5 мм (маст-хэв!):</strong> вырежьте 4–5 аккуратных брусков/полосок из плотного ПВХ или картона шириной ровно <strong>25.5 мм</strong> и вставляйте в оконные проёмы при выкладке рядов 6–10 и 14–18 — все 94 окна получатся строго одинаковыми, и ваши рамы 25×35 мм войдут без подгонки!</li>
           <li><strong>Паузы на схватывание:</strong> обязательно делайте паузу <strong>20–30 минут</strong> после Ряда 4 (перед Медью #1 и переходом на ребро), после Ряда 10 (перед Медью #2 и перемычками 1-го эт.) и после Ряда 18 (перед Медью #4 и перемычками 2-го эт.).</li>
-          <li><strong>Чистая покраска и защита гипса:</strong> после полной сборки можно покрыть весь макет 1–2 слоями <strong>матового акрилового лака на водной основе</strong> (или грунтовкой глубокого проникновения) — гипс перестанет пылить и тоже станет защищён от влажности в помещении! А выступающий 4-рядный цоколь плашмя (+1.75 мм, h=16.8 мм) и 3-мм подоконники шикарно смотрятся покрашенными светло-серым или белым матовым акрилом!</li>
+          <li><strong>Чистая покраска и защита гипса:</strong> после полной сборки можно покрыть весь макет 1–2 слоями <strong>матового акрилового лака на водной основе</strong> (или грунтовкой глубокого проникновения) — гипс перестанет пылить и тоже станет защищён от влажности в помещении! А выступающий 4-рядный цоколь плашмя (+1.75 мм, h=16.8 мм) шикарно смотрится покрашенным светло-серым или белым матовым акрилом!</li>
         </ul>
       </div>
     </div>
@@ -1318,7 +1311,6 @@
             <li><strong>Литер А (фундамент плашмя 4 ряда + стены на ребро 16 рядов):</strong> чистый расход <strong>2 873 шт.</strong> (<strong>716 шт.</strong> на фундамент + <strong>2 157 шт.</strong> на стены) → берите <strong>3 200–3 500 шт.</strong> (с +10% запасом на резку и сколы).</li>
             <li><strong>Если добавите 4 внутренние перегородки жёсткости:</strong> нужно <strong>3 593 шт.</strong> → берите <strong>4 000 шт.</strong> (+10% = 3 953 шт.).</li>
             <li><strong>Медная проволока Ø1.0 мм (мягкая ММ или жила 0.75–1.0 мм²):</strong> чистый расход на 4 двойных пояса <strong>23.4 м</strong> → берите бухту <strong>30 м</strong> (с перегородками — <strong>35 м</strong>).</li>
-            <li><strong>Подоконники 3 мм:</strong> <strong>94 полоски</strong> <code>25.5 × 6.0 × 3.0 мм</code> — вырезаются из одного обрезка 3-мм ПВХ размером всего 25×15 см!</li>
           </ul>
         </div>
       </div>
@@ -1395,7 +1387,6 @@
   const state = {
     course: NUM_COURSES,
     showWires: true,
-    showSills: true,
     showFrames: false,
     showInterior: false,
     ghostPrev2D: true,
@@ -1492,13 +1483,7 @@
     cy: (w[5] + w[7]) * 0.5,
   }));
 
-  // Unpack windowsills & 25x35 mm preview frames: [c, floor, wall_id, x0, y0, z0, dx, dy, dz]
-  const SILLS = (DATA.sills || []).map(s => ({
-    c: s[0], floor: s[1], wall: s[2],
-    x0: s[3], y0: s[4], z0: s[5], dx: s[6], dy: s[7], dz: s[8],
-    cx: s[3] + s[6] * 0.5, cy: s[4] + s[7] * 0.5,
-  }));
-
+  // Unpack 25x35 mm preview frames: [c, floor, wall_id, x0, y0, z0, dx, dy, dz]
   const FRAMES = (DATA.frames || []).map(fr => ({
     c: fr[0], floor: fr[1], wall: fr[2],
     x0: fr[3], y0: fr[4], z0: fr[5], dx: fr[6], dy: fr[7], dz: fr[8],
@@ -1570,7 +1555,7 @@
   });
 
   // ==================== THREE.JS 3D VIEWER ====================
-  let scene, camera, renderer, controls, brickMesh, ghostMesh, wireMesh, sillMesh, frameMesh, basePlateGroup;
+  let scene, camera, renderer, controls, brickMesh, ghostMesh, wireMesh, frameMesh, basePlateGroup;
   let webglOK = false;
   let visibleIndices = [];
   const raycaster = new THREE.Raycaster();
@@ -1767,22 +1752,7 @@
     wireMesh.count = 0;
     scene.add(wireMesh);
 
-    // 4. 3.0 mm Projecting Windowsills InstancedMesh
-    const sillMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      roughness: 0.65,
-      metalness: 0.05,
-    });
-    sillMesh = new THREE.InstancedMesh(brickGeo, sillMat, Math.max(1, SILLS.length));
-    sillMesh.castShadow = true;
-    sillMesh.receiveShadow = true;
-    sillMesh.frustumCulled = false;
-    sillMesh.setColorAt(0, new THREE.Color(0xe2e8f0));
-    sillMesh.instanceColor.needsUpdate = true;
-    sillMesh.count = 0;
-    scene.add(sillMesh);
-
-    // 5. Optional Translucent 25x35 mm Window Frame Fit Preview InstancedMesh
+    // 4. Optional Translucent 25x35 mm Window Frame Fit Preview InstancedMesh
     const frameMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
       transparent: true,
@@ -1822,7 +1792,7 @@
     if (preset === "north")  camera.position.set(0, 220, -1080);
     if (preset === "top")    camera.position.set(-0.5, 1460, 0);
     if (preset === "window") {
-      // Close-up on West Main Facade: 4-course flat plinth (+1.75 mm ledge) + Belt #1 + 3mm sills + 3.5x2.5cm windows + Belt #2!
+      // Close-up on West Main Facade: 4-course flat plinth (+1.75 mm ledge) + Belt #1 + 3.5x2.5cm windows + Belt #2!
       controls.target.set(87 - CENTER_X, 50, 235 - CENTER_Y_PLAN);
       camera.position.set(-325, 76, -150);
     }
@@ -1957,33 +1927,7 @@
     wireMesh.instanceMatrix.needsUpdate = true;
     if (wireMesh.instanceColor) wireMesh.instanceColor.needsUpdate = true;
 
-    // 3. 3.0 mm Projecting Windowsills
-    let sillCount = 0;
-    if (state.showSills) {
-      const sillColNorm = new THREE.Color(state.colorMode === "real" ? 0xf1f5f9 : 0xe2e8f0);
-      const sillColDim = new THREE.Color(0x475569);
-      for (let i = 0; i < SILLS.length; i++) {
-        const s = SILLS[i];
-        const showS = (state.viewMode === "single") ? (s.c === C) : (s.c <= C);
-        if (!showS) continue;
-        const sy = courseTopHeight(s.c - 1, dm) + 0.05 + s.dz * 0.5;
-        const sdx = (s.dx > s.dy) ? s.dx * xyScale : s.dx;
-        const sdy = (s.dy > s.dx) ? s.dy * xyScale : s.dy;
-        dummy.rotation.set(0, 0, 0);
-        dummy.position.set((s.cx - CENTER_X) * xyScale, sy, (s.cy - CENTER_Y_PLAN) * xyScale);
-        dummy.scale.set(sdx, s.dz, sdy);
-        dummy.updateMatrix();
-        sillMesh.setMatrixAt(sillCount, dummy.matrix);
-        const wallDim = (state.selectedWall && s.wall !== state.selectedWall);
-        sillMesh.setColorAt(sillCount, wallDim ? sillColDim : sillColNorm);
-        sillCount++;
-      }
-    }
-    sillMesh.count = sillCount;
-    sillMesh.instanceMatrix.needsUpdate = true;
-    if (sillMesh.instanceColor) sillMesh.instanceColor.needsUpdate = true;
-
-    // 4. Optional Translucent 25x35 mm Window Frame Fit Preview
+    // 3. Optional Translucent 25x35 mm Window Frame Fit Preview
     let frameCount = 0;
     if (state.showFrames) {
       const jvFrame = (dm.joint_v !== undefined) ? dm.joint_v : JOINT_V;
@@ -1992,7 +1936,7 @@
         const minC = fr.c + 4; // 5-course window opening (6..10 on 1F, 14..18 on 2F)
         const showF = (state.viewMode === "single") ? (C >= fr.c && C <= minC) : (C >= fr.c);
         if (!showF) continue;
-        const fy = courseTopHeight(fr.c - 1, dm) + 3.0 + jvFrame + fr.dz * 0.5;
+        const fy = courseTopHeight(fr.c - 1, dm) + jvFrame + fr.dz * 0.5;
         dummy.rotation.set(0, 0, 0);
         dummy.position.set((fr.cx - CENTER_X) * xyScale, fy, (fr.cy - CENTER_Y_PLAN) * xyScale);
         dummy.scale.set(fr.dx, fr.dz, fr.dy);
@@ -2496,7 +2440,6 @@
       <tr style="background:#172230"><td><strong>ИТОГО КИРПИЧЕЙ (чистый расход)</strong><br><span style="color:var(--text-dim);font-size:11.5px;">${flatSplitLabel}</span></td><td class="mono">4 плашмя + 16 ребро</td><td class="mono"><strong>${totPieces} деталей</strong></td><td class="mono"><strong>${rawTotal} шт</strong></td></tr>
       <tr style="background:rgba(52,211,153,0.08)"><td><strong>ЗАКУПКА КИРПИЧЕЙ (+10% запас)</strong></td><td class="mono">16 × 7.5 × 4 мм</td><td class="mono">—</td><td class="mono" style="color:var(--green)"><strong>${rawReserve} шт</strong></td></tr>
       <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 Медная проволока Ø1.0 мм (4 двойных пояса)</strong></td><td class="mono">Ø1.0 мм (ММ)</td><td class="mono">${wireNet.toFixed(1)} м чист.</td><td class="mono" style="color:var(--copper-bright)"><strong>${wireBuy} м (+15%)</strong></td></tr>
-      <tr><td><strong>Подоконники под окна 3.5×2.5 см</strong> (ПВХ 3 мм)</td><td class="mono">25.5 × 6.0 × 3.0</td><td class="mono">${DATA.stats.windowsills.count} шт</td><td class="mono">Обрезок ПВХ 3 мм</td></tr>
       <tr><td><strong>Платформа-основание</strong> (ПВХ 10 мм или АКП 4 мм)</td><td class="mono">мин. 1140 × 480</td><td class="mono">1 лист + 2 ребра</td><td class="mono">114 × 48 см</td></tr>
     `;
 
@@ -2662,11 +2605,6 @@
     elPlanTip.textContent = defaultPlan2DTip();
     update3DScene();
     render2D();
-  });
-
-  document.getElementById("chk-sills").addEventListener("change", (e) => {
-    state.showSills = e.target.checked;
-    update3DScene();
   });
 
   document.getElementById("chk-frames").addEventListener("change", (e) => {
