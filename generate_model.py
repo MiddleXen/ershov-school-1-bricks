@@ -4,21 +4,24 @@ Brick-by-brick architectural masonry generator, 8-suite physics validator, OBJ e
 and 1:1 A4 tiled base-template PDF generator for the historic 1939 building of
 School No. 1, Ershov (ul. XXII Syezda Partii, 23).
 
-100% ON-EDGE ("на ребро") masonry engineered specifically for:
-- Physical gypsum miniature bricks: 16.0 x 7.5 x 4.0 mm — EVERY brick stood ON EDGE
-  (16.0 mm long x 4.0 mm wall thickness x 7.5 mm course height; ZERO flat-laid bricks!).
+FLAT-LAID FOUNDATION ("плашмя") + ON-EDGE WALLS ("на ребро") engineered specifically for:
+- Physical gypsum miniature bricks: 16.0 x 7.5 x 4.0 mm:
+  * Courses 1-4 (Foundation / Plinth): LAID FLAT ("плашмя") — 16.0 mm long x 7.5 mm wide x 4.0 mm tall!
+    Single-wythe monolithic plinth, height = 16.75 mm (~1.02 m real 1939 plinth at 1:61),
+    with 4 crisp staggered running-bond courses and 12 corner-locked intersections (2 full H-V cycles).
+  * Courses 5-20 (1st & 2nd Floor Walls): STOOD ON EDGE ("на ребро") — 16.0 mm long x 4.0 mm wide x 7.5 mm tall!
+    Centered symmetrically on the 7.5 mm flat foundation -> authentic +1.75 mm exterior plinth step
+    (~10.7 cm real) + +1.75 mm interior floor-slab ledge around all 12 walls!
 - Exact user window frames: 3.5 cm tall x 2.5 cm wide (35.0 x 25.0 mm):
   * Horizontal Q-module = 4.15 mm (4Q = 16.60 mm = 16.0 mm brick + 0.60 mm PVA head seam)
   * 1 BTI grid unit (1.00 m real) = 4Q = 16.60 mm -> TRUE ISOTROPIC SCALE ~1:61 (X, Y, AND Z!)
-  * Window rough masonry opening = 6Q + 0.60 = 25.50 mm wide x 5 courses = 38.75 mm tall
+  * Same physical cut lengths for BOTH flat foundation and on-edge walls:
+    F = 16.00 mm (4Q), T = 11.85 mm (3Q), H = 7.70 mm (2Q)!
+  * Window rough masonry opening = 6Q + 0.60 = 25.50 mm wide x 5 on-edge courses = 38.75 mm tall
   * With 3.0 mm projecting PVC/gypsum windowsill (подоконник) -> EXACT 25.5 x 35.5 mm clear pocket
     (+0.5 mm slip-fit glue clearance around 25.0 x 35.0 mm windows!).
-- Wider stepped exterior foundation / plinth ("фундамент чуть больше рядом"):
-  * Courses 1-2 (height 15.25 mm ~ 1.0 m real plinth) built as a SOLID 2-WYTHE ON-EDGE MONOLITH
-    (4.0 mm main wall + 0.15 mm PVA film + 4.0 mm exterior foundation collar = 8.15 mm total base width,
-    protruding 4.15 mm outward around ALL 12 exterior walls and corner-locked at all 12 corners!).
 - Structural reinforcement with Ø1.0 mm annealed copper wire (медная проволока Ø1 мм):
-  * 4 continuous TWIN-RAIL horizontal armopoyas / lintel belts (top of Courses 2, 8, 10, 16)
+  * 4 continuous TWIN-RAIL horizontal armopoyas / lintel belts (top of Courses 4, 10, 12, 18)
     with two parallel Ø1.0 mm copper wires spaced 2.0 mm apart inside the 4.0 mm wall width
     (zero brick rocking, bent 90° around all 12 corners, carrying the 25.5 mm wide window & door lintels!).
 - Authentic 2006 BTI floor plan (1st & 2nd floors, without Liter A1 toilet annex, without roof/windows).
@@ -30,30 +33,54 @@ import os
 from collections import Counter, defaultdict
 
 # ==============================================================================
-# PHYSICAL CONSTANTS (mm) — 100% ON-EDGE ("НА РЕБРО") + PVA STOLYAR + Ø1 mm COPPER WIRE
+# PHYSICAL CONSTANTS (mm) — FLAT-LAID PLINTH (4 COURSES) + ON-EDGE WALLS (16 COURSES)
 # ==============================================================================
 BRICK_L = 16.0                    # brick length (mm)
-BRICK_W = 7.5                     # brick height when stood ON EDGE (mm)
-BRICK_H = 4.0                     # wall thickness when stood ON EDGE (mm)
+BRICK_W = 7.5                     # brick width (foundation thickness when FLAT; course height when ON EDGE)
+BRICK_H = 4.0                     # brick thickness (course height when FLAT; wall thickness when ON EDGE)
 
 JOINT_H = 0.60                    # PVA Stolyar head seam (gives 25.50 mm window width for 25.0 mm frame!)
 Q_UNIT = (BRICK_L + JOINT_H) / 4.0  # 4.15 mm quarter-brick module (4Q = 16.60 mm = 1 BTI meter -> 1:61 scale!)
 JOINT_V = 0.25                    # normal gypsum-to-gypsum PVA Stolyar bed seam
-PITCH_VERT = BRICK_W + JOINT_V    # 7.75 mm per normal on-edge course
+PITCH_FLAT = BRICK_H + JOINT_V    # 4.25 mm per flat-laid foundation course (4.0 mm brick + 0.25 mm PVA)
+PITCH_VERT = BRICK_W + JOINT_V    # 7.75 mm per on-edge wall course (7.5 mm brick + 0.25 mm PVA)
 
 WIRE_DIAM = 1.00                  # Ø1.0 mm annealed copper wire (twin parallel rails!)
 WIRE_BED_GAP = 1.25               # 1.00 mm copper wire + 0.25 mm PVA+gypsum paste bed
 WIRE_BELT_EXTRA = WIRE_BED_GAP - JOINT_V  # +1.00 mm extra height at each wire belt
-WIRE_BELT_COURSES = [2, 8, 10, 16]        # belts placed ON TOP of Courses 2, 8, 10, 16
-LINTEL_COURSES = [9, 17]                  # lintel courses resting directly on Belts #2 and #4
 
 SILL_THICKNESS = 3.00             # 3.0 mm projecting PVC/gypsum windowsill (reduces 38.75 -> 35.50 mm net!)
 SILL_OVERHANG_OUT = 1.50          # 1.5 mm exterior windowsill drip projection
 SILL_OVERHANG_IN = 0.50           # 0.5 mm interior sill ledge
 
-NUM_FOUNDATION_COURSES = 2        # Courses 1-2: double-wythe (8.15 mm wide) stepped foundation
-NUM_COURSES = 18                  # Total height = 143.25 mm (14.3 cm -> 1:61.4 vs 8.8 m real eaves!)
+FOUNDATION_LEDGE = (BRICK_W - BRICK_H) / 2.0  # 1.75 mm symmetrical ledge (outward plinth + inward shelf!)
+
+# Course schedule (20 courses total = 4 flat plinth + 16 on-edge walls -> 144.75 mm = 14.5 cm -> 1:60.8!)
+NUM_FOUNDATION_COURSES = 4        # Courses 1-4: flat-laid ("плашмя") 7.5 mm wide foundation (16.75 mm tall)
+C_1F_SILL = NUM_FOUNDATION_COURSES + 1        # 5  (1F sill + 1F doors open)
+C_1F_WIN_START = C_1F_SILL + 1                # 6  (1F windows start + 3 mm sills)
+C_1F_WIN_END = C_1F_WIN_START + 4             # 10 (1F windows & doors end; Belt #2 on top)
+C_1F_LINTEL = C_1F_WIN_END + 1                # 11 (1F lintels on Belt #2)
+C_INTERFLOOR = C_1F_LINTEL + 1                # 12 (Inter-floor belt; Belt #3 on top)
+C_2F_SILL = C_INTERFLOOR + 1                  # 13 (2F sill + 2F interior doors open)
+C_2F_WIN_START = C_2F_SILL + 1                # 14 (2F windows start + 3 mm sills)
+C_2F_WIN_END = C_2F_WIN_START + 4             # 18 (2F windows & interior doors end; Belt #4 on top)
+C_2F_LINTEL = C_2F_WIN_END + 1                # 19 (2F lintels on Belt #4)
+C_CORNICE = C_2F_LINTEL + 1                   # 20 (Top cornice belt under roof)
+NUM_COURSES = C_CORNICE                       # 20
+
+WIRE_BELT_COURSES = [NUM_FOUNDATION_COURSES, C_1F_WIN_END, C_INTERFLOOR, C_2F_WIN_END]  # [4, 10, 12, 18]
+LINTEL_COURSES = [C_1F_LINTEL, C_2F_LINTEL]                                             # [11, 19]
+
 ALLOWED_Q = {4: "F", 3: "T", 2: "H"}
+
+# Unified symmetrical coordinate origin:
+# At g = 0, wall centerline is at GRID_ORIGIN_CENTER = 3.85 mm so that:
+# - Outermost corner-owning flat foundation brick starts at exact 0.000 mm (3.85 - 4.15 + 0.30 = 0.000 mm).
+# - 4.0 mm on-edge main wall at g = 0 spans [1.85, 5.85] (center = 3.85 mm!), giving an EXACT symmetrical
+#   ±1.75 mm plinth ledge on all 12 walls while keeping window jambs flush with interior cross-walls I1..I4!
+GRID_ORIGIN_CENTER = Q_UNIT - JOINT_H / 2.0            # 3.85 mm
+MAIN_WALL_ORIGIN = GRID_ORIGIN_CENTER - BRICK_H / 2.0  # 1.85 mm
 
 # Exact BTI Liter A walls (12 perimeter walls) & 4 optional interior stiffening cross-walls
 # Tuple: (id, label_ru, dir, fix_g, s0_g, s1_g, out_normal, w1, d1, w2, d2)
@@ -74,24 +101,6 @@ LITER_A_WALLS = [
     ("W12", "Восточный ризалит (восток)",     "V", 22, 23, 39, ( 1,  0), [26, 28, 33, 35], [31], [26, 28, 31, 33, 35], []),
 ]
 
-# Outer foundation collar walls F1..F12 (offset exactly +1Q = 4.15 mm outward from W1..W12 on Courses 1-2!)
-# Tuple: (id, label_ru, dir, fix_q, q_start_own, q_end_own)
-# Verified watertight closed 12-corner polygon hugging W1..W12 with 0.15 mm PVA film and zero collisions!
-FOUNDATION_COLLAR_WALLS = [
-    ("F1",  "Цокольный выступ — север",          "H",   0,   0,  63),
-    ("F2",  "Цокольный выступ — юг",             "H", 246,   0,  63),
-    ("F3",  "Цокольный выступ — СЗ уступ",       "H",  38,   0,  21),
-    ("F4",  "Цокольный выступ — ЮЗ уступ",       "H", 208,   0,  21),
-    ("F5",  "Цокольный выступ — ризалит север",  "H",  92,  62,  91),
-    ("F6",  "Цокольный выступ — ризалит юг",     "H", 154,  62,  91),
-    ("F7",  "Цокольный выступ — СЗ запад",       "V",   0,   0,  39),
-    ("F8",  "Цокольный выступ — ЮЗ запад",       "V",   0, 208, 247),
-    ("F9",  "Цокольный выступ — гл. запад",      "V",  20,  38, 209),
-    ("F10", "Цокольный выступ — восток север",   "V",  62,   0,  93),
-    ("F11", "Цокольный выступ — восток юг",      "V",  62, 154, 247),
-    ("F12", "Цокольный выступ — ризалит восток", "V",  90,  92, 155),
-]
-
 INTERIOR_WALLS = [
     ("I1", "Внутр. перегородка СЗ (ось уступа)",   "H",  9, 6, 15, (0, 0), [], [12], [], [12]),
     ("I2", "Внутр. перегородка ризалита (север)",  "H", 23, 6, 15, (0, 0), [], [12], [], [12]),
@@ -99,61 +108,82 @@ INTERIOR_WALLS = [
     ("I4", "Внутр. перегородка ЮЗ (ось уступа)",   "H", 52, 6, 15, (0, 0), [], [12], [], [12]),
 ]
 
-# Clockwise perimeter polygon (in main-wall Q indices, M(g)=4*g+1) for exact twin copper wire loops
-# Each entry: (qx, qy, wall_id_after, outward_normal_of_edge_after)
-PERIMETER_POLYGON_Q = [
-    ( 1,   1, "W1",  ( 0, -1)),
-    (61,   1, "W10", ( 1,  0)),
-    (61,  93, "W5",  ( 0, -1)),
-    (89,  93, "W12", ( 1,  0)),
-    (89, 153, "W6",  ( 0,  1)),
-    (61, 153, "W11", ( 1,  0)),
-    (61, 245, "W2",  ( 0,  1)),
-    ( 1, 245, "W8",  (-1,  0)),
-    ( 1, 209, "W4",  ( 0, -1)),
-    (21, 209, "W9",  (-1,  0)),
-    (21,  37, "W3",  ( 0,  1)),
-    ( 1,  37, "W7",  (-1,  0)),
+# Clockwise perimeter polygon in BTI integer grid coordinates (gx, gy, wall_id_after, outward_normal_of_edge_after)
+PERIMETER_POLYGON_G = [
+    ( 0,  0, "W1",  ( 0, -1)),
+    (15,  0, "W10", ( 1,  0)),
+    (15, 23, "W5",  ( 0, -1)),
+    (22, 23, "W12", ( 1,  0)),
+    (22, 38, "W6",  ( 0,  1)),
+    (15, 38, "W11", ( 1,  0)),
+    (15, 61, "W2",  ( 0,  1)),
+    ( 0, 61, "W8",  (-1,  0)),
+    ( 0, 52, "W4",  ( 0, -1)),
+    ( 5, 52, "W9",  (-1,  0)),
+    ( 5,  9, "W3",  ( 0,  1)),
+    ( 0,  9, "W7",  (-1,  0)),
 ]
 
-COLLAR_CORNERS_Q = [
-    (0, 0), (62, 0), (0, 38), (20, 38), (62, 92), (90, 92),
-    (62, 154), (90, 154), (0, 208), (20, 208), (0, 246), (62, 246),
-]
+MAIN_CORNERS_G = [(gx, gy) for (gx, gy, _, _) in PERIMETER_POLYGON_G]
 
-MAIN_CORNERS_Q = [(qx, qy) for (qx, qy, _, _) in PERIMETER_POLYGON_Q]
+
+def grid_center(g):
+    """Exact wall centerline (mm) for BTI integer grid coordinate g (shared by flat plinth & on-edge wall!)."""
+    return GRID_ORIGIN_CENTER + 4 * g * Q_UNIT
+
+
+def u_to_mm(u):
+    """Map flat-foundation Q-coordinate u (where wall center g is at u = 4*g + 1.5) to physical mm."""
+    return GRID_ORIGIN_CENTER + (u - 1.5) * Q_UNIT
+
+
+def onedge_q_to_mm(q):
+    """Map on-edge integer Q-coordinate q (where wall g starts at main_q(g) = 4*g + 1) to physical mm."""
+    return MAIN_WALL_ORIGIN + (q - 1) * Q_UNIT
 
 
 def main_q(g):
-    """Map BTI integer grid coordinate g -> main-wall 1Q strip index (shifted +1Q for outer collar)."""
+    """Map BTI integer grid coordinate g -> lower integer u-edge of the 1Q wall cell [4g+1, 4g+2]."""
     return 4 * g + 1
 
 
 def opening_q_span(k):
-    """Map BTI opening index k -> exact 6Q masonry opening span [oa, ob) (clear width = 25.50 mm)."""
+    """Map BTI opening index k -> exact 6Q masonry opening span [oa, ob) in u-coords (clear width = 25.50 mm)."""
     return 4 * k - 1, 4 * k + 5
 
 
-def course_z0(c, pitch_vert=PITCH_VERT, wire_extra=WIRE_BELT_EXTRA):
-    """Bottom Z (mm) of course c (1..18), including the 4 twin Ø1.0 mm copper wire belt beds."""
+def is_flat_course(c):
+    """True for flat-laid ('плашмя') foundation courses 1..NUM_FOUNDATION_COURSES."""
+    return c <= NUM_FOUNDATION_COURSES
+
+
+def course_dz(c):
+    """Physical brick height (mm) on course c: 4.0 mm when flat-laid, 7.5 mm when on-edge."""
+    return BRICK_H if is_flat_course(c) else BRICK_W
+
+
+def course_z0(c, pitch_flat=PITCH_FLAT, pitch_vert=PITCH_VERT, wire_extra=WIRE_BELT_EXTRA):
+    """Bottom Z (mm) of course c (1..20), accounting for flat plinth courses, on-edge courses, and 4 wire belts."""
+    n_flat_below = min(c - 1, NUM_FOUNDATION_COURSES)
+    n_vert_below = max(0, c - 1 - NUM_FOUNDATION_COURSES)
     belts_below = sum(1 for bc in WIRE_BELT_COURSES if bc < c)
-    return (c - 1) * pitch_vert + belts_below * wire_extra
+    return n_flat_below * pitch_flat + n_vert_below * pitch_vert + belts_below * wire_extra
 
 
-def course_top_h(c, pitch_vert=PITCH_VERT, wire_extra=WIRE_BELT_EXTRA):
+def course_top_h(c, pitch_flat=PITCH_FLAT, pitch_vert=PITCH_VERT, wire_extra=WIRE_BELT_EXTRA):
     """Top Z (mm) of bricks on course c."""
-    return course_z0(c, pitch_vert, wire_extra) + BRICK_W
+    return course_z0(c, pitch_flat, pitch_vert, wire_extra) + course_dz(c)
 
 
-def belt_z_center(bc, pitch_vert=PITCH_VERT, wire_extra=WIRE_BELT_EXTRA):
+def belt_z_center(bc, pitch_flat=PITCH_FLAT, pitch_vert=PITCH_VERT, wire_extra=WIRE_BELT_EXTRA, joint_v=JOINT_V):
     """Centerline Z (mm) of the Ø1.0 mm twin copper wire belt sitting on top of course bc."""
-    return course_top_h(bc, pitch_vert, wire_extra) + (JOINT_V + wire_extra) / 2.0
+    return course_top_h(bc, pitch_flat, pitch_vert, wire_extra) + (joint_v + wire_extra) / 2.0
 
 
 def decompose_q(qa, qb, forbidden_joints, prefer_avoid=None, avoid_contained_in=None):
     """
     Optimal DP decomposition of integer Q-span [qa, qb] into brick lengths {4Q (F), 2Q (H), 3Q (T)}
-    while strictly forbidding any internal joint in `forbidden_joints` (100% running-bond stagger),
+    while strictly forbidding any internal joint in `forbidden_joints` (100% running-bond stagger & corner lock),
     strictly avoiding bricks floating 100% inside a window/door void (`avoid_contained_in`),
     strongly avoiding `prefer_avoid` (e.g. window jamb alignments on lintel courses),
     and minimizing cuts (maximizing whole 16 mm bricks and minimizing 3/4 cuts).
@@ -202,28 +232,29 @@ def decompose_q(qa, qb, forbidden_joints, prefer_avoid=None, avoid_contained_in=
 
 
 def active_openings_on_course(wall, c):
-    """Return sorted BTI opening indices active on course c (1..18)."""
+    """Return sorted BTI opening indices active on course c (1..20)."""
     _, _, _, _, _, _, _, w1, d1, w2, d2 = wall
     opens = set()
-    # Courses 1-2: solid double-wythe foundation/plinth (continuous closed ring!)
-    # Course 3: 1F sill (1F doors open: 6 courses 3..8 = 46.25 mm tall)
-    # Courses 4-8: 1F windows (5 courses = 38.75 mm rough; -3.0 mm sill = 35.50 mm net!) + 1F doors
-    # [Belt #2 Ø1mm copper wire on top of Course 8]
-    # Course 9: 1F lintels (solid continuous ring on twin copper wire!)
-    # Course 10: Inter-floor belt (solid continuous ring!)
-    # [Belt #3 Ø1mm copper wire on top of Course 10]
-    # Course 11: 2F sill (interior corridor doors open: 6 courses 11..16 = 46.25 mm tall)
-    # Courses 12-16: 2F windows (5 courses = 38.75 mm rough; -3.0 mm sill = 35.50 mm net!) + 2F interior doors
-    # [Belt #4 Ø1mm copper wire on top of Course 16]
-    # Course 17: 2F lintels (solid continuous ring on twin copper wire!)
-    # Course 18: Top cornice / frieze ring under roof (height 143.3 mm = 14.3 cm)
-    if 3 <= c <= 8:
+    # Courses 1-4: solid flat-laid 7.5 mm foundation / plinth (continuous closed ring, NO openings!)
+    # [Belt #1 Ø1mm twin copper wire on top of Course 4]
+    # Course 5: 1F sill (1F exterior doors open: 6 courses 5..10 = 46.25 mm tall)
+    # Courses 6-10: 1F windows (5 courses = 38.75 mm rough; -3.0 mm sill = 35.50 mm net!) + 1F doors
+    # [Belt #2 Ø1mm twin copper wire on top of Course 10]
+    # Course 11: 1F lintels (solid continuous ring on twin copper wire!)
+    # Course 12: Inter-floor belt (solid continuous ring!)
+    # [Belt #3 Ø1mm twin copper wire on top of Course 12]
+    # Course 13: 2F sill (interior corridor doors open: 6 courses 13..18 = 46.25 mm tall)
+    # Courses 14-18: 2F windows (5 courses = 38.75 mm rough; -3.0 mm sill = 35.50 mm net!) + 2F interior doors
+    # [Belt #4 Ø1mm twin copper wire on top of Course 18]
+    # Course 19: 2F lintels (solid continuous ring on twin copper wire!)
+    # Course 20: Top cornice / frieze ring under roof (height 144.8 mm = 14.5 cm)
+    if C_1F_SILL <= c <= C_1F_WIN_END:
         opens.update(d1)
-    if 4 <= c <= 8:
+    if C_1F_WIN_START <= c <= C_1F_WIN_END:
         opens.update(w1)
-    if 11 <= c <= 16:
+    if C_2F_SILL <= c <= C_2F_WIN_END:
         opens.update(d2)
-    if 12 <= c <= 16:
+    if C_2F_WIN_START <= c <= C_2F_WIN_END:
         opens.update(w2)
     return sorted(opens)
 
@@ -231,16 +262,16 @@ def active_openings_on_course(wall, c):
 def active_typed_openings(wall, c):
     _, _, _, _, _, _, _, w1, d1, w2, d2 = wall
     res = []
-    if 3 <= c <= 8:
+    if C_1F_SILL <= c <= C_1F_WIN_END:
         for k in d1:
             res.append((k, "door"))
-    if 4 <= c <= 8:
+    if C_1F_WIN_START <= c <= C_1F_WIN_END:
         for k in w1:
             res.append((k, "win"))
-    if 11 <= c <= 16:
+    if C_2F_SILL <= c <= C_2F_WIN_END:
         for k in d2:
             res.append((k, "door"))
-    if 12 <= c <= 16:
+    if C_2F_WIN_START <= c <= C_2F_WIN_END:
         for k in w2:
             res.append((k, "win"))
     res.sort(key=lambda t: t[0])
@@ -248,144 +279,178 @@ def active_typed_openings(wall, c):
 
 
 def generate_all_bricks():
-    """Generate 100% ON-EDGE bricks for main walls, wider outer foundation collar (c=1..2), and optional interior walls."""
+    """
+    Generate all bricks:
+    - Courses 1-4: FLAT-LAID ("плашмя") 7.5 mm wide x 4.0 mm tall foundation (exterior W1..W12 + interior I1..I4).
+    - Courses 5-20: ON-EDGE ("на ребро") 4.0 mm wide x 7.5 mm tall walls (exterior W1..W12 + interior I1..I4).
+    """
     all_bricks = []
     prev_joints = defaultdict(set)
 
     for c in range(1, NUM_COURSES + 1):
+        flat = is_flat_course(c)
         h_owns_corners = (c % 2 == 1)
         z0 = course_z0(c)
-        dz = BRICK_W
+        dz = course_dz(c)
+        wall_thick = BRICK_W if flat else BRICK_H
 
-        # 1. Outer Foundation Collar (Courses 1-2 only — protrudes 4.15 mm around all 12 exterior walls!)
-        if c <= NUM_FOUNDATION_COURSES:
-            for wid, label, d, fix_q, qs_own, qe_own in FOUNDATION_COLLAR_WALLS:
-                if (d == "H" and h_owns_corners) or (d == "V" and not h_owns_corners):
-                    q0, q1 = qs_own, qe_own
-                else:
-                    q0, q1 = qs_own + 1, qe_own - 1
+        # At the Course 4 (flat, joint midpoint at 3.85 + (kf-1)*Q) -> Course 5 (on-edge, joint midpoint at 1.55 + (qb-1)*Q)
+        # transition, |(3.85 + (kf-1)*Q) - (1.55 + (qb-1)*Q)| = |2.30 + (kf - qb)*4.15| is >= 2.30 mm whenever qb != kf + 1!
+        # Map Course 4 joints kf -> {kf + 1} as forbidden on Course 5 so EVERY transition joint staggers >= 2.30 mm!
+        if c == NUM_FOUNDATION_COURSES + 1:
+            mapped = defaultdict(set)
+            for k_wid, jset in prev_joints.items():
+                mapped[k_wid] = {kf + 1 for kf in jset}
+            prev_joints = mapped
 
-                forb = prev_joints[wid]
-                intervals = decompose_q(q0, q1, forb)
-                cur_j = set()
-                for idx_i, (qa, qb) in enumerate(intervals):
-                    sz = qb - qa
-                    btype = ALLOWED_Q[sz]
-                    phys_len = sz * Q_UNIT - JOINT_H
-                    if d == "H":
-                        x0, dx = qa * Q_UNIT, phys_len
-                        y0, dy = fix_q * Q_UNIT, BRICK_H
-                    else:
-                        x0, dx = fix_q * Q_UNIT, BRICK_H
-                        y0, dy = qa * Q_UNIT, phys_len
-                    all_bricks.append({
-                        "c": c,
-                        "part": "collar",
-                        "wall": wid,
-                        "dir": d,
-                        "type": btype,
-                        "lintel": False,
-                        "x0": round(x0, 3),
-                        "y0": round(y0, 3),
-                        "z0": round(z0, 3),
-                        "dx": round(dx, 3),
-                        "dy": round(dy, 3),
-                        "dz": round(dz, 3),
-                    })
-                    if idx_i + 1 < len(intervals):
-                        cur_j.add(qb)
-                prev_joints[wid] = cur_j
-
-        # 2. Main Perimeter Walls (Liter A) + Optional Interior Stiffening Cross-Walls
-        for part, wall_list in (("main", LITER_A_WALLS), ("interior", INTERIOR_WALLS)):
+        for group_name, wall_list in (("exterior", LITER_A_WALLS), ("interior", INTERIOR_WALLS)):
             for w in wall_list:
                 wid, label, d, fix_g, s0_g, s1_g, *_ = w
-                fix_q = main_q(fix_g)
+                fix_center = grid_center(fix_g)
+                fix_pos0 = fix_center - wall_thick / 2.0
 
-                if part == "main":
-                    if (d == "H" and h_owns_corners) or (d == "V" and not h_owns_corners):
-                        q0 = main_q(s0_g)
-                        q1 = main_q(s1_g - 1) + 1
+                if flat:
+                    # Half-integer u-grid: u = kf + 0.5 (wall center g is at u = 4*g + 1.5 -> kf_center = 4*g + 1)
+                    part = "foundation" if group_name == "exterior" else "interior"
+                    if group_name == "exterior":
+                        owns = (d == "H" and h_owns_corners) or (d == "V" and not h_owns_corners)
+                        if owns:
+                            # Span [u_center(s0_g) - 1, u_center(s1_g - 1) + 1] -> kf in [4*s0_g, 4*(s1_g-1) + 2]
+                            kf0 = 4 * s0_g
+                            kf1 = 4 * (s1_g - 1) + 2
+                            # Strictly forbid joints at kf0+2 and kf1-2 so NO unbonded 2Q (7.7 mm) block sits alone
+                            # on a 7.5 x 7.5 mm corner square — every corner brick is >= 3Q (11.85/16 mm) and locks!
+                            forb = prev_joints[wid] | {kf0 + 2, kf1 - 2}
+                        else:
+                            # Butt infill between perpendicular 7.5 mm walls: [4*s0_g + 2, 4*(s1_g-1)]
+                            kf0 = 4 * s0_g + 2
+                            kf1 = 4 * (s1_g - 1)
+                            forb = prev_joints[wid]
                     else:
-                        q0 = main_q(s0_g) + 1
-                        q1 = main_q(s1_g - 1)
+                        # Interior flat foundation fits cleanly between W9 (g=5) and W10/W11 (g=15): [22..60]
+                        kf0 = 4 * (s0_g - 1) + 2   # 22
+                        kf1 = 4 * s1_g             # 60
+                        forb = prev_joints[wid]
+
+                    spans = decompose_q(kf0, kf1, forb)
+                    cur_j = set()
+                    for idx_i, (ka, kb) in enumerate(spans):
+                        sz = kb - ka
+                        assert sz in ALLOWED_Q, f"Disallowed flat Q-size {sz} on {wid} c={c}"
+                        btype = ALLOWED_Q[sz]
+                        phys_len = sz * Q_UNIT - JOINT_H
+                        ua = ka + 0.5
+                        pos0 = u_to_mm(ua) + JOINT_H / 2.0
+                        if d == "H":
+                            x0, dx = pos0, phys_len
+                            y0, dy = fix_pos0, wall_thick
+                        else:
+                            x0, dx = fix_pos0, wall_thick
+                            y0, dy = pos0, phys_len
+                        all_bricks.append({
+                            "c": c,
+                            "part": part,
+                            "wall": wid,
+                            "dir": d,
+                            "flat": True,
+                            "type": btype,
+                            "lintel": False,
+                            "x0": round(x0, 3),
+                            "y0": round(y0, 3),
+                            "z0": round(z0, 3),
+                            "dx": round(dx, 3),
+                            "dy": round(dy, 3),
+                            "dz": round(dz, 3),
+                        })
+                        if idx_i + 1 < len(spans):
+                            cur_j.add(kb)
+                    prev_joints[wid] = cur_j
                 else:
-                    # Interior cross-wall fits cleanly between W9 (qx=21) and W10/W11 (qx=61) -> [22..61)
-                    q0 = main_q(s0_g - 1) + 1  # 22
-                    q1 = main_q(s1_g)          # 61
+                    # On-edge wall courses (5..20) on integer u-grid
+                    part = "main" if group_name == "exterior" else "interior"
+                    if group_name == "exterior":
+                        if (d == "H" and h_owns_corners) or (d == "V" and not h_owns_corners):
+                            q0 = main_q(s0_g)
+                            q1 = main_q(s1_g - 1) + 1
+                        else:
+                            q0 = main_q(s0_g) + 1
+                            q1 = main_q(s1_g - 1)
+                    else:
+                        # Interior cross-wall fits cleanly between W9 (u_c=21.5) and W10/W11 (u_c=61.5) -> [22..61)
+                        q0 = main_q(s0_g - 1) + 1  # 22
+                        q1 = main_q(s1_g)          # 61
 
-                cur_opens = active_openings_on_course(w, c)
-                prev_opens = active_openings_on_course(w, c - 1) if c > 1 else []
-                bridged = sorted(k for k in prev_opens if k not in cur_opens)
-                forb = prev_joints[wid]
+                    cur_opens = active_openings_on_course(w, c)
+                    prev_opens = active_openings_on_course(w, c - 1) if c > 1 else []
+                    bridged = sorted(k for k in prev_opens if k not in cur_opens)
+                    forb = prev_joints[wid]
 
-                intervals = []
-                if bridged:
-                    # Lintel course resting on continuous twin Ø1.0 mm copper wire belt!
-                    # Avoid placing vertical joints directly over window jamb edges so lintel bricks
-                    # bridge cleanly across piers and onto the twin copper wires.
-                    assert not cur_opens, f"Mixed lintel + openings on {wid} c={c}"
-                    jamb_edges = set()
-                    bridged_spans = []
-                    for k in bridged:
-                        oa, ob = opening_q_span(k)
-                        jamb_edges.add(oa)
-                        jamb_edges.add(ob)
-                        bridged_spans.append((oa, ob))
-                    # Strictly avoid lower joints, avoid bricks floating 100% inside voids, AND avoid jamb edges
-                    raw_spans = decompose_q(
-                        q0, q1, forb,
-                        prefer_avoid=jamb_edges,
-                        avoid_contained_in=bridged_spans,
-                    )
-                    for pa, pb in raw_spans:
-                        over_opening = any(min(pb, ob) > max(pa, oa) for oa, ob in bridged_spans)
-                        intervals.append((pa, pb, over_opening))
-                elif cur_opens:
-                    cur = q0
-                    for k in cur_opens:
-                        oa, ob = opening_q_span(k)
-                        assert oa >= cur and ob <= q1, f"Opening {k} [{oa},{ob}] out of bounds [{q0},{q1}] on {wid} c={c}"
-                        if oa > cur:
-                            for pa, pb in decompose_q(cur, oa, forb):
+                    intervals = []
+                    if bridged:
+                        # Lintel course resting on continuous twin Ø1.0 mm copper wire belt!
+                        assert not cur_opens, f"Mixed lintel + openings on {wid} c={c}"
+                        jamb_edges = set()
+                        bridged_spans = []
+                        for k in bridged:
+                            oa, ob = opening_q_span(k)
+                            jamb_edges.add(oa)
+                            jamb_edges.add(ob)
+                            bridged_spans.append((oa, ob))
+                        raw_spans = decompose_q(
+                            q0, q1, forb,
+                            prefer_avoid=jamb_edges,
+                            avoid_contained_in=bridged_spans,
+                        )
+                        for pa, pb in raw_spans:
+                            over_opening = any(min(pb, ob) > max(pa, oa) for oa, ob in bridged_spans)
+                            intervals.append((pa, pb, over_opening))
+                    elif cur_opens:
+                        cur = q0
+                        for k in cur_opens:
+                            oa, ob = opening_q_span(k)
+                            assert oa >= cur and ob <= q1, f"Opening {k} [{oa},{ob}] out of bounds [{q0},{q1}] on {wid} c={c}"
+                            if oa > cur:
+                                for pa, pb in decompose_q(cur, oa, forb):
+                                    intervals.append((pa, pb, False))
+                            cur = ob
+                        if q1 > cur:
+                            for pa, pb in decompose_q(cur, q1, forb):
                                 intervals.append((pa, pb, False))
-                        cur = ob
-                    if q1 > cur:
-                        for pa, pb in decompose_q(cur, q1, forb):
-                            intervals.append((pa, pb, False))
-                else:
-                    for pa, pb in decompose_q(q0, q1, forb):
-                        intervals.append((pa, pb, False))
-
-                cur_j = set()
-                for idx_i, (qa, qb, is_lintel) in enumerate(intervals):
-                    sz = qb - qa
-                    assert sz in ALLOWED_Q, f"Disallowed Q-size {sz} on {wid} c={c}"
-                    btype = ALLOWED_Q[sz]
-                    phys_len = sz * Q_UNIT - JOINT_H
-                    if d == "H":
-                        x0, dx = qa * Q_UNIT, phys_len
-                        y0, dy = fix_q * Q_UNIT, BRICK_H
                     else:
-                        x0, dx = fix_q * Q_UNIT, BRICK_H
-                        y0, dy = qa * Q_UNIT, phys_len
-                    all_bricks.append({
-                        "c": c,
-                        "part": part,
-                        "wall": wid,
-                        "dir": d,
-                        "type": btype,
-                        "lintel": is_lintel,
-                        "x0": round(x0, 3),
-                        "y0": round(y0, 3),
-                        "z0": round(z0, 3),
-                        "dx": round(dx, 3),
-                        "dy": round(dy, 3),
-                        "dz": round(dz, 3),
-                    })
-                    if idx_i + 1 < len(intervals) and intervals[idx_i + 1][0] == qb:
-                        cur_j.add(qb)
-                prev_joints[wid] = cur_j
+                        for pa, pb in decompose_q(q0, q1, forb):
+                            intervals.append((pa, pb, False))
+
+                    cur_j = set()
+                    for idx_i, (qa, qb, is_lintel) in enumerate(intervals):
+                        sz = qb - qa
+                        assert sz in ALLOWED_Q, f"Disallowed Q-size {sz} on {wid} c={c}"
+                        btype = ALLOWED_Q[sz]
+                        phys_len = sz * Q_UNIT - JOINT_H
+                        pos0 = onedge_q_to_mm(qa)
+                        if d == "H":
+                            x0, dx = pos0, phys_len
+                            y0, dy = fix_pos0, wall_thick
+                        else:
+                            x0, dx = fix_pos0, wall_thick
+                            y0, dy = pos0, phys_len
+                        all_bricks.append({
+                            "c": c,
+                            "part": part,
+                            "wall": wid,
+                            "dir": d,
+                            "flat": False,
+                            "type": btype,
+                            "lintel": is_lintel,
+                            "x0": round(x0, 3),
+                            "y0": round(y0, 3),
+                            "z0": round(z0, 3),
+                            "dx": round(dx, 3),
+                            "dy": round(dy, 3),
+                            "dz": round(dz, 3),
+                        })
+                        if idx_i + 1 < len(intervals) and intervals[idx_i + 1][0] == qb:
+                            cur_j.add(qb)
+                    prev_joints[wid] = cur_j
 
     return all_bricks
 
@@ -393,14 +458,15 @@ def generate_all_bricks():
 def generate_copper_wire_belts():
     """
     Generate exact 3D twin-rail Ø1.0 mm copper wire reinforcement belts placed ON TOP of
-    Courses 2, 8, 10, and 16:
-    - Outer loop: 1.0 mm inside exterior wall face (spans 0.5..1.5 mm of 4.0 mm wall)
-    - Inner loop: 1.0 mm inside interior wall face (spans 2.5..3.5 mm of 4.0 mm wall)
+    Courses 4 (top of flat plinth), 10 (1F lintels), 12 (inter-floor), and 18 (2F lintels):
+    - Outer loop: 1.0 mm outside wall centerline (0.5..1.5 mm inside exterior 4.0 mm wall face)
+    - Inner loop: 1.0 mm inside wall centerline (2.5..3.5 mm inside interior 4.0 mm wall face)
     - Spacing = 2.0 mm center-to-center -> ZERO brick rocking on 4.0 mm walls!
+    - On top of Course 4 (7.5 mm flat foundation), both rails sit centered with 2.25 mm stone margin on each side!
     - Plus twin anchor wires along optional interior stiffening walls I1..I4.
     """
     wires = []
-    n = len(PERIMETER_POLYGON_Q)
+    n = len(PERIMETER_POLYGON_G)
 
     for bc in WIRE_BELT_COURSES:
         zc = round(belt_z_center(bc), 3)
@@ -409,10 +475,10 @@ def generate_copper_wire_belts():
         for strand_idx, offset_sign in ((0, +1.0), (1, -1.0)):
             pts = []
             for i in range(n):
-                qx, qy, _, n_next = PERIMETER_POLYGON_Q[i]
-                _, _, _, n_prev = PERIMETER_POLYGON_Q[(i - 1) % n]
-                xc = qx * Q_UNIT + BRICK_H / 2.0
-                yc = qy * Q_UNIT + BRICK_H / 2.0
+                gx, gy, _, n_next = PERIMETER_POLYGON_G[i]
+                _, _, _, n_prev = PERIMETER_POLYGON_G[(i - 1) % n]
+                xc = grid_center(gx)
+                yc = grid_center(gy)
                 px = xc + offset_sign * 1.0 * (n_prev[0] + n_next[0])
                 py = yc + offset_sign * 1.0 * (n_prev[1] + n_next[1])
                 pts.append((round(px, 3), round(py, 3)))
@@ -420,7 +486,7 @@ def generate_copper_wire_belts():
             for i in range(n):
                 x0, y0 = pts[i]
                 x1, y1 = pts[(i + 1) % n]
-                wid = PERIMETER_POLYGON_Q[i][2]
+                wid = PERIMETER_POLYGON_G[i][2]
                 wires.append({
                     "belt_c": bc,
                     "part": "main",
@@ -434,10 +500,10 @@ def generate_copper_wire_belts():
                 })
 
         # 2. Optional interior cross-wall twin wires (anchored from W9 inner rail to W10/W11 inner rail)
-        x_w9_inner = round(main_q(5) * Q_UNIT + BRICK_H / 2.0 + 1.0, 3)   # W9 outward is -X, inner is +1.0
-        x_e_inner = round(main_q(15) * Q_UNIT + BRICK_H / 2.0 - 1.0, 3)   # W10/W11 outward is +X, inner is -1.0
+        x_w9_inner = round(grid_center(5) + 1.0, 3)    # W9 outward is -X, inner is +1.0
+        x_e_inner = round(grid_center(15) - 1.0, 3)    # W10/W11 outward is +X, inner is -1.0
         for wid, _, _, fix_g, *_ in INTERIOR_WALLS:
-            yc_wall = main_q(fix_g) * Q_UNIT + BRICK_H / 2.0
+            yc_wall = grid_center(fix_g)
             for strand_idx, dy_off in ((0, -1.0), (1, +1.0)):
                 py = round(yc_wall + dy_off, 3)
                 wires.append({
@@ -458,7 +524,7 @@ def generate_copper_wire_belts():
 def generate_windowsills_and_frames():
     """
     Generate:
-    1. 3.0 mm projecting architectural windowsills (подоконники) sitting on Courses 3 & 11
+    1. 3.0 mm projecting architectural windowsills (подоконники) sitting on Courses 5 & 13
        inside every window opening (94 windows total on Liter A), turning the 38.75 mm 5-course
        rough opening into an EXACT 35.50 x 25.50 mm net pocket for 3.5 x 2.5 cm windows!
     2. Exact 25.0 x 35.0 x 3.0 mm preview window frame boxes (toggleable in 3D viewer to prove fit!).
@@ -467,52 +533,51 @@ def generate_windowsills_and_frames():
     frames = []
     clear_open_w = round(6 * Q_UNIT + JOINT_H, 3)  # 25.50 mm
 
-    for floor_idx, sill_course, open_start_c in ((1, 4, 4), (2, 12, 12)):
-        z_sill_base = course_top_h(open_start_c - 1)  # top of sill course (24.00 / 88.00 mm)
-        z_frame_base = z_sill_base + SILL_THICKNESS + 0.25  # 27.25 / 91.25 mm (+0.25 mm glue)
+    for floor_idx, open_start_c in ((1, C_1F_WIN_START), (2, C_2F_WIN_START)):
+        z_sill_base = course_top_h(open_start_c - 1)         # top of sill course (25.50 / 89.50 mm)
+        z_frame_base = z_sill_base + SILL_THICKNESS + 0.25   # 28.75 / 92.75 mm (+0.25 mm glue)
 
         for w in LITER_A_WALLS:
             wid, _, d, fix_g, _, _, out_n, w1, _, w2, _ = w
             wins = w1 if floor_idx == 1 else w2
-            fix_q = main_q(fix_g)
+            c_fix = grid_center(fix_g)
+            wall_min = c_fix - BRICK_H / 2.0
             for k in wins:
                 oa, ob = opening_q_span(k)
+                open_start_mm = onedge_q_to_mm(oa) - JOINT_H
                 if d == "H":
-                    ox0 = oa * Q_UNIT - JOINT_H
-                    # Outward is -Y (out_n[1] == -1) or +Y (out_n[1] == +1)
                     if out_n[1] < 0:
-                        sy0 = fix_q * Q_UNIT - SILL_OVERHANG_OUT
+                        sy0 = wall_min - SILL_OVERHANG_OUT
                     else:
-                        sy0 = fix_q * Q_UNIT - SILL_OVERHANG_IN
+                        sy0 = wall_min - SILL_OVERHANG_IN
                     sdy = BRICK_H + SILL_OVERHANG_OUT + SILL_OVERHANG_IN  # 6.0 mm
                     sills.append({
-                        "c": sill_course, "floor": floor_idx, "wall": wid, "k": k,
-                        "x0": round(ox0 + 0.1, 3), "y0": round(sy0, 3), "z0": round(z_sill_base + 0.05, 3),
+                        "c": open_start_c, "floor": floor_idx, "wall": wid, "k": k,
+                        "x0": round(open_start_mm + 0.1, 3), "y0": round(sy0, 3), "z0": round(z_sill_base + 0.05, 3),
                         "dx": round(clear_open_w - 0.2, 3), "dy": round(sdy, 3), "dz": round(SILL_THICKNESS - 0.05, 3),
                     })
                     frames.append({
-                        "c": sill_course, "floor": floor_idx, "wall": wid, "k": k,
-                        "x0": round(ox0 + (clear_open_w - 25.0) / 2.0, 3),
-                        "y0": round(fix_q * Q_UNIT + 0.5, 3),
+                        "c": open_start_c, "floor": floor_idx, "wall": wid, "k": k,
+                        "x0": round(open_start_mm + (clear_open_w - 25.0) / 2.0, 3),
+                        "y0": round(wall_min + 0.5, 3),
                         "z0": round(z_frame_base, 3),
                         "dx": 25.0, "dy": 3.0, "dz": 35.0,
                     })
                 else:
-                    oy0 = oa * Q_UNIT - JOINT_H
                     if out_n[0] < 0:
-                        sx0 = fix_q * Q_UNIT - SILL_OVERHANG_OUT
+                        sx0 = wall_min - SILL_OVERHANG_OUT
                     else:
-                        sx0 = fix_q * Q_UNIT - SILL_OVERHANG_IN
+                        sx0 = wall_min - SILL_OVERHANG_IN
                     sdx = BRICK_H + SILL_OVERHANG_OUT + SILL_OVERHANG_IN  # 6.0 mm
                     sills.append({
-                        "c": sill_course, "floor": floor_idx, "wall": wid, "k": k,
-                        "x0": round(sx0, 3), "y0": round(oy0 + 0.1, 3), "z0": round(z_sill_base + 0.05, 3),
+                        "c": open_start_c, "floor": floor_idx, "wall": wid, "k": k,
+                        "x0": round(sx0, 3), "y0": round(open_start_mm + 0.1, 3), "z0": round(z_sill_base + 0.05, 3),
                         "dx": round(sdx, 3), "dy": round(clear_open_w - 0.2, 3), "dz": round(SILL_THICKNESS - 0.05, 3),
                     })
                     frames.append({
-                        "c": sill_course, "floor": floor_idx, "wall": wid, "k": k,
-                        "x0": round(fix_q * Q_UNIT + 0.5, 3),
-                        "y0": round(oy0 + (clear_open_w - 25.0) / 2.0, 3),
+                        "c": open_start_c, "floor": floor_idx, "wall": wid, "k": k,
+                        "x0": round(wall_min + 0.5, 3),
+                        "y0": round(open_start_mm + (clear_open_w - 25.0) / 2.0, 3),
                         "z0": round(z_frame_base, 3),
                         "dx": 3.0, "dy": 25.0, "dz": 35.0,
                     })
@@ -528,18 +593,31 @@ def validate_physics(bricks, wires, sills, frames):
 
     errors = []
 
-    # Suite 1 & 2: 100% ON-EDGE brick dimensions & ZERO same-course collisions across ALL 28 walls (main+collar+interior)
+    # Suite 1 & 2: Exact FLAT-LAID (c=1..4) / ON-EDGE (c=5..20) brick dimensions, positive vertical gaps,
+    # and ZERO same-course collisions across ALL 16 walls (12 exterior + 4 interior)
     allowed_lens = (
         round(4 * Q_UNIT - JOINT_H, 3),  # 16.0
         round(3 * Q_UNIT - JOINT_H, 3),  # 11.85
         round(2 * Q_UNIT - JOINT_H, 3),  # 7.70
     )
+    for c in range(2, NUM_COURSES + 1):
+        gap = course_z0(c) - course_top_h(c - 1)
+        expected_gap = WIRE_BED_GAP if ((c - 1) in WIRE_BELT_COURSES) else JOINT_V
+        if abs(gap - expected_gap) > 1e-6:
+            errors.append(f"BAD VERTICAL GAP c={c-1}->{c}: {gap:.3f} mm (expected {expected_gap:.3f})")
+
     for c, blist in sorted(by_course.items()):
+        exp_w = BRICK_W if is_flat_course(c) else BRICK_H
+        exp_dz = BRICK_H if is_flat_course(c) else BRICK_W
         for i, a in enumerate(blist):
             L = round(max(a["dx"], a["dy"]), 3)
             W = round(min(a["dx"], a["dy"]), 3)
-            if abs(W - BRICK_H) > 1e-6 or abs(a["dz"] - BRICK_W) > 1e-6:
-                errors.append(f"NOT ON-EDGE c={c} {a['wall']}: {a['dx']}x{a['dy']}x{a['dz']} (expected W={BRICK_H}, dz={BRICK_W})")
+            if abs(W - exp_w) > 1e-6 or abs(a["dz"] - exp_dz) > 1e-6:
+                mode = "FLAT" if is_flat_course(c) else "ON-EDGE"
+                errors.append(
+                    f"NOT {mode} c={c} {a['wall']}: {a['dx']}x{a['dy']}x{a['dz']} "
+                    f"(expected W={exp_w}, dz={exp_dz})"
+                )
             if not any(abs(L - target) < 1e-3 for target in allowed_lens):
                 errors.append(f"BAD LENGTH c={c} {a['wall']}: L={L} (allowed {allowed_lens})")
             for j in range(i + 1, len(blist)):
@@ -552,8 +630,10 @@ def validate_physics(bricks, wires, sills, frames):
                         f"vs {b['wall']}({b['x0']},{b['y0']},{b['dx']}x{b['dy']})"
                     )
 
-    # Suite 3: Gravity & balance on normal courses + continuous twin copper wire bearing on lintel courses (9 & 17)
+    # Suite 3: Gravity & balance on normal courses (including flat->on-edge transition c=4->5!)
+    # + continuous twin copper wire bearing on lintel courses (11 & 19)
     min_support_ratio = 999.0
+    min_transition_support = 999.0
     wires_by_belt = defaultdict(list)
     for wr in wires:
         wires_by_belt[wr["belt_c"]].append(wr)
@@ -563,12 +643,10 @@ def validate_physics(bricks, wires, sills, frames):
         below = by_course[c - 1]
         is_wire_supported_course = ((c - 1) in WIRE_BELT_COURSES)
         for a in by_course[c]:
-            if a["part"] == "collar":
-                valid_below = [b for b in below if b["part"] == "collar"]
-            elif a["part"] == "main":
-                valid_below = [b for b in below if b["part"] == "main"]
+            if a["part"] in ("foundation", "main"):
+                valid_below = [b for b in below if b["part"] in ("foundation", "main")]
             else:
-                valid_below = [b for b in below if b["part"] in ("interior", "main")]
+                valid_below = [b for b in below if b["part"] in ("interior", "foundation", "main")]
 
             total_area = a["dx"] * a["dy"]
             sup_area = 0.0
@@ -586,7 +664,6 @@ def validate_physics(bricks, wires, sills, frames):
                     sup_spans.append((s0, s1))
 
             if a["lintel"]:
-                # Lintel brick spanning a 25.5 mm opening MUST sit squarely on TWO parallel Ø1.0 mm copper wires!
                 if not is_wire_supported_course:
                     errors.append(f"LINTEL WITHOUT COPPER WIRE BELT c={c} {a['wall']} at ({a['x0']},{a['y0']})")
                     continue
@@ -596,7 +673,6 @@ def validate_physics(bricks, wires, sills, frames):
                     wx0, wx1 = min(wr["x0"], wr["x1"]), max(wr["x0"], wr["x1"])
                     wy0, wy1 = min(wr["y0"], wr["y1"]), max(wr["y0"], wr["y1"])
                     if is_h:
-                        # Wire must run along entire brick length (tolerance 1.1 mm at corner bend) and lie inside y-width
                         if (a["y0"] + 0.4 <= wr["y0"] <= a["y0"] + a["dy"] - 0.4
                                 and wx0 <= a["x0"] + 1.1 and wx1 >= a["x0"] + a["dx"] - 1.1):
                             supporting_strands += 1
@@ -625,36 +701,40 @@ def validate_physics(bricks, wires, sills, frames):
                     errors.append(f"UNBALANCED c={c} {a['wall']} ({a['x0']},{a['y0']})")
                 ratio = sup_area / total_area
                 min_support_ratio = min(min_support_ratio, ratio)
+                if c == NUM_FOUNDATION_COURSES + 1:
+                    min_transition_support = min(min_transition_support, ratio)
                 if ratio < 0.85:
                     errors.append(f"LOW SUPPORT c={c} {a['wall']}: {ratio*100:.1f}%")
 
-    # Suite 4: ALL 12 Main Corners (Courses 1..18) AND ALL 12 Outer Foundation Collar Corners (Courses 1..2) locked & alternating!
+    # Suite 4: ALL 12 Perimeter Corners locked, alternating, AND truly bonded across ALL 20 Courses!
+    # On flat foundation courses (1..4), verify every corner brick extends >= 3.0 mm PAST the 7.5x7.5 corner square!
     for c in range(1, NUM_COURSES + 1):
         expected_dir = "H" if (c % 2 == 1) else "V"
-        main_c = [b for b in by_course[c] if b["part"] == "main"]
-        for (qx, qy) in MAIN_CORNERS_Q:
-            cx, cy = qx * Q_UNIT + BRICK_H / 2.0, qy * Q_UNIT + BRICK_H / 2.0
-            hits = [b for b in main_c if b["x0"] <= cx <= b["x0"] + b["dx"] and b["y0"] <= cy <= b["y0"] + b["dy"]]
+        ext_c = [b for b in by_course[c] if b["part"] in ("foundation", "main")]
+        for (gx, gy) in MAIN_CORNERS_G:
+            cx, cy = grid_center(gx), grid_center(gy)
+            hits = [b for b in ext_c if b["x0"] <= cx <= b["x0"] + b["dx"] and b["y0"] <= cy <= b["y0"] + b["dy"]]
             if len(hits) != 1 or hits[0]["dir"] != expected_dir:
-                errors.append(f"MAIN CORNER ({qx},{qy}) c={c}: hits={len(hits)} dir={[h['dir'] for h in hits]} exp={expected_dir}")
-        if c <= NUM_FOUNDATION_COURSES:
-            col_c = [b for b in by_course[c] if b["part"] == "collar"]
-            for (qx, qy) in COLLAR_CORNERS_Q:
-                cx, cy = qx * Q_UNIT + BRICK_H / 2.0, qy * Q_UNIT + BRICK_H / 2.0
-                hits = [b for b in col_c if b["x0"] <= cx <= b["x0"] + b["dx"] and b["y0"] <= cy <= b["y0"] + b["dy"]]
-                if len(hits) != 1 or hits[0]["dir"] != expected_dir:
-                    errors.append(f"COLLAR CORNER ({qx},{qy}) c={c}: hits={len(hits)} dir={[h['dir'] for h in hits]} exp={expected_dir}")
+                errors.append(f"CORNER ({gx},{gy}) c={c}: hits={len(hits)} dir={[h['dir'] for h in hits]} exp={expected_dir}")
+                continue
+            if is_flat_course(c):
+                hb = hits[0]
+                if hb["dir"] == "H":
+                    lap = max((hb["x0"] + hb["dx"]) - (cx + BRICK_W / 2.0), (cx - BRICK_W / 2.0) - hb["x0"])
+                else:
+                    lap = max((hb["y0"] + hb["dy"]) - (cy + BRICK_W / 2.0), (cy - BRICK_W / 2.0) - hb["y0"])
+                if lap < 3.0:
+                    errors.append(
+                        f"UNBONDED FLAT CORNER ({gx},{gy}) c={c} {hb['wall']}: lap={lap:.2f} mm < 3.0 mm (type={hb['type']})"
+                    )
 
-    # Suite 5: Running-bond vertical joint stagger across ALL consecutive courses on ALL 28 walls
+    # Suite 5: Running-bond vertical joint stagger across ALL 19 transitions (incl. flat->on-edge 4->5!) & ALL 16 walls
     min_joint_stagger = 999.0
-    all_wall_dirs = (
-        [(w[0], w[2], 1, NUM_COURSES) for w in LITER_A_WALLS] +
-        [(w[0], w[2], 1, NUM_FOUNDATION_COURSES) for w in FOUNDATION_COLLAR_WALLS] +
-        [(w[0], w[2], 1, NUM_COURSES) for w in INTERIOR_WALLS]
-    )
-    for wid, d, c_start, c_end in all_wall_dirs:
-        for c1 in range(c_start, c_end):
+    all_wall_dirs = [(w[0], w[2]) for w in LITER_A_WALLS] + [(w[0], w[2]) for w in INTERIOR_WALLS]
+    for wid, d in all_wall_dirs:
+        for c1 in range(1, NUM_COURSES):
             c2 = c1 + 1
+
             def internal_joints(blist):
                 s = sorted(blist, key=lambda b: b["x0"] if d == "H" else b["y0"])
                 pts = []
@@ -664,6 +744,7 @@ def validate_physics(bricks, wires, sills, frames):
                     if abs((start_n - end_i) - JOINT_H) < 0.08:
                         pts.append((end_i + start_n) / 2.0)
                 return pts
+
             j1 = internal_joints([b for b in by_course[c1] if b["wall"] == wid])
             j2 = internal_joints([b for b in by_course[c2] if b["wall"] == wid])
             for p1 in j1:
@@ -671,13 +752,14 @@ def validate_physics(bricks, wires, sills, frames):
                     dist = abs(p1 - p2)
                     min_joint_stagger = min(min_joint_stagger, dist)
                     if dist < 2.0:
-                        errors.append(f"ALIGNED VERTICAL JOINTS {wid} c={c1}->{c2}: {p1:.2f} vs {p2:.2f} (dist={dist:.2f}mm)")
+                        errors.append(
+                            f"ALIGNED VERTICAL JOINTS {wid} c={c1}->{c2}: {p1:.2f} vs {p2:.2f} (dist={dist:.2f}mm)"
+                        )
 
     # Suite 6: Exact 35.0 x 25.0 mm window frame fit inside EVERY one of the 94 openings (ZERO brick/wire/sill clash!)
     for fr in frames:
-        fc_start = 4 if fr["floor"] == 1 else 12
-        fc_end = 8 if fr["floor"] == 1 else 16
-        # Must fit vertically between sill top and copper wire belt bottom
+        fc_start = C_1F_WIN_START if fr["floor"] == 1 else C_2F_WIN_START
+        fc_end = C_1F_WIN_END if fr["floor"] == 1 else C_2F_WIN_END
         sill_top = course_top_h(fc_start - 1) + SILL_THICKNESS
         belt_bot = belt_z_center(fc_end) - WIRE_DIAM / 2.0
         if fr["z0"] < sill_top - 1e-6 or fr["z0"] + fr["dz"] > belt_bot + 1e-6:
@@ -685,7 +767,11 @@ def validate_physics(bricks, wires, sills, frames):
                 f"WINDOW HEIGHT CLASH {fr['wall']} f={fr['floor']} k={fr['k']}: "
                 f"frame [{fr['z0']}..{fr['z0']+fr['dz']}] vs clear [{sill_top}..{belt_bot}]"
             )
-        # Must NOT collide with any brick in the 5 window courses
+        # Also verify tight PVA mode clearance >= 35.0 mm
+        sill_top_tight = course_top_h(fc_start - 1, 4.15, 7.65, 0.95) + SILL_THICKNESS
+        belt_bot_tight = belt_z_center(fc_end, 4.15, 7.65, 0.95, 0.15) - WIRE_DIAM / 2.0
+        if belt_bot_tight - sill_top_tight < 35.0 + 0.15:
+            errors.append(f"TIGHT-MODE WINDOW CLEARANCE TOO SMALL f={fr['floor']}: {belt_bot_tight - sill_top_tight:.2f} mm")
         for c in range(fc_start, fc_end + 1):
             for b in by_course[c]:
                 if b["wall"] != fr["wall"]:
@@ -695,26 +781,108 @@ def validate_physics(bricks, wires, sills, frames):
                 if ox > 1e-6 and oy > 1e-6:
                     errors.append(f"WINDOW FRAME COLLIDES WITH BRICK c={c} {fr['wall']} k={fr['k']}")
 
-    # Suite 7: Foundation collar gap & symmetry check (protrudes >= 4.0 mm outward around all 12 exterior walls!)
-    for c in (1, 2):
-        main_c = [b for b in by_course[c] if b["part"] == "main"]
-        col_c = [b for b in by_course[c] if b["part"] == "collar"]
-        if len(col_c) < 100:
-            errors.append(f"COLLAR TOO SMALL c={c}: only {len(col_c)} bricks")
-        # Check exact outer bounding box of collar > main by >= 4.0 mm on all 4 sides
-        m_xmin = min(b["x0"] for b in main_c)
-        m_xmax = max(b["x0"] + b["dx"] for b in main_c)
-        m_ymin = min(b["y0"] for b in main_c)
-        m_ymax = max(b["y0"] + b["dy"] for b in main_c)
-        c_xmin = min(b["x0"] for b in col_c)
-        c_xmax = max(b["x0"] + b["dx"] for b in col_c)
-        c_ymin = min(b["y0"] for b in col_c)
-        c_ymax = max(b["y0"] + b["dy"] for b in col_c)
-        if not (m_xmin - c_xmin >= 4.0 and c_xmax - m_xmax >= 4.0 and m_ymin - c_ymin >= 4.0 and c_ymax - m_ymax >= 4.0):
+    # Suite 7: Flat-laid foundation symmetrical plinth ledge check (protrudes >= 1.65 mm outward on ALL 4 sides
+    # vs 4.0 mm on-edge walls above, AND every Course 5 on-edge brick across ALL 12 walls sits symmetrically
+    # inside Course 4 plinth with >= 1.74 mm transverse ledge on both sides!)
+    c4_found = [b for b in by_course[NUM_FOUNDATION_COURSES] if b["part"] == "foundation"]
+    c5_main = [b for b in by_course[NUM_FOUNDATION_COURSES + 1] if b["part"] == "main"]
+    m_xmin = min(b["x0"] for b in c5_main)
+    m_xmax = max(b["x0"] + b["dx"] for b in c5_main)
+    m_ymin = min(b["y0"] for b in c5_main)
+    m_ymax = max(b["y0"] + b["dy"] for b in c5_main)
+    for c in range(1, NUM_FOUNDATION_COURSES + 1):
+        fc = [b for b in by_course[c] if b["part"] == "foundation"]
+        if len(fc) < 120:
+            errors.append(f"FOUNDATION COURSE TOO SMALL c={c}: only {len(fc)} bricks")
+        f_xmin = min(b["x0"] for b in fc)
+        f_xmax = max(b["x0"] + b["dx"] for b in fc)
+        f_ymin = min(b["y0"] for b in fc)
+        f_ymax = max(b["y0"] + b["dy"] for b in fc)
+        if not (m_xmin - f_xmin >= 1.65 and f_xmax - m_xmax >= 1.65 and m_ymin - f_ymin >= 1.65 and f_ymax - m_ymax >= 1.65):
             errors.append(
-                f"FOUNDATION PROTRUSION < 4mm c={c}: "
-                f"L={m_xmin-c_xmin:.2f} R={c_xmax-m_xmax:.2f} N={m_ymin-c_ymin:.2f} S={c_ymax-m_ymax:.2f}"
+                f"FOUNDATION PLINTH PROTRUSION < 1.65mm c={c}: "
+                f"W={m_xmin-f_xmin:.2f} E={f_xmax-m_xmax:.2f} N={m_ymin-f_ymin:.2f} S={f_ymax-m_ymax:.2f}"
             )
+    for b5 in c5_main:
+        under = [
+            b4 for b4 in c4_found
+            if b4["x0"] < b5["x0"] + b5["dx"] - 1e-6 and b4["x0"] + b4["dx"] > b5["x0"] + 1e-6
+            and b4["y0"] < b5["y0"] + b5["dy"] - 1e-6 and b4["y0"] + b4["dy"] > b5["y0"] + 1e-6
+        ]
+        if not under:
+            errors.append(f"C5 BRICK HAS NO C4 PLINTH SUPPORT {b5['wall']} ({b5['x0']},{b5['y0']})")
+            continue
+        if b5["dir"] == "H":
+            l_a = b5["y0"] - min(b4["y0"] for b4 in under)
+            l_b = max(b4["y0"] + b4["dy"] for b4 in under) - (b5["y0"] + b5["dy"])
+        else:
+            l_a = b5["x0"] - min(b4["x0"] for b4 in under)
+            l_b = max(b4["x0"] + b4["dx"] for b4 in under) - (b5["x0"] + b5["dx"])
+        if l_a < FOUNDATION_LEDGE - 0.01 or l_b < FOUNDATION_LEDGE - 0.01:
+            errors.append(
+                f"ASYMMETRIC/INSUFFICIENT PLINTH LEDGE c=5 {b5['wall']} ({b5['x0']},{b5['y0']}): "
+                f"sideA={l_a:.2f}mm, sideB={l_b:.2f}mm (expected >= {FOUNDATION_LEDGE:.2f}mm)"
+            )
+    # Check Belt #1 wires sit well inside the 7.5 mm flat foundation top (Course 4)
+    for wr in wires_by_belt[NUM_FOUNDATION_COURSES]:
+        if wr["part"] != "main":
+            continue
+        wm = next(w for w in LITER_A_WALLS if w[0] == wr["wall"])
+        c_fix = grid_center(wm[3])
+        coord = wr["y0"] if wm[2] == "H" else wr["x0"]
+        if abs(coord - c_fix) > BRICK_W / 2.0 - WIRE_DIAM / 2.0 - 1.5:
+            errors.append(f"BELT #1 WIRE TOO CLOSE TO PLINTH EDGE {wr['wall']}: offset={abs(coord-c_fix):.2f} mm")
+
+    # Check tight PVA mode (xy_scale=0.992, pitch_flat=4.15, pitch_vert=7.65, joint_v=0.15, wire_extra=0.95)
+    # has ZERO brick-brick, sill-brick, and frame-brick 3D collisions!
+    ext_all = [b for b in bricks if b["part"] in ("foundation", "main")]
+    cx_mid = max(b["x0"] + b["dx"] for b in ext_all) * 0.5
+    cy_mid = max(b["y0"] + b["dy"] for b in ext_all) * 0.5
+    tight_xy = 0.992
+    tight_z0_cache = {c: course_z0(c, 4.15, 7.65, 0.95) for c in range(1, NUM_COURSES + 1)}
+
+    def tight_brick_box(b):
+        bx_c = (b["x0"] + b["dx"] * 0.5 - cx_mid) * tight_xy + cx_mid
+        by_c = (b["y0"] + b["dy"] * 0.5 - cy_mid) * tight_xy + cy_mid
+        bz0 = tight_z0_cache[b["c"]]
+        return (bx_c - b["dx"] * 0.5, by_c - b["dy"] * 0.5, bz0, bx_c + b["dx"] * 0.5, by_c + b["dy"] * 0.5, bz0 + b["dz"])
+
+    tight_boxes_by_c = {c: [tight_brick_box(b) for b in by_course[c]] for c in range(1, NUM_COURSES + 1)}
+    for c in range(1, NUM_COURSES + 1):
+        tboxes = tight_boxes_by_c[c]
+        blist = by_course[c]
+        for i in range(len(tboxes)):
+            a = tboxes[i]
+            for j in range(i + 1, len(tboxes)):
+                b = tboxes[j]
+                if min(a[3], b[3]) - max(a[0], b[0]) > 1e-6 and min(a[4], b[4]) - max(a[1], b[1]) > 1e-6:
+                    errors.append(f"TIGHT-MODE BRICK COLLISION c={c}: {blist[i]['wall']} vs {blist[j]['wall']}")
+    for s in sills:
+        sx_c = (s["x0"] + s["dx"] * 0.5 - cx_mid) * tight_xy + cx_mid
+        sy_c = (s["y0"] + s["dy"] * 0.5 - cy_mid) * tight_xy + cy_mid
+        sdx = s["dx"] * tight_xy if s["dx"] > s["dy"] else s["dx"]
+        sdy = s["dy"] * tight_xy if s["dy"] > s["dx"] else s["dy"]
+        sz0 = course_top_h(s["c"] - 1, 4.15, 7.65, 0.95) + 0.05
+        sb = (sx_c - sdx * 0.5, sy_c - sdy * 0.5, sz0, sx_c + sdx * 0.5, sy_c + sdy * 0.5, sz0 + s["dz"])
+        for c in (s["c"] - 1, s["c"], s["c"] + 1):
+            for idx_b, bb in enumerate(tight_boxes_by_c.get(c, ())):
+                if (min(sb[3], bb[3]) - max(sb[0], bb[0]) > 1e-4
+                        and min(sb[4], bb[4]) - max(sb[1], bb[1]) > 1e-4
+                        and min(sb[5], bb[5]) - max(sb[2], bb[2]) > 1e-4):
+                    errors.append(f"TIGHT-MODE SILL COLLISION {s['wall']} c={s['c']} vs {by_course[c][idx_b]['wall']} c={c}")
+    for fr in frames:
+        fx_c = (fr["x0"] + fr["dx"] * 0.5 - cx_mid) * tight_xy + cx_mid
+        fy_c = (fr["y0"] + fr["dy"] * 0.5 - cy_mid) * tight_xy + cy_mid
+        fz0 = course_top_h(fr["c"] - 1, 4.15, 7.65, 0.95) + SILL_THICKNESS + 0.15
+        fb = (fx_c - fr["dx"] * 0.5, fy_c - fr["dy"] * 0.5, fz0, fx_c + fr["dx"] * 0.5, fy_c + fr["dy"] * 0.5, fz0 + fr["dz"])
+        for c in range(fr["c"], fr["c"] + 5):
+            for idx_b, bb in enumerate(tight_boxes_by_c.get(c, ())):
+                if by_course[c][idx_b]["wall"] != fr["wall"]:
+                    continue
+                if (min(fb[3], bb[3]) - max(fb[0], bb[0]) > 1e-4
+                        and min(fb[4], bb[4]) - max(fb[1], bb[1]) > 1e-4
+                        and min(fb[5], bb[5]) - max(fb[2], bb[2]) > 1e-4):
+                    errors.append(f"TIGHT-MODE FRAME COLLISION {fr['wall']} c={c} k={fr['k']}")
 
     # Suite 8: Exact BTI opening counts & zero sill-brick 3D collisions
     for s in sills:
@@ -742,18 +910,21 @@ def validate_physics(bricks, wires, sills, frames):
 
     return errors, {
         "min_support_pct": round(min_support_ratio * 100.0, 1),
+        "min_transition_support_pct": round(min_transition_support * 100.0, 1),
         "min_joint_stagger_mm": round(min_joint_stagger, 3),
         "lintel_bricks_wire_verified": lintel_wire_verified,
         "window_clear_w_mm": clear_open_w,
         "window_rough_h_mm": rough_open_h,
         "window_net_h_mm": net_open_h,
         "windows_verified": len(frames),
+        "foundation_height_mm": round(course_top_h(NUM_FOUNDATION_COURSES), 2),
+        "foundation_ledge_mm": round(FOUNDATION_LEDGE, 2),
     }
 
 
 def summarize(bricks, wires, sills):
     stats = {}
-    for p in ("main", "collar", "interior"):
+    for p in ("foundation", "main", "interior"):
         pb = [b for b in bricks if b["part"] == p]
         counts = Counter(b["type"] for b in pb)
         raw_needed = counts["F"] + math.ceil(counts["H"] / 2) + counts["T"]
@@ -766,8 +937,8 @@ def summarize(bricks, wires, sills):
             "raw_with_10pct_reserve": math.ceil(raw_needed * 1.10),
         }
 
-    # Combined Liter A (main walls + outer foundation collar)
-    ab = [b for b in bricks if b["part"] in ("main", "collar")]
+    # Combined Liter A (4-course flat foundation + 16-course on-edge main walls)
+    ab = [b for b in bricks if b["part"] in ("foundation", "main")]
     ac = Counter(b["type"] for b in ab)
     a_raw = ac["F"] + math.ceil(ac["H"] / 2) + ac["T"]
     stats["liter_a_total"] = {
@@ -775,6 +946,16 @@ def summarize(bricks, wires, sills):
         "F": ac["F"], "H": ac["H"], "T": ac["T"],
         "raw_bricks": a_raw,
         "raw_with_10pct_reserve": math.ceil(a_raw * 1.10),
+    }
+
+    # Combined All (Liter A + 4 interior stiffening cross-walls)
+    allc = Counter(b["type"] for b in bricks)
+    all_raw = allc["F"] + math.ceil(allc["H"] / 2) + allc["T"]
+    stats["all_with_interior"] = {
+        "total_pieces": len(bricks),
+        "F": allc["F"], "H": allc["H"], "T": allc["T"],
+        "raw_bricks": all_raw,
+        "raw_with_10pct_reserve": math.ceil(all_raw * 1.10),
     }
 
     wire_main_m = round(sum(w["len_mm"] for w in wires if w["part"] == "main") / 1000.0, 2)
@@ -795,13 +976,21 @@ def summarize(bricks, wires, sills):
     return stats
 
 
-def export_obj(bricks, wires, sills, out_path):
+def export_obj(bricks, wires, sills, model_dims, out_path):
     """Export 3D brick-by-brick + copper wire belts + windowsills OBJ model in millimeters (Y-up)."""
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write("# Historic School No. 1, Ershov (1939) — 100% ON-EDGE Miniature Gypsum Brick Shell\n")
-        f.write("# Brick: 16x7.5x4 mm stood ON EDGE (16x4x7.5 mm) | Scale 1:61 (1024.9 x 377.5 x 143.3 mm)\n")
-        f.write("# Foundation: Courses 1-2 double-wythe (8.15 mm wide, +4.15 mm outer collar)\n")
-        f.write("# Windows: 25.5 x 35.5 mm clear (for 2.5 x 3.5 cm frames) + 3.0 mm sills + 4 twin Ø1mm copper wire belts\n")
+        f.write("# Historic School No. 1, Ershov (1939) — Flat-Laid Foundation + On-Edge Walls Gypsum Brick Shell\n")
+        f.write(
+            f"# Brick: 16x7.5x4 mm | Scale 1:61 ({model_dims['length_A']} x {model_dims['width_max']} x {model_dims['height']} mm)\n"
+        )
+        f.write(
+            f"# Foundation: Courses 1-{NUM_FOUNDATION_COURSES} FLAT-LAID (7.5 mm wide x 4.0 mm tall, "
+            f"{course_top_h(NUM_FOUNDATION_COURSES):.2f} mm plinth, +1.75 mm exterior ledge)\n"
+        )
+        f.write(
+            f"# Walls: Courses {NUM_FOUNDATION_COURSES+1}-{NUM_COURSES} ON-EDGE (4.0 mm wide x 7.5 mm tall) | "
+            f"Windows: 25.5 x 35.5 mm clear + 3.0 mm sills + 4 twin Ø1mm copper wire belts\n"
+        )
         v_idx = 1
 
         def write_box(x0, y0, z0, x1, y1, z1):
@@ -823,9 +1012,10 @@ def export_obj(bricks, wires, sills, out_path):
 
         by_group = defaultdict(list)
         for b in bricks:
-            by_group[(b["part"], b["c"])].append(b)
-        for (part, c), blist in sorted(by_group.items()):
-            f.write(f"\ng {part}_Course_{c:02d}\n")
+            orient = "flat" if b["flat"] else "onedge"
+            by_group[(b["part"], orient, b["c"])].append(b)
+        for (part, orient, c), blist in sorted(by_group.items(), key=lambda item: (item[0][2], item[0][0])):
+            f.write(f"\ng {part}_{orient}_Course_{c:02d}\n")
             for b in blist:
                 write_box(
                     b["x0"], b["z0"], b["y0"],
@@ -836,17 +1026,13 @@ def export_obj(bricks, wires, sills, out_path):
         wires_by_belt = defaultdict(list)
         for w in wires:
             wires_by_belt[(w["part"], w["belt_c"])].append(w)
-        for (part, bc), wlist in sorted(wires_by_belt.items()):
+        for (part, bc), wlist in sorted(wires_by_belt.items(), key=lambda item: (item[0][1], item[0][0])):
             f.write(f"\ng copper_wire_1mm_{part}_Belt_{bc:02d}\n")
             for w in wlist:
                 r = w["r"]
                 wx0, wx1 = min(w["x0"], w["x1"]), max(w["x0"], w["x1"])
                 wy0, wy1 = min(w["y0"], w["y1"]), max(w["y0"], w["y1"])
-                if abs(wx1 - wx0) >= abs(wy1 - wy0):
-                    # Extend by r at both ends so every 90° corner bend closes cleanly without a 1x1 mm notch
-                    write_box(wx0 - r, w["z"] - r, wy0 - r, wx1 + r, w["z"] + r, wy1 + r)
-                else:
-                    write_box(wx0 - r, w["z"] - r, wy0 - r, wx1 + r, w["z"] + r, wy1 + r)
+                write_box(wx0 - r, w["z"] - r, wy0 - r, wx1 + r, w["z"] + r, wy1 + r)
 
         # Export 3.0 mm windowsills
         f.write("\ng windowsills_3mm\n")
@@ -857,14 +1043,15 @@ def export_obj(bricks, wires, sills, out_path):
             )
 
 
-def export_1to1_a4_pdf(bricks, stats, out_path):
+def export_1to1_a4_pdf(bricks, stats, model_dims, out_path):
     """
     Generate exact 1:1 millimeter-scale 8-sheet (2 rows x 4 columns) A4 Landscape tiled PDF template
-    for the 1024.9 x 377.5 mm on-edge double-wythe foundation build:
-    - Row A (West, X = 0..190 mm): Sheets A1..A4
-    - Row B (East, X = 190..378 mm): Sheets B1..B4
-    - Draws Course 1 main walls (beige) + wider outer foundation collar (blue-gray, +4.15 mm outward!)
-      + optional interior cross-walls (dashed blue) at exact 1:1 mm scale!
+    for the flat-laid 7.5 mm foundation build (1020.3 x 372.9 mm):
+    - Row A (West, X = 0..189 mm): Sheets A1..A4
+    - Row B (East, X = 189..378 mm): Sheets B1..B4
+    - Draws Course 1 flat-laid foundation bricks (7.5 mm wide, stone blue-gray)
+      + centered dashed outline of the 4.0 mm on-edge walls rising above on Course 5+ (+1.75 mm ledge on each side!)
+      + optional flat-laid interior cross-walls (dashed blue) at exact 1:1 mm scale!
     - Includes 100.0 mm calibration bar and blue registration crosshairs on every sheet.
     """
     import pymupdf
@@ -873,14 +1060,14 @@ def export_1to1_a4_pdf(bricks, stats, out_path):
     PAGE_W_MM = 297.0
     PAGE_H_MM = 210.0
 
-    # 4 Y-columns (total Y = 0..1024.9 mm -> cut lines at 260, 520, 780 mm)
+    # 4 Y-columns (total Y = 0..1020.3 mm -> cut lines at 260, 520, 780 mm)
     y_cols = [
         (1, "Север (СЗ крыло)",        -6.0, 260.0, None,  260.0),
         (2, "Центр-Север (Ризалит)",   260.0, 520.0, 260.0, 520.0),
         (3, "Центр-Юг (Спортзал)",     520.0, 780.0, 520.0, 780.0),
         (4, "Юг (Главный вход)",       780.0, 1034.0, 780.0, None),
     ]
-    # 2 X-rows (total X = 0..377.5 mm -> horizontal cut line at X = 189.0 mm; span 189 mm fits with 12 mm top & 9 mm bottom!)
+    # 2 X-rows (total X = 0..372.9 mm -> horizontal cut line at X = 189.0 mm)
     x_rows = [
         ("A", "ЗАПАД (гл. фасад)",   0.0, 189.0, None,  189.0),
         ("B", "ВОСТОК (двор/риз.)", 189.0, 378.0, 189.0, None),
@@ -900,6 +1087,17 @@ def export_1to1_a4_pdf(bricks, stats, out_path):
 
     c1_bricks = [b for b in bricks if b["c"] == 1]
 
+    # Precompute 4.0 mm on-edge wall footprints (Course 5 reference overlay centered on 7.5 mm plinth)
+    wall_overlay_rects = []
+    for wid, _, d, fix_g, s0_g, s1_g, *_ in LITER_A_WALLS:
+        c_fix = grid_center(fix_g)
+        c_s0 = grid_center(s0_g)
+        c_s1 = grid_center(s1_g - 1)
+        if d == "H":
+            wall_overlay_rects.append((c_s0 - BRICK_H / 2.0, c_fix - BRICK_H / 2.0, c_s1 + BRICK_H / 2.0, c_fix + BRICK_H / 2.0))
+        else:
+            wall_overlay_rects.append((c_fix - BRICK_H / 2.0, c_s0 - BRICK_H / 2.0, c_fix + BRICK_H / 2.0, c_s1 + BRICK_H / 2.0))
+
     doc = pymupdf.open()
     total_sheets = len(x_rows) * len(y_cols)
     sheet_num = 0
@@ -910,7 +1108,6 @@ def export_1to1_a4_pdf(bricks, stats, out_path):
             page = doc.new_page(width=PAGE_W_MM * MM_TO_PT, height=PAGE_H_MM * MM_TO_PT)
             shape = page.new_shape()
 
-            # Center horizontally; leave 13.0 mm header band at top and 8.0 mm bottom margin (clean clearance for crosshairs!)
             span_y = y_max - y_min
             margin_x = (PAGE_W_MM - span_y) / 2.0
             margin_y = 13.0
@@ -920,9 +1117,9 @@ def export_1to1_a4_pdf(bricks, stats, out_path):
 
             # Light 16.6 mm (1 full brick + 0.6 mm PVA seam = 1 m real) reference grid
             gy0 = max(0.0, y_min)
-            gy1 = min(1025.0, y_max)
+            gy1 = min(model_dims["length_A"], y_max)
             gx0 = max(0.0, x_min)
-            gx1 = min(378.0, x_max)
+            gx1 = min(model_dims["width_max"], x_max)
             gy = math.ceil(gy0 / 16.6) * 16.6
             while gy <= gy1 + 1e-6:
                 shape.draw_line(pt(gy, gx0), pt(gy, gx1))
@@ -933,7 +1130,7 @@ def export_1to1_a4_pdf(bricks, stats, out_path):
                 gx += 16.6
             shape.finish(color=(0.90, 0.90, 0.90), width=0.28, closePath=False)
 
-            # Registration cut/tape lines + crosshairs (closePath=False so vertical & horizontal dashes stay crisp!)
+            # Registration cut/tape lines + crosshairs
             for cy_line in (y_cut_l, y_cut_r):
                 if cy_line is not None:
                     shape.draw_line(pt(cy_line, x_min), pt(cy_line, x_max))
@@ -960,7 +1157,7 @@ def export_1to1_a4_pdf(bricks, stats, out_path):
                         shape.draw_line(pymupdf.Point(p.x, p.y - r), pymupdf.Point(p.x, p.y + r))
                         shape.finish(color=(0.12, 0.45, 0.85), width=0.55, closePath=False)
 
-            # Draw Course 1 bricks clipped to this tile
+            # 1. Draw Course 1 flat-laid foundation bricks (7.5 mm wide!) clipped to this tile
             for b in c1_bricks:
                 bx0, by0 = b["x0"], b["y0"]
                 bx1, by1 = bx0 + b["dx"], by0 + b["dy"]
@@ -969,23 +1166,27 @@ def export_1to1_a4_pdf(bricks, stats, out_path):
                 cy0, cy1 = max(by0, y_min), min(by1, y_max)
                 cx0, cx1 = max(bx0, x_min), min(bx1, x_max)
                 rect = pymupdf.Rect(pt(cy0, cx0), pt(cy1, cx1))
-                if b["part"] == "collar":
-                    fill = (0.78, 0.85, 0.92)   # cool stone blue-gray for protruding outer foundation collar
-                    stroke = (0.15, 0.28, 0.48)
-                    w = 0.65
-                    dash = None
-                elif b["part"] == "main":
-                    fill = (0.94, 0.88, 0.78)   # warm beige for main 4 mm on-edge wall
-                    stroke = (0.25, 0.16, 0.10)
-                    w = 0.70
+                if b["part"] == "foundation":
+                    fill = (0.80, 0.87, 0.94)   # cool stone blue-gray for 7.5 mm flat-laid plinth
+                    stroke = (0.14, 0.27, 0.46)
+                    w = 0.72
                     dash = None
                 else:
-                    fill = (0.90, 0.93, 0.98)
+                    fill = (0.91, 0.94, 0.98)
                     stroke = (0.35, 0.48, 0.68)
                     w = 0.50
                     dash = "[2 2] 0"
                 shape.draw_rect(rect)
                 shape.finish(color=stroke, fill=fill, width=w, dashes=dash)
+
+            # 2. Subtle warm dashed reference outline of the 4.0 mm on-edge walls rising above (Course 5+)
+            for rx0, ry0, rx1, ry1 in wall_overlay_rects:
+                if ry1 < y_min or ry0 > y_max or rx1 < x_min or rx0 > x_max:
+                    continue
+                cy0, cy1 = max(ry0, y_min), min(ry1, y_max)
+                cx0, cx1 = max(rx0, x_min), min(rx1, x_max)
+                shape.draw_rect(pymupdf.Rect(pt(cy0, cx0), pt(cy1, cx1)))
+                shape.finish(color=(0.62, 0.32, 0.12), width=0.52, dashes="[3 2] 0")
 
             # 100.0 mm Exact Calibration Scale Bar in guaranteed brick-free zone on EVERY sheet
             bar_ym, bar_xm = cal_bar_pos[(row_id, col_idx)]
@@ -1007,9 +1208,9 @@ def export_1to1_a4_pdf(bricks, stats, out_path):
 
             page.insert_text(
                 pymupdf.Point(14.0 * MM_TO_PT, 6.8 * MM_TO_PT),
-                f"Школа №1 г. Ершов (1939) · 100% НА РЕБРО (1:61, окна 3.5×2.5 см) | "
+                f"Школа №1 г. Ершов (1939) · Фундамент ПЛАШМЯ 4×4 мм (7.5 мм) + Стены НА РЕБРО (1:61) | "
                 f"ЛИСТ {row_id}{col_idx} ({sheet_num}/{total_sheets}) — {row_lbl} · {col_lbl}",
-                fontsize=7.6, fontname=fname, color=(0.1, 0.1, 0.12)
+                fontsize=7.3, fontname=fname, color=(0.1, 0.1, 0.12)
             )
             page.insert_text(
                 pt(bar_ym, bar_xm - 2.0),
@@ -1022,20 +1223,23 @@ def export_1to1_a4_pdf(bricks, stats, out_path):
                 fontsize=6.4, fontname=fname, color=(0.35, 0.38, 0.45)
             )
 
-            # Legend box on Sheet B4 (empty southeast yard area, X = 285..370 mm, Y = 810..1020 mm)
+            # Legend box on Sheet B4 (empty southeast yard area, X = 330..375 mm, Y = 810..1020 mm)
             if row_id == "B" and col_idx == 4:
-                lx_mm, ly_mm = 810.0, 290.0
-                # Move B4 calibration bar slightly lower so legend sits cleanly above it
+                lx_mm = 810.0
                 page.insert_text(pt(lx_mm, 336.0), "УСЛОВНЫЕ ОБОЗНАЧЕНИЯ (Ряд 1, 1:1):", fontsize=7.6, fontname=fname, color=(0.1, 0.1, 0.1))
-                page.insert_text(pt(lx_mm, 342.0), "• Синий контур — Наружный выступ фундамента (+4.15 мм рядом)", fontsize=6.7, fontname=fname, color=(0.15, 0.28, 0.50))
-                page.insert_text(pt(lx_mm, 347.5), "• Бежевый — Основная стена 4.0 мм (100% на ребро)", fontsize=6.7, fontname=fname, color=(0.30, 0.18, 0.10))
-                page.insert_text(pt(lx_mm, 353.0), "• Голубой пунктир — Перегородки жёсткости (опц.)", fontsize=6.7, fontname=fname, color=(0.30, 0.45, 0.65))
-                page.insert_text(pt(lx_mm, 359.5), f"Габарит: 1024.9 × 377.5 × 143.3 мм | Платформа ПВХ 10 мм: мин. 114×48 см", fontsize=6.7, fontname=fname, color=(0.1, 0.25, 0.48))
-                page.insert_text(pt(lx_mm, 365.0), "Ряд 1 к пластику: P80 + полимерный клей / Титан! Ряды 2–18: ПВА Столяр + медь Ø1 мм", fontsize=6.5, fontname=fname, color=(0.72, 0.15, 0.10))
+                page.insert_text(pt(lx_mm, 342.0), "• Синий контур — Фундамент ПЛАШМЯ 7.5 мм (Ряды 1–4, h=16.8 мм)", fontsize=6.6, fontname=fname, color=(0.14, 0.27, 0.46))
+                page.insert_text(pt(lx_mm, 347.5), "• Оранж. пунктир — Ось стен НА РЕБРО 4.0 мм (Ряды 5–20, уступ ±1.75 мм)", fontsize=6.6, fontname=fname, color=(0.62, 0.32, 0.12))
+                page.insert_text(pt(lx_mm, 353.0), "• Голубой пунктир — Внутр. перегородки плашмя (опц.)", fontsize=6.6, fontname=fname, color=(0.30, 0.45, 0.65))
+                page.insert_text(
+                    pt(lx_mm, 359.5),
+                    f"Габарит: {model_dims['length_A']} × {model_dims['width_max']} × {model_dims['height']} мм | ПВХ 10 мм: мин. 114×48 см",
+                    fontsize=6.6, fontname=fname, color=(0.1, 0.25, 0.48)
+                )
+                page.insert_text(pt(lx_mm, 365.0), "Ряд 1 к пластику: P80 + полимерный клей / Титан! Ряды 2–20: ПВА Столяр + медь Ø1 мм", fontsize=6.4, fontname=fname, color=(0.72, 0.15, 0.10))
                 page.insert_text(
                     pt(lx_mm, 370.5),
                     f"Кирпичи (Литер А): {stats['liter_a_total']['raw_bricks']} шт (+10% = {stats['liter_a_total']['raw_with_10pct_reserve']}) | Медь Ø1 мм: {stats['copper_wire']['main_with_15pct_m']} м",
-                    fontsize=6.7, fontname=fname, color=(0.15, 0.42, 0.25)
+                    fontsize=6.6, fontname=fname, color=(0.15, 0.42, 0.25)
                 )
 
     doc.subset_fonts()
@@ -1050,7 +1254,7 @@ def main():
     errors, metrics = validate_physics(bricks, wires, sills, frames)
     stats = summarize(bricks, wires, sills)
 
-    print("=== 100% ON-EDGE MODEL VALIDATION RESULT ===")
+    print("=== FLAT FOUNDATION (4 COURSES) + ON-EDGE WALLS (16 COURSES) VALIDATION RESULT ===")
     if errors:
         print(f"FAILED with {len(errors)} errors!")
         for e in errors[:30]:
@@ -1058,32 +1262,35 @@ def main():
         raise SystemExit(1)
     else:
         print(
-            f"ALL 8 CHECK SUITES PASSED! 0 collisions, 0 floating/unbalanced bricks, 100% ON-EDGE (0 flat bricks), "
-            f"min support = {metrics['min_support_pct']}%, "
-            f"min joint stagger = {metrics['min_joint_stagger_mm']} mm across all 17 transitions & 28 walls, "
+            f"ALL 8 CHECK SUITES PASSED! 0 collisions, 0 floating/unbalanced bricks, "
+            f"Courses 1-{NUM_FOUNDATION_COURSES} 100% FLAT (7.5x4.0 mm, plinth h={metrics['foundation_height_mm']} mm, ledge=±{metrics['foundation_ledge_mm']} mm), "
+            f"Courses {NUM_FOUNDATION_COURSES+1}-{NUM_COURSES} 100% ON-EDGE (4.0x7.5 mm), "
+            f"min support = {metrics['min_support_pct']}% (transition c4->c5 min = {metrics['min_transition_support_pct']}%), "
+            f"min joint stagger = {metrics['min_joint_stagger_mm']} mm across all {NUM_COURSES-1} transitions & 16 walls, "
             f"{metrics['lintel_bricks_wire_verified']} lintel bricks verified on twin Ø1mm copper wires, "
-            f"12/12 main corners & 12/12 wider foundation collar corners locked & alternating, "
+            f"12/12 corners locked, alternating & flat-corner bonded (>=3mm lap), "
             f"all {metrics['windows_verified']}/94 windows verified ({metrics['window_clear_w_mm']} x {metrics['window_net_h_mm']} mm for 25x35 mm frames)!"
         )
 
-    print("\n=== BILL OF MATERIALS (100% ON-EDGE, SCALE 1:61) ===")
-    for p in ("main", "collar", "liter_a_total", "interior"):
+    print("\n=== BILL OF MATERIALS (FLAT FOUNDATION + ON-EDGE WALLS, SCALE 1:61) ===")
+    for p in ("foundation", "main", "liter_a_total", "interior", "all_with_interior"):
         s = stats[p]
         print(
-            f"  {p:14s}: {s['total_pieces']:4d} pieces "
+            f"  {p:18s}: {s['total_pieces']:4d} pieces "
             f"(F={s['F']:4d}, H={s['H']:3d}, T={s['T']:3d}) -> {s['raw_bricks']:4d} raw (+10% = {s['raw_with_10pct_reserve']})"
         )
     cw = stats["copper_wire"]
     print(
-        f"  copper_wire   : Ø{cw['diam_mm']} mm twin rails x {cw['num_belts']} belts -> "
+        f"  copper_wire       : Ø{cw['diam_mm']} mm twin rails x {cw['num_belts']} belts -> "
         f"Liter A = {cw['main_net_m']} m (+15% = {cw['main_with_15pct_m']} m) | "
         f"with interior = {cw['all_with_15pct_m']} m"
     )
-    print(f"  windowsills   : {stats['windowsills']['count']} pcs ({stats['windowsills']['size_mm']} mm)")
+    print(f"  windowsills       : {stats['windowsills']['count']} pcs ({stats['windowsills']['size_mm']} mm)")
 
     out_dir = os.path.dirname(os.path.abspath(__file__))
 
-    part_map = {"main": 0, "collar": 1, "interior": 2}
+    # part_idx: 0 = main on-edge wall, 1 = flat foundation (exterior), 2 = interior (flat c1-4 + on-edge c5-20)
+    part_map = {"main": 0, "foundation": 1, "interior": 2}
     type_map = {"F": 0, "H": 1, "T": 2}
 
     # Format: [c, part_idx, wall_id, type_idx, lintel_int, x0, y0, z0, dx, dy, dz]
@@ -1126,16 +1333,18 @@ def main():
         olist = []
         for w, pidx in all_wall_defs:
             wid, label, d, fix_g, *_ = w
-            fix_q = main_q(fix_g)
+            c_fix = grid_center(fix_g)
+            wall_min = c_fix - BRICK_H / 2.0
             for k, otype in active_typed_openings(w, c):
                 oa, ob = opening_q_span(k)
+                open_start_mm = onedge_q_to_mm(oa) - JOINT_H
                 if d == "H":
-                    ox0 = round(oa * Q_UNIT - JOINT_H, 2)
-                    oy0 = round(fix_q * Q_UNIT, 2)
+                    ox0 = round(open_start_mm, 2)
+                    oy0 = round(wall_min, 2)
                     odx, ody = clear_open_w, BRICK_H
                 else:
-                    ox0 = round(fix_q * Q_UNIT, 2)
-                    oy0 = round(oa * Q_UNIT - JOINT_H, 2)
+                    ox0 = round(wall_min, 2)
+                    oy0 = round(open_start_mm, 2)
                     odx, ody = BRICK_H, clear_open_w
                 olist.append([pidx, wid, 1 if otype == "door" else 0, ox0, oy0, odx, ody])
         openings_by_course[str(c)] = olist
@@ -1143,61 +1352,104 @@ def main():
     wall_meta = {}
     for w in LITER_A_WALLS:
         wall_meta[w[0]] = {"label": w[1], "dir": w[2], "part": 0}
-    for f in FOUNDATION_COLLAR_WALLS:
-        wall_meta[f[0]] = {"label": f[1], "dir": f[2], "part": 1}
     for iw in INTERIOR_WALLS:
         wall_meta[iw[0]] = {"label": iw[1], "dir": iw[2], "part": 2}
 
     course_notes = [
-        {"c": 1, "belt_after": False, "stage": "Широкий фундамент 1/2 (8.15 мм)", "title": "Ряд 1 — Двойной фундамент НА РЕБРО (основа + выступ рядом +4.15 мм)",
-         "desc": "Клеим к зашкуренной P80 пластиковой платформе (вспененный ПВХ 10 мм или АКП 4 мм) на полимерный клей / Титан / эпоксидку (НЕ на голый ПВА!). Ставим все кирпичи НА РЕБРО двойным кольцом: основная стена 4 мм + вплотную снаружи выступ фундамента F1–F12 ещё +4.15 мм! Общая ширина базы 8.15 мм (устойчивее в 2 раза!) и красивый цокольный выступ по всему периметру."},
-        {"c": 2, "belt_after": True, "stage": "Широкий фундамент 2/2 + МЕДЬ #1", "title": "Ряд 2 — Верх цоколя (перевязка 24 углов) + 🟠 АРМОПОЯС №1 (медь Ø1 мм)",
-         "desc": "Второй ряд двойного фундамента на ПВА Столяр (высота цоколя 15.25 мм ≈ 0.93 м в реале). Продольные стены запирают все 12 основных углов и все 12 углов наружного выступа! ПОСЛЕ высыхания (20 мин) укладываем сверху по центру основных стен 🟠 АРМОПОЯС №1 из ДВУХ параллельных жил медной проволоки Ø1 мм (на расстоянии 2 мм друг от друга — нулевое качание!) в пасту ПВА Столяр + гипсовая пыль."},
-        {"c": 3, "belt_after": False, "stage": "Подоконный ряд 1-го эт. (двери)", "title": "Ряд 3 — Подоконная кладка 1-го этажа + открытие 2 наружных дверей",
-         "desc": "Стены идут в один кирпич на ребро (4.0 мм) строго над внутренней линией фундамента — снаружи остаётся выразительная ступенька фундамента +4.15 мм! На этом ряду открываются 2 наружные двери (южный главный вход W2 и дверь спортзала W12) шириной 25.5 мм поверх сплошного цоколя."},
-        {"c": 4, "belt_after": False, "stage": "Окна 1-го эт. (1/5) + Подоконники", "title": "Ряд 4 — Старт окон 1-го этажа (1 из 5) + подоконники 3 мм под окна 3.5×2.5 см",
-         "desc": "Открываются все 45 окон 1-го этажа строго по БТИ! Ширина каждого проёма — ровно 25.5 мм (идеально под ваши окна 2.5 см с зазором 0.25 мм на сторону). На дно каждого оконного проёма кладётся полоска-подоконник 25.5×6×3 мм из 3-мм ПВХ — она формирует чистую высоту проёма ровно 35.5 мм под ваши окна 3.5 см!"},
-        {"c": 5, "belt_after": False, "stage": "Окна 1-го эт. (2/5)", "title": "Ряд 5 — Простенки 1-го этажа (2 из 5, перевязка швов)",
-         "desc": "Поднимаем простенки 1-го этажа на ребро со строгим смещением всех вертикальных швов минимум на 4.15 мм. Вставляйте временный шаблон-калибр шириной ровно 25.5 мм в проёмы при склейке, чтобы все окна были идеальной ширины!"},
-        {"c": 6, "belt_after": False, "stage": "Окна 1-го эт. (3/5)", "title": "Ряд 6 — Середина окон 1-го этажа (3 из 5)",
-         "desc": "Третий ряд окон 1-го этажа (высота уже 47.3 мм). Контролируйте вертикальность длинного западного фасада W9 (73 см) маленьким угольником 90° каждые 15–20 см."},
-        {"c": 7, "belt_after": False, "stage": "Окна 1-го эт. (4/5)", "title": "Ряд 7 — Простенки 1-го этажа (4 из 5)",
-         "desc": "Четвёртый ряд окон 1-го этажа (высота 55.0 мм). Следите, чтобы узкие простенки-половинки (7.7 мм) между тройными классными окнами стояли строго вертикально."},
-        {"c": 8, "belt_after": True, "stage": "Окна 1-го эт. (5/5) + МЕДЬ #2!", "title": "Ряд 8 — Верх окон 1-го эт. (5 из 5) + 🟠 АРМОПОЯС-ПЕРЕМЫЧКА №2 (ОБЯЗАТЕЛЬНО!)",
+        {"c": 1, "flat": True, "belt_after": False, "stage": "Фундамент плашмя 1/4 (7.5 мм)",
+         "title": "Ряд 1 — Старт фундамента ПЛАШМЯ (ширина 7.5 мм, высота 4.0 мм)",
+         "desc": "Клеим к зашкуренной P80 пластиковой платформе (вспененный ПВХ 10 мм или АКП 4 мм) на полимерный клей / «Титан Wild» / эпоксидку (НЕ на голый ПВА!). Кирпичи кладём ПЛАШМЯ (16×7.5×4 мм): площадь контакта с платформой почти в 2 раза больше, чем на ребро, кирпич стоит намертво и не заваливается! Горизонтальные стены (W1–W6) запирают все 12 углов."},
+        {"c": 2, "flat": True, "belt_after": False, "stage": "Фундамент плашмя 2/4 (перевязка)",
+         "title": "Ряд 2 — Фундамент ПЛАШМЯ (высота 8.3 мм, замок всех 12 углов)",
+         "desc": "Со 2-го ряда переходим на любимый ПВА Столяр (чистый контакт гипс–гипс!). Вертикальные стены (W7–W12) перевязывают все 12 углов с нахлёстом не менее 3.6–7.7 мм, а все вертикальные швы смещены минимум на 4.15 мм."},
+        {"c": 3, "flat": True, "belt_after": False, "stage": "Фундамент плашмя 3/4 (цоколь)",
+         "title": "Ряд 3 — Фундамент ПЛАШМЯ (высота 12.5 мм, второй цикл перевязки)",
+         "desc": "Третий плоский ряд цоколя (снова горизонтальные стены запирают углы). Вырисовывается классическая горизонтальная расшивка кирпичного цоколя сталинской школы 1939 года!"},
+        {"c": 4, "flat": True, "belt_after": True, "stage": "Верх фундамента 4/4 + МЕДЬ #1",
+         "title": "Ряд 4 — Верх плоского фундамента (16.8 мм ≈ 1.0 м в реале) + 🟠 АРМОПОЯС №1 (медь Ø1 мм)",
+         "desc": "Завершаем монолитный 4-рядный фундамент плашмя (ширина 7.5 мм, высота 16.75 мм — идеальная пропорция 1-метрового цоколя в масштабе 1:61!). Дайте ПВА схватиться 20 мин, затем строго по центру 7.5-мм цоколя уложите 🟠 АРМОПОЯС №1 из ДВУХ параллельных жил медной проволоки Ø1 мм (на расстоянии 2 мм друг от друга) в пасту ПВА+гипс — на широкой 7.5-мм полке делать это максимально удобно!"},
+        {"c": 5, "flat": False, "belt_after": False, "stage": "Подоконный ряд 1-го эт. (двери)",
+         "title": "Ряд 5 — Переход на кладку НА РЕБРО (4.0 мм) + открытие 2 наружных дверей",
+         "desc": "Ставим кирпичи НА РЕБРО (толщина стены 4.0 мм, высота 7.5 мм) строго по центру плоского фундамента поверх медного пояса №1! Снаружи по всему периметру образуется аккуратный классический цокольный уступ +1.75 мм (≈ 11 см в реале!), а внутри — такая же полка +1.75 мм! Открываются 2 наружные двери (главный южный вход W2 и вход спортзала W12) шириной 25.5 мм."},
+        {"c": 6, "flat": False, "belt_after": False, "stage": "Окна 1-го эт. (1/5) + Подоконники",
+         "title": "Ряд 6 — Старт окон 1-го этажа (1 из 5) + подоконники 3 мм под окна 3.5×2.5 см",
+         "desc": "Открываются все 45 окон 1-го этажа строго по БТИ! Ширина каждого проёма — ровно 25.5 мм (под ваши окна 2.5 см с зазором 0.25 мм на сторону). На дно каждого оконного проёма кладётся полоска-подоконник 25.5×6×3 мм из 3-мм ПВХ — она формирует чистую высоту проёма ровно 35.5 мм под ваши окна 3.5 см!"},
+        {"c": 7, "flat": False, "belt_after": False, "stage": "Окна 1-го эт. (2/5)",
+         "title": "Ряд 7 — Простенки 1-го этажа (2 из 5, перевязка швов)",
+         "desc": "Поднимаем простенки 1-го этажа на ребро со строгим смещением всех вертикальных швов минимум на 4.15 мм. Вставляйте временный шаблон-калибр шириной ровно 25.5 мм в проёмы при склейке!"},
+        {"c": 8, "flat": False, "belt_after": False, "stage": "Окна 1-го эт. (3/5)",
+         "title": "Ряд 8 — Середина окон 1-го этажа (3 из 5)",
+         "desc": "Третий ряд окон 1-го этажа (высота 48.8 мм). Контролируйте вертикальность длинного западного фасада W9 (73 см) маленьким угольником 90° каждые 15–20 см."},
+        {"c": 9, "flat": False, "belt_after": False, "stage": "Окна 1-го эт. (4/5)",
+         "title": "Ряд 9 — Простенки 1-го этажа (4 из 5)",
+         "desc": "Четвёртый ряд окон 1-го этажа (высота 56.5 мм). Следите, чтобы узкие простенки-половинки (7.7 мм) между тройными классными окнами стояли строго вертикально."},
+        {"c": 10, "flat": False, "belt_after": True, "stage": "Окна 1-го эт. (5/5) + МЕДЬ #2!",
+         "title": "Ряд 10 — Верх окон 1-го эт. (5 из 5) + 🟠 АРМОПОЯС-ПЕРЕМЫЧКА №2 (ОБЯЗАТЕЛЬНО!)",
          "desc": "Завершаем 5-й ряд проёмов 1-го этажа (черновой проём 38.75 мм, чистый с подоконником 3 мм — ровно 35.5×25.5 мм под окна 3.5×2.5 см!). Дайте ПВА схватиться 20–30 мин, затем уложите по всему периметру 🟠 АРМОПОЯС №2: ДВЕ параллельные медные проволоки Ø1 мм с загибом 90° на всех 12 углах! Именно медь несёт кладку над 25.5-мм проёмами!"},
-        {"c": 9, "belt_after": False, "stage": "Перемычки 1-го эт. (на меди)", "title": "Ряд 9 — ПЕРЕМЫЧКИ 1-го этажа поверх двойной медной проволоки Ø1 мм",
-         "desc": "Сплошной ряд кладки по всему периметру! Над всеми 47 проёмами (25.5 мм) кирпичи ложатся на две параллельные рельсы медной проволоки Ø1 мм с пастой ПВА+гипс — без провисания и без качания. Стыки специально разнесены вразбежку с краями простенков!"},
-        {"c": 10, "belt_after": True, "stage": "Междуэтажный пояс + МЕДЬ #3", "title": "Ряд 10 — Междуэтажное перекрытие + 🟠 АРМОПОЯС №3 (жёсткость метровой стены)",
-         "desc": "Сплошной обвязочный ряд между этажами (высота 79.3 мм). Поверх ряда укладываем 🟠 АРМОПОЯС №3 из двойной медной проволоки Ø1 мм — он намертво стягивает метровую 4-мм коробку на середине высоты перед началом 2-го этажа!"},
-        {"c": 11, "belt_after": False, "stage": "Подоконный ряд 2-го этажа", "title": "Ряд 11 — Сплошной подоконный ряд 2-го этажа (высота 88.0 мм)",
+        {"c": 11, "flat": False, "belt_after": False, "stage": "Перемычки 1-го эт. (на меди)",
+         "title": "Ряд 11 — ПЕРЕМЫЧКИ 1-го этажа поверх двойной медной проволоки Ø1 мм",
+         "desc": "Сплошной ряд кладки на ребро по всему периметру! Над всеми 47 проёмами (25.5 мм) кирпичи ложатся на две параллельные рельсы медной проволоки Ø1 мм с пастой ПВА+гипс — без провисания и без качания. Стыки специально разнесены вразбежку с краями простенков!"},
+        {"c": 12, "flat": False, "belt_after": True, "stage": "Междуэтажный пояс + МЕДЬ #3",
+         "title": "Ряд 12 — Междуэтажное перекрытие + 🟠 АРМОПОЯС №3 (жёсткость метровой стены)",
+         "desc": "Сплошной обвязочный ряд между этажами (высота 80.8 мм). Поверх ряда укладываем 🟠 АРМОПОЯС №3 из двойной медной проволоки Ø1 мм — он намертво стягивает метровую 4-мм коробку на середине высоты перед началом 2-го этажа!"},
+        {"c": 13, "flat": False, "belt_after": False, "stage": "Подоконный ряд 2-го этажа",
+         "title": "Ряд 13 — Сплошной подоконный ряд 2-го этажа (высота 89.5 мм)",
          "desc": "Сплошной наружный ряд, задающий идеально ровный горизонт подоконников 2-го этажа (если включены внутренние перегородки — в них открываются коридорные проходы 2-го этажа)."},
-        {"c": 12, "belt_after": False, "stage": "Окна 2-го эт. (1/5) + Подоконники", "title": "Ряд 12 — Старт окон 2-го этажа (1 из 5, 49 окон БТИ) + подоконники 3 мм",
+        {"c": 14, "flat": False, "belt_after": False, "stage": "Окна 2-го эт. (1/5) + Подоконники",
+         "title": "Ряд 14 — Старт окон 2-го этажа (1 из 5, 49 окон БТИ) + подоконники 3 мм",
          "desc": "Открываются все 49 окон 2-го этажа строго по БТИ (15 окон на главном западном фасаде, 2 на СЗ-крыле, окна над южным входом и дверью спортзала). В каждый проём кладём 3-мм подоконник 25.5×6 мм — чистая высота под ваши окна 3.5×2.5 см снова ровно 35.5×25.5 мм!"},
-        {"c": 13, "belt_after": False, "stage": "Окна 2-го эт. (2/5)", "title": "Ряд 13 — Простенки 2-го этажа (2 из 5)",
-         "desc": "Второй ряд простенков 2-го этажа (высота 103.5 мм — уже выше прежнего макета!). Пользуйтесь калибром 25.5 мм и угольником."},
-        {"c": 14, "belt_after": False, "stage": "Окна 2-го эт. (3/5)", "title": "Ряд 14 — Середина окон 2-го этажа (3 из 5)",
-         "desc": "Середина окон 2-го этажа (высота 111.3 мм). Все вертикальные швы смещены минимум на 4.15 мм."},
-        {"c": 15, "belt_after": False, "stage": "Окна 2-го эт. (4/5)", "title": "Ряд 15 — Простенки 2-го этажа (4 из 5)",
-         "desc": "Четвёртый ряд окон 2-го этажа (высота 119.0 мм)."},
-        {"c": 16, "belt_after": True, "stage": "Окна 2-го эт. (5/5) + МЕДЬ #4!", "title": "Ряд 16 — Верх окон 2-го эт. (5 из 5) + 🟠 АРМОПОЯС-ПЕРЕМЫЧКА №4 (ОБЯЗАТЕЛЬНО!)",
+        {"c": 15, "flat": False, "belt_after": False, "stage": "Окна 2-го эт. (2/5)",
+         "title": "Ряд 15 — Простенки 2-го этажа (2 из 5)",
+         "desc": "Второй ряд простенков 2-го этажа (высота 105.0 мм). Пользуйтесь калибром 25.5 мм и угольником."},
+        {"c": 16, "flat": False, "belt_after": False, "stage": "Окна 2-го эт. (3/5)",
+         "title": "Ряд 16 — Середина окон 2-го этажа (3 из 5)",
+         "desc": "Середина окон 2-го этажа (высота 112.8 мм). Все вертикальные швы смещены минимум на 4.15 мм."},
+        {"c": 17, "flat": False, "belt_after": False, "stage": "Окна 2-го эт. (4/5)",
+         "title": "Ряд 17 — Простенки 2-го этажа (4 из 5)",
+         "desc": "Четвёртый ряд окон 2-го этажа (высота 120.5 мм)."},
+        {"c": 18, "flat": False, "belt_after": True, "stage": "Окна 2-го эт. (5/5) + МЕДЬ #4!",
+         "title": "Ряд 18 — Верх окон 2-го эт. (5 из 5) + 🟠 АРМОПОЯС-ПЕРЕМЫЧКА №4 (ОБЯЗАТЕЛЬНО!)",
          "desc": "Завершаем 5-й ряд окон 2-го этажа! После высыхания (20–30 мин) укладываем финальный 🟠 АРМОПОЯС №4 из двойной медной проволоки Ø1 мм по всему периметру (с загибом на всех 12 углах) — он несёт верхние перемычки над всеми 49 окнами и создаёт жёсткий венец под крышу!"},
-        {"c": 17, "belt_after": False, "stage": "Перемычки 2-го эт. (на меди)", "title": "Ряд 17 — ПЕРЕМЫЧКИ 2-го этажа поверх двойной медной проволоки Ø1 мм",
-         "desc": "Перекрываем все 49 окон 2-го этажа сплошным рядом на ребро поверх медного армопояса №4 (высота 135.5 мм)."},
-        {"c": 18, "belt_after": False, "stage": "Карнизный пояс под крышу", "title": "Ряд 18 — Финальный карнизный пояс под крышу (14.3 см, масштаб 1:61!)",
-         "desc": "Завершающий сплошной ряд на ребро связывает верх коробки в идеально ровный контур на высоте 143.3 мм (14.3 см — точный масштаб 1:61 по длине, ширине и высоте к реальным 8.8 м школы 1939 г.!). Готово к установке окон 3.5×2.5 см и съёмной крыши!"},
+        {"c": 19, "flat": False, "belt_after": False, "stage": "Перемычки 2-го эт. (на меди)",
+         "title": "Ряд 19 — ПЕРЕМЫЧКИ 2-го этажа поверх двойной медной проволоки Ø1 мм",
+         "desc": "Перекрываем все 49 окон 2-го этажа сплошным рядом на ребро поверх медного армопояса №4 (высота 137.0 мм)."},
+        {"c": 20, "flat": False, "belt_after": False, "stage": "Карнизный пояс под крышу",
+         "title": "Ряд 20 — Финальный карнизный пояс под крышу (14.5 см, точный масштаб 1:61!)",
+         "desc": "Завершающий сплошной ряд на ребро связывает верх коробки в идеально ровный контур на высоте 144.8 мм (14.5 см — точный масштаб 1:61 по длине, ширине и высоте к реальным 8.8 м школы 1939 г.!). Готово к установке окон 3.5×2.5 см и съёмной крыши!"},
     ]
 
-    model_wid = round(90 * Q_UNIT + BRICK_H, 2)   # 377.50 mm (with outer foundation collar!)
-    model_len = round(246 * Q_UNIT + BRICK_H, 2)  # 1024.90 mm (with outer foundation collar!)
-    main_wid = round(89 * Q_UNIT + BRICK_H - main_q(0) * Q_UNIT, 2)   # 369.20 mm
-    main_len = round(245 * Q_UNIT + BRICK_H - main_q(0) * Q_UNIT, 2)  # 1016.60 mm
-    h_pva = round(course_top_h(NUM_COURSES, PITCH_VERT, WIRE_BELT_EXTRA), 1)   # 143.3 mm
-    h_tight = round(course_top_h(NUM_COURSES, 7.65, 0.95), 1)                  # 141.4 mm
+    ext_bricks = [b for b in bricks if b["part"] in ("foundation", "main")]
+    main_bricks = [b for b in bricks if b["part"] == "main"]
+    model_wid = round(max(b["x0"] + b["dx"] for b in ext_bricks), 2)          # 372.90 mm (with flat plinth!)
+    model_len = round(max(b["y0"] + b["dy"] for b in ext_bricks), 2)          # 1020.30 mm (with flat plinth!)
+    main_wid = round(max(b["x0"] + b["dx"] for b in main_bricks) - min(b["x0"] for b in main_bricks), 2)   # 369.20 mm
+    main_len = round(max(b["y0"] + b["dy"] for b in main_bricks) - min(b["y0"] for b in main_bricks), 2)   # 1016.60 mm
+    h_pva = round(course_top_h(NUM_COURSES, PITCH_FLAT, PITCH_VERT, WIRE_BELT_EXTRA), 1)   # 144.8 mm
+    h_tight = round(course_top_h(NUM_COURSES, 4.15, 7.65, 0.95), 1)                        # 142.7 mm
+
+    model_mm_pva = {
+        "length_A": model_len, "width_max": model_wid,
+        "main_length_A": main_len, "main_width_max": main_wid,
+        "height": h_pva,
+        "foundation_height": round(course_top_h(NUM_FOUNDATION_COURSES, PITCH_FLAT, PITCH_VERT, WIRE_BELT_EXTRA), 2),
+        "pitch_flat": PITCH_FLAT, "pitch_vert": PITCH_VERT, "joint_v": JOINT_V, "wire_extra": WIRE_BELT_EXTRA,
+        "xy_scale": 1.0,
+        "scale": "1:61"
+    }
+    model_mm_pva_tight = {
+        "length_A": round(model_len * 0.992, 1), "width_max": round(model_wid * 0.992, 1),
+        "main_length_A": round(main_len * 0.992, 1), "main_width_max": round(main_wid * 0.992, 1),
+        "height": h_tight,
+        "foundation_height": round(course_top_h(NUM_FOUNDATION_COURSES, 4.15, 7.65, 0.95), 2),
+        "pitch_flat": 4.15, "pitch_vert": 7.65, "joint_v": 0.15, "wire_extra": 0.95,
+        "xy_scale": 0.992,
+        "scale": "1:61"
+    }
 
     model_data = {
         "meta": {
-            "variant": "on_edge_only_1to61",
-            "school": "МОУ СОШ № 1 г. Ершова (старое здание, 1939 г.) — 100% НА РЕБРО",
+            "variant": "flat_plinth_onedge_walls_1to61",
+            "school": "МОУ СОШ № 1 г. Ершова (старое здание, 1939 г.) — Фундамент плашмя + Стены на ребро",
             "address": "Саратовская обл., г. Ершов, ул. XXII съезда партии, д. 23",
             "real_dims_m": {
                 "length_A": 62.5, "width_max": 22.85, "width_wings": 16.0,
@@ -1207,12 +1459,14 @@ def main():
             },
             "brick_mm": {
                 "L": BRICK_L, "W_wall": BRICK_H, "H_course": BRICK_W,
+                "W_found": BRICK_W, "H_found_course": BRICK_H,
                 "joint_h": JOINT_H, "joint_v": JOINT_V,
-                "Q_unit": Q_UNIT, "pitch_vert": PITCH_VERT,
+                "Q_unit": Q_UNIT, "pitch_flat": PITCH_FLAT, "pitch_vert": PITCH_VERT,
                 "wire_diam": WIRE_DIAM, "wire_bed_gap": WIRE_BED_GAP,
                 "wire_belt_extra": WIRE_BELT_EXTRA,
-                "foundation_width": round(2 * BRICK_H + (Q_UNIT - BRICK_H), 2),  # 8.15 mm
-                "foundation_ledge": Q_UNIT,                                       # 4.15 mm
+                "foundation_width": BRICK_W,                                      # 7.50 mm
+                "foundation_ledge": FOUNDATION_LEDGE,                             # 1.75 mm (symmetrical!)
+                "foundation_height": metrics["foundation_height_mm"],             # 16.75 mm
                 "half_L": round(2 * Q_UNIT - JOINT_H, 2),                         # 7.70 mm
                 "three_quarter_L": round(3 * Q_UNIT - JOINT_H, 2),                # 11.85 mm
                 "opening_W": clear_open_w,                                        # 25.50 mm
@@ -1221,22 +1475,8 @@ def main():
                 "opening_H_net": metrics["window_net_h_mm"],                      # 35.50 mm
                 "user_window_mm": "25.0 x 35.0",
             },
-            "model_mm_pva": {
-                "length_A": model_len, "width_max": model_wid,
-                "main_length_A": main_len, "main_width_max": main_wid,
-                "height": h_pva,
-                "pitch_vert": PITCH_VERT, "joint_v": JOINT_V, "wire_extra": WIRE_BELT_EXTRA,
-                "xy_scale": 1.0,
-                "scale": "1:61"
-            },
-            "model_mm_pva_tight": {
-                "length_A": round(model_len * 0.992, 1), "width_max": round(model_wid * 0.992, 1),
-                "main_length_A": round(main_len * 0.992, 1), "main_width_max": round(main_wid * 0.992, 1),
-                "height": h_tight,
-                "pitch_vert": 7.65, "joint_v": 0.15, "wire_extra": 0.95,
-                "xy_scale": 0.992,
-                "scale": "1:61"
-            },
+            "model_mm_pva": model_mm_pva,
+            "model_mm_pva_tight": model_mm_pva_tight,
             "num_foundation_courses": NUM_FOUNDATION_COURSES,
             "num_courses": NUM_COURSES,
             "wire_belt_courses": WIRE_BELT_COURSES,
@@ -1265,12 +1505,12 @@ def main():
         f.write(";\n")
 
     obj_path = os.path.join(out_dir, "ershov_school1_bricks_shell.obj")
-    export_obj(bricks, wires, sills, obj_path)
+    export_obj(bricks, wires, sills, model_mm_pva, obj_path)
 
     pdf_path = os.path.join(out_dir, "base_template_1to1_A4.pdf")
-    export_1to1_a4_pdf(bricks, stats, pdf_path)
+    export_1to1_a4_pdf(bricks, stats, model_mm_pva, pdf_path)
 
-    print("\nExported 100% on-edge assets:")
+    print("\nExported flat-foundation + on-edge assets:")
     for p in (json_path, js_path, obj_path, pdf_path):
         print(f"  {os.path.basename(p):40s} ({os.path.getsize(p):,} bytes)")
 

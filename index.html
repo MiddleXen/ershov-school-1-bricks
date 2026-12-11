@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Школа № 1 г. Ершова (1939) — 100% НА РЕБРО (1:61 · окна 3.5×2.5 см · медь Ø1 мм)</title>
+<title>Школа № 1 г. Ершова (1939) — Фундамент ПЛАШМЯ (4 ряда) + Стены НА РЕБРО (1:61 · окна 3.5×2.5 см · медь Ø1 мм)</title>
 <style>
   :root {
     --bg: #0b1017;
@@ -303,7 +303,7 @@
 
   .course-ticks {
     display: grid;
-    grid-template-columns: repeat(18, 1fr);
+    grid-template-columns: repeat(20, 1fr);
     gap: 2px;
   }
 
@@ -640,8 +640,17 @@
     gap: 16px;
   }
 
+  .plinth-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: 16px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
   @media (max-width: 960px) {
     .doc-grid { grid-template-columns: 1fr; }
+    .plinth-split { grid-template-columns: 1fr; }
   }
 
   .doc-card {
@@ -774,7 +783,7 @@
     #viewport3d { height: 390px; }
     #plan2d-wrap { height: 280px; }
     .course-counts { grid-template-columns: repeat(2, 1fr); }
-    .course-ticks { grid-template-columns: repeat(9, 1fr); }
+    .course-ticks { grid-template-columns: repeat(10, 1fr); }
     .doc-card { padding: 14px 13px; }
   }
 
@@ -791,22 +800,22 @@
     <div class="brand">
       <div class="brand-icon">▮</div>
       <div>
-        <h1>Старая школа № 1 г. Ершова (1939 г.) — 100% НА РЕБРО</h1>
-        <div class="sub">Кирпич 16×7.5×4 мм только на ребро · Широкий двойной фундамент (+4.15 мм) · Окна 3.5×2.5 см · 4 армопояса медь Ø1 мм · Платформа ПВХ</div>
+        <h1>Старая школа № 1 г. Ершова (1939 г.) — Фундамент ПЛАШМЯ + Стены НА РЕБРО</h1>
+        <div class="sub">Фундамент: 4 ряда ПЛАШМЯ (7.5 мм, h=16.8 мм) · Стены: 16 рядов НА РЕБРО (4 мм) · Окна 3.5×2.5 см · 4 армопояса медь Ø1 мм · Платформа ПВХ</div>
       </div>
     </div>
 
     <div class="kpi-strip">
       <div class="kpi-pill accent"><span class="k">Масштаб:</span> <strong id="kpi-scale">1:61</strong></div>
-      <div class="kpi-pill"><span class="k">Габарит:</span> <strong id="kpi-dims">102.5 × 37.8 × 14.3 см</strong></div>
+      <div class="kpi-pill"><span class="k">Габарит:</span> <strong id="kpi-dims">102.0 × 37.3 × 14.5 см</strong></div>
       <div class="kpi-pill copper"><span class="k">Медь Ø1 мм:</span> <strong id="kpi-wire">27 м</strong></div>
-      <div class="kpi-pill"><span class="k">Кирпичей:</span> <strong id="kpi-bricks">2 878 шт</strong></div>
-      <div class="kpi-pill green"><span class="k">Прогресс:</span> <strong id="kpi-progress">0 / 18</strong></div>
+      <div class="kpi-pill"><span class="k">Кирпичей:</span> <strong id="kpi-bricks">2 873 шт</strong></div>
+      <div class="kpi-pill green"><span class="k">Прогресс:</span> <strong id="kpi-progress">0 / 20</strong></div>
     </div>
 
     <nav class="tabs" id="main-tabs">
-      <button class="active" data-tab="workspace">1. 3D и Сборка (1–18)</button>
-      <button data-tab="wire">2. Медь Ø1 мм vs Картон, Окна и Фундамент</button>
+      <button class="active" data-tab="workspace">1. 3D и Сборка (1–20)</button>
+      <button data-tab="wire">2. Фундамент плашмя, Медь Ø1 мм и Окна</button>
       <button data-tab="platform">3. Платформа (Пластик vs Дерево) и Клей</button>
       <button data-tab="bom">4. Ведомость и печать 1:1</button>
     </nav>
@@ -818,12 +827,12 @@
   <section class="tab-panel active" id="tab-workspace">
     <div class="mode-banner">
       <div>
-        <strong>100% кладка НА РЕБРО (без плашмя!) под окна 3.5×2.5 см:</strong>
-        Ряды <strong>1–2</strong> — усиленный <strong>двойной фундамент 8.15 мм</strong> (основная стена 4 мм + наружный выступ <strong>+4.15 мм рядом</strong> по всему периметру);
-        все 94 окна по БТИ имеют проём <strong>25.5 × 35.5 мм</strong> (5 рядов на ребро + 3-мм подоконник);
-        над окнами и по поясам идут <strong>4 армопояса из двойной медной проволоки Ø1 мм</strong> (ряды 2, 8, 10, 16) — без провисания перемычек и качания стен!
+        <strong>Фундамент ПЛАШМЯ (4 ряда) + Стены НА РЕБРО (16 рядов) под окна 3.5×2.5 см:</strong>
+        Ряды <strong>1–4</strong> — монолитный <strong>цоколь плашмя 7.5 мм</strong> в 1 кирпич (высота <strong>16.8 мм ≈ 1.0 м</strong> в реале, перевязка всех 12 углов, классический уступ <strong>±1.75 мм</strong> снаружи и внутри!);
+        ряды <strong>5–20</strong> — стены <strong>на ребро 4.0 мм</strong> с 94 окнами БТИ <strong>25.5 × 35.5 мм</strong> (5 рядов + 3-мм подоконники);
+        <strong>4 армопояса из двойной меди Ø1 мм</strong> (над рядами <strong>4, 10, 12, 18</strong>) — без провисания перемычек и качания стен!
       </div>
-      <button class="btn copper-btn" id="btn-cam-window" style="padding:5px 11px;font-size:12px;">🔍 Приблизить окна + медь Ø1 мм</button>
+      <button class="btn copper-btn" id="btn-cam-window" style="padding:5px 11px;font-size:12px;">🔍 Приблизить цоколь, окна + медь Ø1 мм</button>
     </div>
 
     <div class="controls-bar">
@@ -831,8 +840,8 @@
         <div class="course-nav">
           <button class="btn" id="btn-prev" title="Предыдущий ряд (стрелка влево)">◀ Пред.</button>
           <div class="course-badge">
-            <span class="num" id="lbl-course-num">Ряд 1 / 18</span>
-            <span class="tag-pill collar" id="lbl-course-tag">ФУНДАМЕНТ 8.15 мм</span>
+            <span class="num" id="lbl-course-num">Ряд 1 / 20</span>
+            <span class="tag-pill collar" id="lbl-course-tag">ФУНДАМЕНТ ПЛАШМЯ 7.5 мм</span>
             <span class="stage" id="lbl-course-stage">—</span>
           </div>
           <button class="btn" id="btn-next" title="Следующий ряд (стрелка вправо)">След. ▶</button>
@@ -841,14 +850,14 @@
         </div>
 
         <div class="slider-wrap">
-          <input type="range" min="1" max="18" value="18" class="course-slider" id="course-slider">
+          <input type="range" min="1" max="20" value="20" class="course-slider" id="course-slider">
           <div class="course-ticks" id="course-ticks"></div>
         </div>
       </div>
 
       <div class="controls-row">
         <div class="toggles-group">
-          <label class="toggle-chip copper-chip" title="Показать 4 двойных армопояса из медной проволоки Ø1.0 мм (поверх рядов 2, 8, 10, 16) в 3D и 2D">
+          <label class="toggle-chip copper-chip" title="Показать 4 двойных армопояса из медной проволоки Ø1.0 мм (поверх рядов 4, 10, 12, 18) в 3D и 2D">
             <input type="checkbox" id="chk-wires" checked>
             Медная проволока Ø1 мм (4 пояса)
           </label>
@@ -894,10 +903,10 @@
       <!-- LEFT: 3D VIEWPORT -->
       <div class="panel-card">
         <div class="panel-head">
-          <h2 id="lbl-3d-title">Интерактивная 3D-модель 1:61 (102.5 × 37.8 × 14.3 см · без крыши и окон)</h2>
+          <h2 id="lbl-3d-title">Интерактивная 3D-модель 1:61 (102.0 × 37.3 × 14.5 см · без крыши и окон)</h2>
           <div class="cam-presets" id="cam-presets">
             <button data-cam="iso">Изометрия</button>
-            <button data-cam="window" class="hi-btn">Окна + медь</button>
+            <button data-cam="window" class="hi-btn">Цоколь + окна</button>
             <button data-cam="west">Запад (гл.)</button>
             <button data-cam="east">Восток</button>
             <button data-cam="south">Юг (вход)</button>
@@ -909,17 +918,17 @@
         <div id="viewport3d">
           <div class="hud-3d-bottom">
             <div class="hud-pill" id="hud-3d-info">ЛКМ — вращение · Колесо — зум · ПКМ — сдвиг · Клик по кирпичу выделяет стену</div>
-            <div class="hud-pill" id="hud-3d-height" style="font-family:var(--mono);">Высота: 143.3 мм</div>
+            <div class="hud-pill" id="hud-3d-height" style="font-family:var(--mono);">Высота: 144.8 мм</div>
           </div>
         </div>
 
         <div class="legend-row">
-          <span class="leg-item"><span class="swatch" style="background:var(--brick-collar)"></span> Наружный выступ фундамента (+4.15 мм, ряды 1–2)</span>
-          <span class="leg-item"><span class="swatch-wire"></span> Медная проволока Ø1 мм (двойная, 4 армопояса)</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--brick-collar)"></span> Фундамент плашмя 16×7.5×4 мм (ряды 1–4)</span>
+          <span class="leg-item"><span class="swatch-wire"></span> Медь Ø1 мм (4 пояса: 4, 10, 12, 18)</span>
           <span class="leg-item"><span class="swatch" style="background:var(--brick-f)"></span> Целый на ребро (Ц) 16×4×7.5 мм</span>
           <span class="leg-item"><span class="swatch" style="background:var(--brick-h)"></span> Половинка (½) 7.7 мм</span>
           <span class="leg-item"><span class="swatch" style="background:var(--brick-t)"></span> 3/4 (¾) 11.85 мм</span>
-          <span class="leg-item"><span class="swatch" style="background:var(--brick-lintel)"></span> Перемычка на меди (ряды 9 и 17)</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--brick-lintel)"></span> Перемычка на меди (ряды 11 и 19)</span>
           <span class="leg-item"><span class="swatch" style="background:var(--brick-sill)"></span> Подоконник 3 мм</span>
         </div>
       </div>
@@ -927,7 +936,7 @@
       <!-- RIGHT: 2D LAYER PLAN + PER-WALL SEQUENCE -->
       <div class="panel-card">
         <div class="panel-head">
-          <h2 id="lbl-plan-title">2D-схема кладки: Ряд 18</h2>
+          <h2 id="lbl-plan-title">2D-схема кладки: Ряд 20</h2>
           <div class="cam-presets">
             <button id="btn-2d-zin" title="Приблизить">＋</button>
             <button id="btn-2d-zout" title="Отдалить">－</button>
@@ -966,12 +975,78 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 2: WIRE VS CARDBOARD, WINDOWS 3.5x2.5 & WIDER FOUNDATION ==================== -->
+  <!-- ==================== TAB 2: FLAT PLINTH, COPPER WIRE, & WINDOWS 3.5x2.5 ==================== -->
   <section class="tab-panel" id="tab-wire">
     <div class="doc-grid">
       <div class="doc-card full">
+        <h2>Почему фундамент ПЛАШМЯ в 4 ряда (16.8 мм) + стены НА РЕБРО (16 рядов) — идеальная конструкция</h2>
+        <p>Переход с двойного фундамента на ребро на <strong>монолитный однорядный фундамент плашмя (ряды 1–4, ширина 7.5 мм)</strong> даёт сразу 5 инженерных и эстетических преимуществ при том же самом расходе кирпичей (~2 873 шт на весь Литер А):</p>
+        <div class="plinth-split">
+          <ul>
+            <li><strong>Идеальная высота цоколя (4 ряда плашмя = 16.75 мм):</strong> в масштабе <strong>1:61</strong> это ровно <strong>1.02 м</strong> — настоящая пропорция каменного цоколя сталинской школы 1939 г.! 2 ряда плашмя (8.3 мм) выглядели бы слишком низко, а 4 плоских ряда дают выразительную горизонтальную расшивку (2 полных цикла перевязки углов H–V–H–V) и чёткий контраст с высокими стенами на ребро!</li>
+            <li><strong>Естественный классический уступ ±1.75 мм без «двойной стенки»:</strong> 4-мм стена на ребро встаёт <strong>строго по центру</strong> 7.5-мм фундамента — снаружи получается аккуратный архитектурный цокольный выступ <strong>+1.75 мм (≈ 11 см в реале!)</strong>, а внутри — опорная полка <strong>+1.75 мм</strong>! Никаких продольных швов и расслоения двойного контура!</li>
+            <li><strong>Почти в 2 раза больше площадь склейки с пластиком:</strong> в 1-м ряду каждый кирпич лежит широкой гранью <strong>16 × 7.5 мм (120 мм²)</strong> вместо узкого ребра 4 мм — он не заваливается при укладке и держится на зашкуренном ПВХ намертво!</li>
+            <li><strong>Удобнейший монтаж Армопояса №1:</strong> две медные жилы Ø1 мм укладываются поверх широкой ровной <strong>7.5-мм</strong> полки 4-го ряда с запасом 2.25 мм с каждой стороны — ничего не соскальзывает!</li>
+            <li><strong>90% целых кирпичей и те же резы:</strong> в 4 рядах фундамента всего <strong>24 половинки (7.7 мм)</strong> и <strong>48 трёхчетвёрток (11.85 мм)</strong> — используется ровно тот же шаблон резки, что и для стен на ребро, а 12 углов вместо 24 перевязаны с нахлёстом не менее 3.6–7.7 мм!</li>
+          </ul>
+          <svg class="cross-section-svg" viewBox="0 0 490 314" xmlns="http://www.w3.org/2000/svg" style="max-width:490px;margin:0 auto;">
+            <!-- Labels left/right -->
+            <text x="72" y="20" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">УЛИЦА (фасад)</text>
+            <text x="418" y="20" fill="#94a6bd" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">ВНУТРЬ ЗДАНИЯ</text>
+            <!-- On-edge wall Courses 5-20 (width 4.0 mm = 112 px -> x=189..301, center=245) -->
+            <rect x="189" y="28" width="112" height="68" rx="3" fill="#dcc39b" stroke="#6e5736" stroke-width="2"/>
+            <text x="245" y="51" fill="#1b150e" font-size="11" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">Ряды 5–20:</text>
+            <text x="245" y="67" fill="#1b150e" font-size="11" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">НА РЕБРО</text>
+            <text x="245" y="83" fill="#473720" font-size="10.5" font-weight="600" text-anchor="middle" font-family="Consolas, monospace">4.0 × 7.5 мм</text>
+            <!-- Twin copper belt #1 -->
+            <rect x="189" y="96" width="112" height="22" fill="rgba(234,122,61,0.18)" stroke="#ea7a3d" stroke-dasharray="3 2"/>
+            <circle cx="217" cy="107" r="8.5" fill="#ea7a3d" stroke="#ffd0a8" stroke-width="1.3"/>
+            <circle cx="273" cy="107" r="8.5" fill="#ea7a3d" stroke="#ffd0a8" stroke-width="1.3"/>
+            <polyline points="301,102 322,60 350,60" fill="none" stroke="#fb923c" stroke-width="1.4"/>
+            <text x="356" y="57" fill="#fb923c" font-size="11" font-weight="700" text-anchor="start" font-family="Segoe UI, sans-serif">Медь Ø1 мм</text>
+            <text x="356" y="71" fill="#fed7aa" font-size="10" text-anchor="start" font-family="Segoe UI, sans-serif">(Армопояс #1)</text>
+            <!-- 4 flat-laid foundation courses (width 7.5 mm = 210 px -> x=140..350, center=245, ledge=49 px each side!) -->
+            <rect x="140" y="119" width="210" height="28" rx="2.5" fill="#94b4d8" stroke="#1e3a5f" stroke-width="1.8"/>
+            <text x="245" y="137" fill="#0b1522" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">Ряд 4 ПЛАШМЯ (7.5 × 4.0 мм)</text>
+            <rect x="140" y="150" width="210" height="28" rx="2.5" fill="#85a6cc" stroke="#1e3a5f" stroke-width="1.8"/>
+            <text x="245" y="168" fill="#0b1522" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">Ряд 3 ПЛАШМЯ (7.5 × 4.0 мм)</text>
+            <rect x="140" y="181" width="210" height="28" rx="2.5" fill="#94b4d8" stroke="#1e3a5f" stroke-width="1.8"/>
+            <text x="245" y="199" fill="#0b1522" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">Ряд 2 ПЛАШМЯ (7.5 × 4.0 мм)</text>
+            <rect x="140" y="212" width="210" height="28" rx="2.5" fill="#85a6cc" stroke="#1e3a5f" stroke-width="1.8"/>
+            <text x="245" y="230" fill="#0b1522" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">Ряд 1 ПЛАШМЯ (на полим. клей!)</text>
+            <!-- PVC platform -->
+            <rect x="26" y="242" width="438" height="28" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.6"/>
+            <text x="245" y="260" fill="#cbd5e1" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">Платформа ПВХ 10 мм / АКП 4 мм (зашкурить P80)</text>
+            <!-- Exterior ledge dimension callout left -->
+            <line x1="140" y1="88" x2="189" y2="88" stroke="#38bdf8" stroke-width="1.6"/>
+            <line x1="140" y1="82" x2="140" y2="116" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="72" y="86" fill="#7dd3fc" font-size="11.5" font-weight="800" text-anchor="middle" font-family="Consolas, monospace">уступ +1.75 мм</text>
+            <text x="72" y="101" fill="#94a6bd" font-size="10.2" text-anchor="middle" font-family="Segoe UI, sans-serif">(≈ 11 см в реале)</text>
+            <!-- Plinth total height callout left (cleanly separated from ledge text!) -->
+            <line x1="118" y1="119" x2="118" y2="240" stroke="#34d399" stroke-width="1.6"/>
+            <line x1="112" y1="119" x2="124" y2="119" stroke="#34d399" stroke-width="1.4"/>
+            <line x1="112" y1="240" x2="124" y2="240" stroke="#34d399" stroke-width="1.4"/>
+            <text x="64" y="176" fill="#34d399" font-size="12" font-weight="800" text-anchor="middle" font-family="Consolas, monospace">16.75 мм</text>
+            <text x="64" y="192" fill="#94a6bd" font-size="10.5" text-anchor="middle" font-family="Segoe UI, sans-serif">(≈ 1.02 м цоколь)</text>
+            <!-- Symmetrical inner ledge bracket right -->
+            <line x1="301" y1="112" x2="350" y2="112" stroke="#94a6bd" stroke-width="1.6"/>
+            <line x1="350" y1="106" x2="350" y2="118" stroke="#94a6bd" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="418" y="114" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">+1.75 мм полка</text>
+            <text x="418" y="129" fill="#94a6bd" font-size="10.2" text-anchor="middle" font-family="Segoe UI, sans-serif">внутри (симметрия)</text>
+            <!-- Total foundation width dimension bar below PVC -->
+            <line x1="140" y1="241" x2="140" y2="291" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2" opacity="0.55"/>
+            <line x1="350" y1="241" x2="350" y2="291" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2" opacity="0.55"/>
+            <line x1="140" y1="286" x2="350" y2="286" stroke="#38bdf8" stroke-width="1.6"/>
+            <line x1="140" y1="280" x2="140" y2="292" stroke="#38bdf8" stroke-width="1.4"/>
+            <line x1="350" y1="280" x2="350" y2="292" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="245" y="304" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">ширина фундамента 7.5 мм (1 кирпич плашмя)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="doc-card full">
         <h2>Честный инженерный разбор: Медная проволока Ø1 мм vs Картон vs Ничего — что класть между рядами?</h2>
-        <p>Вы абсолютно правильно задумались об армировании: при кладке <strong>на ребро</strong> толщина стены составляет всего <strong>4.0 мм</strong>, длина фасада под ваши окна <strong>3.5×2.5 см</strong> вырастает до <strong>102.5 см</strong>, а ширина каждого оконного проёма (<strong>25.5 мм</strong>) больше длины целого кирпича (<strong>16.0 мм</strong>) — то есть перемычка из одних кирпичей просто провалится в окно! Но класть прослойку <strong>перед КАЖДЫМ рядом</strong> — серьёзная ошибка. Вот честное сравнение всех вариантов:</p>
+        <p>Вы абсолютно правильно задумались об армировании: при кладке стен <strong>на ребро</strong> (ряды 5–20) толщина стены составляет всего <strong>4.0 мм</strong>, длина фасада под ваши окна <strong>3.5×2.5 см</strong> равна <strong>102.0 см</strong>, а ширина каждого оконного проёма (<strong>25.5 мм</strong>) больше длины целого кирпича (<strong>16.0 мм</strong>) — то есть перемычка из одних кирпичей просто провалится в окно! Но класть прослойку <strong>перед КАЖДЫМ рядом</strong> — серьёзная ошибка. Вот честное сравнение всех вариантов:</p>
 
         <table class="data-table">
           <thead>
@@ -984,7 +1059,7 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Двойная медная проволока Ø1 мм в 4 ключевых армопоясах</strong><br><span style="color:var(--text-dim);font-size:12px;">(Реализовано в 3D и 2D: поверх рядов 2, 8, 10, 16; в обычных рядах — чистый гипс-на-гипс ПВА Столяр)</span></td>
+              <td><strong>1. Двойная медная проволока Ø1 мм в 4 ключевых армопоясах</strong><br><span style="color:var(--text-dim);font-size:12px;">(Реализовано в 3D и 2D: поверх рядов 4, 10, 12, 18; в обычных рядах — чистый гипс-на-гипс ПВА Столяр)</span></td>
               <td><span class="badge best">🏆 Лучший выбор</span></td>
               <td>
                 <strong>1)</strong> Несёт всю кладку над 94 окнами и 2 дверьми шириной 25.5 мм без малейшего провисания.<br>
@@ -997,13 +1072,13 @@
               </td>
             </tr>
             <tr>
-              <td><strong>2. Медная проволока Ø1 мм между КАЖДЫМ слоем (17 слоёв)</strong></td>
+              <td><strong>2. Медная проволока Ø1 мм между КАЖДЫМ слоем (19 слоёв)</strong></td>
               <td><span class="badge bad">Не рекомендуется</span></td>
               <td>Максимум металла в стене.</td>
               <td>
                 <strong>1) Ухудшает прочность обычных рядов!</strong> ПВА Столяр впитывается в гипс и склеивает «гипс-гипс» прочнее самого кирпича. Проволока в каждом ряду разрывает прямой контакт гипса.<br>
                 <strong>2) Качание на круглой жиле:</strong> одна круглая проволока Ø1 мм по центру 4-мм ребра создаёт «качели» — кирпич заваливается влево-вправо.<br>
-                <strong>3) Перерасход и кривизна:</strong> уйдёт 60–110 м меди и +17 мм неровных швов.
+                <strong>3) Перерасход и кривизна:</strong> уйдёт 70–120 м меди и +19 мм неровных швов.
               </td>
             </tr>
             <tr>
@@ -1022,7 +1097,7 @@
               <td><span class="badge bad">Физически невозможно</span></td>
               <td>Быстро на глухих участках.</td>
               <td>
-                <strong>Окна шириной 25.5 мм шире кирпича 16 мм!</strong> На рядах 9 и 17 (перемычки 1-го и 2-го этажа) кирпич физически проваливается в проём — без жёсткой перемычки (меди Ø1 мм) собрать здание невозможно.
+                <strong>Окна шириной 25.5 мм шире кирпича 16 мм!</strong> На рядах 11 и 19 (перемычки 1-го и 2-го этажа) кирпич физически проваливается в проём — без жёсткой перемычки (меди Ø1 мм) собрать здание невозможно.
               </td>
             </tr>
             <tr>
@@ -1037,7 +1112,7 @@
         </table>
 
         <div class="callout green">
-          <strong>Итоговый выбор для этой модели:</strong> <strong>Двойная медная проволока Ø1.0 мм в 4 непрерывных армопоясах</strong> (поверх рядов <strong>2, 8, 10 и 16</strong> — все они отображены в 3D-модели и на 2D-схемах!). На остальных 13 переходах клеим чистый гипс-на-гипс на ПВА Столяр. Вы получаете и бронебойные перемычки над всеми 94 окнами, и жёсткий скелет для метровой 4-мм коробки, и монолитный контакт гипса!
+          <strong>Итоговый выбор для этой модели:</strong> <strong>Двойная медная проволока Ø1.0 мм в 4 непрерывных армопоясах</strong> (поверх рядов <strong>4, 10, 12 и 18</strong> — все они отображены в 3D-модели и на 2D-схемах!). На остальных 15 переходах клеим чистый гипс-на-гипс на ПВА Столяр. Вы получаете и бронебойные перемычки над всеми 94 окнами, и жёсткий скелет для метровой 4-мм коробки, и монолитный контакт гипса!
         </div>
       </div>
 
@@ -1087,41 +1162,41 @@
       </div>
 
       <div class="doc-card">
-        <h2>Точная математика окон 3.5 × 2.5 см и расширенного фундамента</h2>
-        <h3>1. Подгонка под ваши окна 35 × 25 мм (масштаб ровно 1:61!)</h3>
+        <h2>Точная математика окон 3.5 × 2.5 см и плоского фундамента (4 ряда)</h2>
+        <h3>1. Подгонка под ваши окна 35 × 25 мм (идеальный масштаб 1:61!)</h3>
         <ul>
           <li><strong>Ширина проёма:</strong> <code>6Q + 0.60 мм = 25.50 мм</code> — ваши окна шириной <strong>25.0 мм</strong> входят с идеальным монтажным зазором <strong>0.25 мм с каждой стороны</strong> под клей!</li>
-          <li><strong>Почему 5 рядов в высоту, а не 4?</strong> 4 ряда на ребро дают <code>4 × 7.75 = 31.0 мм</code> (даже с проволокой 1 мм между каждым слоем вышло бы всего <code>34.0 мм</code> — окно <strong>35.0 мм физически не влезет!</strong>). А <strong>5 рядов</strong> дают черновой проём <strong>38.75 мм</strong>.</li>
+          <li><strong>Почему 5 рядов на ребро в высоту, а не 4?</strong> 4 ряда на ребро дают <code>4 × 7.75 = 31.0 мм</code> (даже с проволокой 1 мм между каждым слоем вышло бы всего <code>34.0 мм</code> — окно <strong>35.0 мм физически не влезет!</strong>). А <strong>5 рядов</strong> дают черновой проём <strong>38.75 мм</strong>.</li>
           <li><strong>Секрет точной высоты 35.5 мм — подоконник 3.0 мм!</strong> В нижнюю часть каждого оконного проёма вклеивается полоска <strong>25.5 × 6.0 × 3.0 мм</strong> из 3-мм ПВХ (или слегка сточенного наждачкой плоского кирпича): <code>38.75 − 3.0 − 0.25 = 35.50 мм</code>! Вы получаете и <strong>настоящие выступающие белые подоконники</strong> как у реальной школы 1939 г., и гарантированный запас 0.5 мм под ваши окна 3.5 см!</li>
-          <li><strong>Идеальный масштаб по всем 3 осям:</strong> 62.5 м → <code>102.5 см</code> (<strong>1:61.0</strong>), 22.85 м → <code>37.8 см</code> (<strong>1:60.5</strong>), 8.8 м → <code>14.3 см</code> (<strong>1:61.4</strong>)! Включите галочку <strong>«Примерка окон 3.5×2.5 см»</strong> в 3D, чтобы убедиться своими глазами!</li>
+          <li><strong>Идеальный изотропный масштаб по всем 3 осям:</strong> 62.5 м → <code>102.0 см</code> (<strong>1:61.3</strong>), 22.85 м → <code>37.3 см</code> (<strong>1:61.3</strong>), 8.8 м → <code>14.5 см</code> (<strong>1:60.8</strong>)! Включите галочку <strong>«Примерка окон 3.5×2.5 см»</strong> в 3D, чтобы убедиться своими глазами!</li>
         </ul>
 
-        <h3>2. Расширенный фундамент «чуть больше рядом» (Ряды 1–2, 100% на ребро!)</h3>
+        <h3>2. Монолитный цоколь-фундамент ПЛАШМЯ (Ряды 1–4, ширина 7.5 мм!)</h3>
         <ul>
-          <li>Вся кладка <strong>на 100% НА РЕБРО</strong> — ни одного плоского кирпича!</li>
-          <li>В рядах <strong>1–2</strong> (высота цоколя <code>15.25 мм ≈ 0.93 м</code> в реале) вдоль ВСЕХ 12 наружных стен вплотную снаружи приклеивается второй замкнутый контур фундамента <strong>F1–F12</strong> (тоже на ребро, толщина 4.0 мм + 0.15 мм клеевой шов = <strong>выступ +4.15 мм наружу по всему периметру!</strong>).</li>
-          <li>Общая ширина подошвы фундамента — <strong>8.15 мм</strong> (в 2 раза устойчивее 4-мм стены!), все 12 наружных и 12 основных углов перевязаны между 1-м и 2-м рядом, а сверху фундамент стянут <strong>Армопоясом №1 из двойной меди Ø1 мм</strong>!</li>
+          <li><strong>Ряды 1–4 кладём ПЛАШМЯ</strong> (<code>16.0 × 7.5 × 4.0 мм</code>): 4 ряда с швом 0.25 мм дают высоту цоколя <code>16.75 мм ≈ 1.02 м</code> в реале — классическая пропорция дореволюционных и сталинских кирпичных школ!</li>
+          <li>На всех 4 рядах работает <strong>100% перевязка вертикальных швов</strong> (минимум 4.15 мм) и <strong>настоящий угловой замок всех 12 углов</strong> (угловой кирпич всегда 16.0 или 11.85 мм — нахлёст 3.6–7.7 мм за угол, никаких незавязанных половинок на углу!).</li>
+          <li>Начиная с <strong>Ряда 5</strong>, стены <strong>4.0 мм на ребро</strong> встают строго по центру 7.5-мм цоколя поверх <strong>Армопояса №1 из двойной меди Ø1 мм</strong> — оставляя симметричный уступ <strong>+1.75 мм наружу</strong> и <strong>+1.75 мм внутрь</strong> (нулевой эксцентриситет нагрузки и безупречная устойчивость!).</li>
         </ul>
       </div>
 
       <div class="doc-card full">
-        <h2>Разбивка здания по высоте (18 рядов на ребро + 4 медных армопояса = 143.3 мм / 14.3 см)</h2>
+        <h2>Разбивка здания по высоте (4 ряда плашмя + 16 рядов на ребро + 4 медных армопояса = 144.8 мм / 14.5 см)</h2>
         <table class="data-table">
           <thead>
             <tr><th>Ярус здания</th><th>Ряды</th><th>Конструкция</th><th>Высота участка</th><th>Отметка верха</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Широкий двойной фундамент / цоколь</strong></td><td class="mono">1–2</td><td>2 ряда на ребро, двойная стена <strong>8.15 мм</strong> (выступ +4.15 мм рядом)</td><td class="mono">15.25 мм</td><td class="mono">15.3 мм</td></tr>
-            <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 АРМОПОЯС №1 (Цокольный)</strong></td><td class="mono">над 2</td><td>Двойная медная проволока Ø1 мм в пасте ПВА+гипс</td><td class="mono">1.25 мм</td><td class="mono">16.5 мм</td></tr>
-            <tr><td><strong>Подоконный ряд 1-го этажа</strong> (двери открыты)</td><td class="mono">3</td><td>1 ряд на ребро 4.0 мм (выступ фундамента остаётся снаружи!)</td><td class="mono">7.50 мм</td><td class="mono">24.0 мм</td></tr>
-            <tr><td><strong>Окна 1-го этажа</strong> (45 окон + 2 двери по БТИ)</td><td class="mono">4–8</td><td>5 рядов на ребро (<strong>38.75 мм</strong> черн. − 3 мм подоконник = <strong>35.5 × 25.5 мм</strong>!)</td><td class="mono">38.75 мм</td><td class="mono">62.8 мм</td></tr>
-            <tr style="background:rgba(234,122,61,0.14)"><td><strong>🟠 АРМОПОЯС №2 (ПЕРЕМЫЧКИ 1-го этажа!)</strong></td><td class="mono">над 8</td><td><strong>ОБЯЗАТЕЛЬНО!</strong> Двойная медь Ø1 мм несёт кладку над 47 проёмами 25.5 мм</td><td class="mono">1.25 мм</td><td class="mono">64.0 мм</td></tr>
-            <tr><td><strong>Перемычки 1-го эт. + Междуэтажный пояс</strong></td><td class="mono">9–10</td><td>2 сплошных ряда на ребро поверх медного армопояса</td><td class="mono">15.25 мм</td><td class="mono">79.3 мм</td></tr>
-            <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 АРМОПОЯС №3 (Междуэтажный)</strong></td><td class="mono">над 10</td><td>Двойная медь Ø1 мм — жёсткость метровой стены на середине высоты</td><td class="mono">1.25 мм</td><td class="mono">80.5 мм</td></tr>
-            <tr><td><strong>Подоконный ряд 2-го этажа</strong></td><td class="mono">11</td><td>Сплошной наружный ряд (внутр. перегородки — проходы)</td><td class="mono">7.50 мм</td><td class="mono">88.0 мм</td></tr>
-            <tr><td><strong>Окна 2-го этажа</strong> (49 окон по БТИ)</td><td class="mono">12–16</td><td>5 рядов на ребро (<strong>38.75 мм</strong> черн. − 3 мм подоконник = <strong>35.5 × 25.5 мм</strong>!)</td><td class="mono">38.75 мм</td><td class="mono">126.8 мм</td></tr>
-            <tr style="background:rgba(234,122,61,0.14)"><td><strong>🟠 АРМОПОЯС №4 (ПЕРЕМЫЧКИ 2-го этажа!)</strong></td><td class="mono">над 16</td><td><strong>ОБЯЗАТЕЛЬНО!</strong> Двойная медь Ø1 мм несёт верх над 49 окнами</td><td class="mono">1.25 мм</td><td class="mono">128.0 мм</td></tr>
-            <tr><td><strong>Перемычки 2-го эт. + Карниз под крышу</strong></td><td class="mono">17–18</td><td>2 сплошных ряда на ребро — идеально ровный верхний обрез</td><td class="mono">15.25 мм</td><td class="mono" style="color:var(--green);font-weight:800;">143.3 мм (14.3 см)</td></tr>
+            <tr style="background:rgba(148,180,216,0.08)"><td><strong>Фундамент / цоколь ПЛАШМЯ</strong></td><td class="mono">1–4</td><td>4 ряда <strong>плашмя</strong>, монолит <strong>7.5 мм</strong> (уступ ±1.75 мм, 2 цикла замка 12 углов)</td><td class="mono">16.75 мм</td><td class="mono">16.8 мм</td></tr>
+            <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 АРМОПОЯС №1 (Цокольный)</strong></td><td class="mono">над 4</td><td>Двойная медная проволока Ø1 мм строго по центру 7.5-мм цоколя в пасте ПВА+гипс</td><td class="mono">1.25 мм</td><td class="mono">18.0 мм</td></tr>
+            <tr><td><strong>Подоконный ряд 1-го этажа</strong> (двери открыты)</td><td class="mono">5</td><td>1-й ряд <strong>на ребро 4.0 мм</strong> (снаружи остаётся цокольный уступ +1.75 мм!)</td><td class="mono">7.50 мм</td><td class="mono">25.5 мм</td></tr>
+            <tr><td><strong>Окна 1-го этажа</strong> (45 окон + 2 двери по БТИ)</td><td class="mono">6–10</td><td>5 рядов на ребро (<strong>38.75 мм</strong> черн. − 3 мм подоконник = <strong>35.5 × 25.5 мм</strong>!)</td><td class="mono">38.75 мм</td><td class="mono">64.3 мм</td></tr>
+            <tr style="background:rgba(234,122,61,0.14)"><td><strong>🟠 АРМОПОЯС №2 (ПЕРЕМЫЧКИ 1-го этажа!)</strong></td><td class="mono">над 10</td><td><strong>ОБЯЗАТЕЛЬНО!</strong> Двойная медь Ø1 мм несёт кладку над 47 проёмами 25.5 мм</td><td class="mono">1.25 мм</td><td class="mono">65.5 мм</td></tr>
+            <tr><td><strong>Перемычки 1-го эт. + Междуэтажный пояс</strong></td><td class="mono">11–12</td><td>2 сплошных ряда на ребро поверх медного армопояса</td><td class="mono">15.25 мм</td><td class="mono">80.8 мм</td></tr>
+            <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 АРМОПОЯС №3 (Междуэтажный)</strong></td><td class="mono">над 12</td><td>Двойная медь Ø1 мм — жёсткость метровой стены на середине высоты</td><td class="mono">1.25 мм</td><td class="mono">82.0 мм</td></tr>
+            <tr><td><strong>Подоконный ряд 2-го этажа</strong></td><td class="mono">13</td><td>Сплошной наружный ряд (внутр. перегородки — проходы)</td><td class="mono">7.50 мм</td><td class="mono">89.5 мм</td></tr>
+            <tr><td><strong>Окна 2-го этажа</strong> (49 окон по БТИ)</td><td class="mono">14–18</td><td>5 рядов на ребро (<strong>38.75 мм</strong> черн. − 3 мм подоконник = <strong>35.5 × 25.5 мм</strong>!)</td><td class="mono">38.75 мм</td><td class="mono">128.3 мм</td></tr>
+            <tr style="background:rgba(234,122,61,0.14)"><td><strong>🟠 АРМОПОЯС №4 (ПЕРЕМЫЧКИ 2-го этажа!)</strong></td><td class="mono">над 18</td><td><strong>ОБЯЗАТЕЛЬНО!</strong> Двойная медь Ø1 мм несёт верх над 49 окнами</td><td class="mono">1.25 мм</td><td class="mono">129.5 мм</td></tr>
+            <tr><td><strong>Перемычки 2-го эт. + Карниз под крышу</strong></td><td class="mono">19–20</td><td>2 сплошных ряда на ребро — идеально ровный верхний обрез</td><td class="mono">15.25 мм</td><td class="mono" style="color:var(--green);font-weight:800;">144.8 мм (14.5 см)</td></tr>
           </tbody>
         </table>
       </div>
@@ -1132,7 +1207,7 @@
   <section class="tab-panel" id="tab-platform">
     <div class="doc-grid">
       <div class="doc-card full">
-        <h2>На чём клеить макет 102.5 × 37.8 см: Пластиковая платформа vs Дерево (честный разбор!)</h2>
+        <h2>На чём клеить макет 102.0 × 37.3 см: Пластиковая платформа vs Дерево (честный разбор!)</h2>
         <p>Ваша мысль взять <strong>пластиковую платформу вместо дерева — абсолютно правильная!</strong> На длине больше метра (<strong>рекомендуемый размер основания: минимум 114 × 48 см</strong>) обычная дешёвая фанера (ФК) или ДСП действительно набирает влагу из воздуха и от клея ПВА, со временем «идёт винтом» (выгибается дугой) и может разорвать хрупкие гипсовые стены.</p>
         <div class="callout red">
           <strong>⚠️ ГЛАВНАЯ ЛОВУШКА ПЛАСТИКА, О КОТОРОЙ НАДО ЗНАТЬ ДО СТАРТА:</strong><br>
@@ -1196,19 +1271,19 @@
           <li><strong>Усильте платформу ДО кладки:</strong> к нижней стороне листа ПВХ 10 мм (размер ~<code>114 × 48 см</code>) приклейте 2 продольных ребра жёсткости (алюминиевый профиль 15×15 мм или две полосы ПВХ 10×40 мм на ребро по длине 105 см). Проверьте, что лист лежит идеально ровно на столе и не прогибается при поднятии за края!</li>
           <li><strong>Перенесите шаблон 1:1 (8 листов А4):</strong> склейте 8 листов шаблона по синим перекрестиям, проверьте линейкой шкалу <code>100.0 мм</code>, положите поверх платформы и обведите тонким маркером контур 1-го ряда (либо наклейте шаблон на платформу, но учтите: клеить кирпич поверх бумаги слабо — лучше перевести контур через копирку/иголкой по углам прямо на пластик!).</li>
           <li><strong>Подготовьте пластик под 1-й ряд:</strong> полоску шириной ~12 мм строго под фундаментом <strong>зашкурьте грубой наждачкой P80</strong> до матовых царапин и протрите спиртом/обезжиривателем.</li>
-          <li><strong>Приклейте ТОЛЬКО Ряд 1 полимерным клеем:</strong> наносите «Титан Wild» / MS-полимер / 2К-эпоксидку на нижнюю грань кирпичей 1-го ряда (основная стена + наружный выступ F1–F12) — он намертво спаяет гипс с зашкуренным пластиком! Между торцами самих кирпичей 1-го ряда и между внутренней и наружной стенкой фундамента можно сразу капать <strong>ПВА Столяр</strong>. Дайте 1-му ряду полностью застыть (2–4 часа или на ночь!).</li>
-          <li><strong>Ряды 2–18 — работаем любимым ПВА Столяр:</strong> со 2-го ряда идёт чистый контакт <strong>гипс-на-гипс</strong> — здесь густой <strong>ПВА Столяр (Момент Столяр D2/D3, Titebond II)</strong> из шприца 10 мл без иглы — абсолютный чемпион!</li>
-          <li><strong>4 армопояса меди Ø1 мм (над рядами 2, 8, 10, 16):</strong> прихватите двойную медную проволоку каплями суперклея-геля, замажьте тонким слоем пасты <strong>ПВА Столяр + гипсовая пыль (1:1)</strong> и ставьте следующий ряд!</li>
+          <li><strong>Приклейте ТОЛЬКО Ряд 1 (ПЛАШМЯ 7.5 мм) полимерным клеем:</strong> наносите «Титан Wild» / MS-полимер / 2К-эпоксидку на широкую нижнюю грань кирпичей 1-го ряда (16 × 7.5 мм — площадь контакта почти вдвое больше, чем на ребро, кирпич не падает!) — клей намертво спаяет гипс с зашкуренным пластиком! В вертикальные торцы между кирпичами 1-го ряда можно сразу капать <strong>ПВА Столяр</strong>. Дайте 1-му ряду полностью застыть (2–4 часа или на ночь!).</li>
+          <li><strong>Ряды 2–20 — работаем любимым ПВА Столяр:</strong> со 2-го ряда идёт чистый контакт <strong>гипс-на-гипс</strong> (ряды 2–4 плашмя завершают цоколь, а с ряда 5 стены идут на ребро!) — здесь густой <strong>ПВА Столяр (Момент Столяр D2/D3, Titebond II)</strong> из шприца 10 мл без иглы — абсолютный чемпион!</li>
+          <li><strong>4 армопояса меди Ø1 мм (над рядами 4, 10, 12, 18):</strong> прихватите двойную медную проволоку каплями суперклея-геля, замажьте тонким слоем пасты <strong>ПВА Столяр + гипсовая пыль (1:1)</strong> и ставьте следующий ряд!</li>
         </ol>
       </div>
 
       <div class="doc-card">
         <h2>Советы по сборке 1-метровой коробки из 4-мм стен</h2>
         <ul>
-          <li><strong>Внутренние перегородки жёсткости (очень рекомендуем!):</strong> при длине главного западного фасада W9 ~73 см и высоте 14.3 см 4 поперечные перегородки <strong>I1–I4</strong> (галочка в 3D) превращают длинный узкий корпус в монолитную пространственную ферму, которую невозможно сжать или выгнуть!</li>
-          <li><strong>Калибр для окон 25.5 мм (маст-хэв!):</strong> вырежьте 4–5 аккуратных брусков/полосок из плотного ПВХ или картона шириной ровно <strong>25.5 мм</strong> и вставляйте в оконные проёмы при выкладке рядов 4–8 и 12–16 — все 94 окна получатся строго одинаковыми, и ваши рамы 25×35 мм войдут без подгонки!</li>
-          <li><strong>Паузы на схватывание:</strong> обязательно делайте паузу <strong>20–30 минут</strong> после Ряда 2 (перед Медью #1), после Ряда 8 (перед Медью #2 и перемычками 1-го эт.) и после Ряда 16 (перед Медью #4 и перемычками 2-го эт.).</li>
-          <li><strong>Чистая покраска и защита гипса:</strong> после полной сборки можно покрыть весь макет 1–2 слоями <strong>матового акрилового лака на водной основе</strong> (или грунтовкой глубокого проникновения) — гипс перестанет пылить и тоже станет защищён от влажности в помещении! А выступающий 2-рядный фундамент (+4.15 мм) и 3-мм подоконники шикарно смотрятся покрашенными белым матовым акрилом!</li>
+          <li><strong>Внутренние перегородки жёсткости (очень рекомендуем!):</strong> при длине главного западного фасада W9 ~73 см и высоте 14.5 см 4 поперечные перегородки <strong>I1–I4</strong> (галочка в 3D; в рядах 1–4 тоже плашмя, с ряда 5 — на ребро) превращают длинный узкий корпус в монолитную пространственную ферму, которую невозможно сжать или выгнуть!</li>
+          <li><strong>Калибр для окон 25.5 мм (маст-хэв!):</strong> вырежьте 4–5 аккуратных брусков/полосок из плотного ПВХ или картона шириной ровно <strong>25.5 мм</strong> и вставляйте в оконные проёмы при выкладке рядов 6–10 и 14–18 — все 94 окна получатся строго одинаковыми, и ваши рамы 25×35 мм войдут без подгонки!</li>
+          <li><strong>Паузы на схватывание:</strong> обязательно делайте паузу <strong>20–30 минут</strong> после Ряда 4 (перед Медью #1 и переходом на ребро), после Ряда 10 (перед Медью #2 и перемычками 1-го эт.) и после Ряда 18 (перед Медью #4 и перемычками 2-го эт.).</li>
+          <li><strong>Чистая покраска и защита гипса:</strong> после полной сборки можно покрыть весь макет 1–2 слоями <strong>матового акрилового лака на водной основе</strong> (или грунтовкой глубокого проникновения) — гипс перестанет пылить и тоже станет защищён от влажности в помещении! А выступающий 4-рядный цоколь плашмя (+1.75 мм, h=16.8 мм) и 3-мм подоконники шикарно смотрятся покрашенными светло-серым или белым матовым акрилом!</li>
         </ul>
       </div>
     </div>
@@ -1218,8 +1293,8 @@
   <section class="tab-panel" id="tab-bom">
     <div class="print-banner">
       <div>
-        <h2 style="font-size:16px;margin-bottom:4px;">Готовые файлы для 100% модели «НА РЕБРО» (1:61 · окна 3.5×2.5 см · 102.5 × 37.8 см)</h2>
-        <p style="font-size:13px;color:#c5d2e1;">Шаблон 1:1 на <strong>8 листах А4 (2 ряда × 4 листа: A1–A4 сверху, B1–B4 снизу)</strong> с синими перекрестиями совмещения и контрольной линейкой 100.0 мм на каждом листе: показаны <strong>основная стена 4 мм (бежевая)</strong> + <strong>наружный выступ фундамента +4.15 мм (синий)</strong> + перегородки!</p>
+        <h2 style="font-size:16px;margin-bottom:4px;">Готовые файлы: Фундамент ПЛАШМЯ (4 ряда) + Стены НА РЕБРО (1:61 · 102.0 × 37.3 × 14.5 см)</h2>
+        <p style="font-size:13px;color:#c5d2e1;">Шаблон 1:1 на <strong>8 листах А4 (2 ряда × 4 листа: A1–A4 сверху, B1–B4 снизу)</strong> с синими перекрестиями совмещения и контрольной линейкой 100.0 мм на каждом листе: показаны <strong>фундамент плашмя 7.5 мм (синий)</strong> + <strong>ось будущих стен на ребро 4.0 мм (оранжевый пунктир, уступ ±1.75 мм)</strong> + перегородки!</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <a class="btn primary" href="./base_template_1to1_A4.pdf" target="_blank">🖨 Открыть шаблон 1:1 (PDF, 8×А4)</a>
@@ -1230,7 +1305,7 @@
     <div class="doc-grid">
       <div class="doc-card">
         <h2>Ведомость материалов (обновляется под галочки)</h2>
-        <p style="font-size:12.5px;color:var(--text-dim);margin-bottom:10px;">Конфигурация: <strong id="bom-config-label" style="color:var(--text);">Литер А + широкий фундамент</strong></p>
+        <p style="font-size:12.5px;color:var(--text-dim);margin-bottom:10px;">Конфигурация: <strong id="bom-config-label" style="color:var(--text);">Литер А (фундамент плашмя + стены на ребро)</strong></p>
         <table class="data-table">
           <thead>
             <tr><th>Позиция</th><th>Размер (мм)</th><th>Деталей / Длина</th><th>Закупка</th></tr>
@@ -1240,8 +1315,8 @@
         <div class="callout green" style="margin-top:12px;">
           <strong>Сколько покупать кирпичей 16×7.5×4 мм и меди Ø1 мм?</strong>
           <ul style="margin-top:6px;">
-            <li><strong>Литер А + широкий двойной фундамент:</strong> чистый расход <strong>2 878 шт.</strong> → берите <strong>3 200–3 500 шт.</strong> (с +10% запасом на резку и сколы).</li>
-            <li><strong>Если добавите 4 внутренние перегородки жёсткости:</strong> нужно <strong>3 526 шт.</strong> → берите <strong>3 900–4 000 шт.</strong></li>
+            <li><strong>Литер А (фундамент плашмя 4 ряда + стены на ребро 16 рядов):</strong> чистый расход <strong>2 873 шт.</strong> (<strong>716 шт.</strong> на фундамент + <strong>2 157 шт.</strong> на стены) → берите <strong>3 200–3 500 шт.</strong> (с +10% запасом на резку и сколы).</li>
+            <li><strong>Если добавите 4 внутренние перегородки жёсткости:</strong> нужно <strong>3 593 шт.</strong> → берите <strong>4 000 шт.</strong> (+10% = 3 953 шт.).</li>
             <li><strong>Медная проволока Ø1.0 мм (мягкая ММ или жила 0.75–1.0 мм²):</strong> чистый расход на 4 двойных пояса <strong>23.4 м</strong> → берите бухту <strong>30 м</strong> (с перегородками — <strong>35 м</strong>).</li>
             <li><strong>Подоконники 3 мм:</strong> <strong>94 полоски</strong> <code>25.5 × 6.0 × 3.0 мм</code> — вырезаются из одного обрезка 3-мм ПВХ размером всего 25×15 см!</li>
           </ul>
@@ -1252,15 +1327,15 @@
         <h2>Полный список инструментов и расходников</h2>
         <ul>
           <li><strong>Платформа:</strong> вспененный ПВХ <strong>8–10 мм</strong> (или АКП 4 мм) размером минимум <strong>114 × 48 см</strong> + 2 продольных ребра жёсткости снизу.</li>
-          <li><strong>Клей для 1-го ряда к пластику:</strong> полимерный клей («Титан Wild» / MS-полимер / жидкие гвозди полимерные / эпоксидка) + наждачка <strong>P80</strong> + спирт.</li>
-          <li><strong>Основной клей (ряды 2–18):</strong> густой <strong>ПВА Столяр</strong> (Момент Столяр D2/D3 или Titebond II — 2–3 флакона по 250 г) + шприц 10 мл без иглы.</li>
+          <li><strong>Клей для 1-го ряда (плашмя) к пластику:</strong> полимерный клей («Титан Wild» / MS-полимер / жидкие гвозди полимерные / эпоксидка) + наждачка <strong>P80</strong> + спирт.</li>
+          <li><strong>Основной клей (ряды 2–20):</strong> густой <strong>ПВА Столяр</strong> (Момент Столяр D2/D3 или Titebond II — 2–3 флакона по 250 г) + шприц 10 мл без иглы.</li>
           <li><strong>Армирование:</strong> медная проволока <strong>Ø1.0 мм</strong> (бухта 30–35 м) + 1–2 тюбика <strong>суперклея-геля</strong> для прихватки + гипсовая пыль для пасты 1:1 с ПВА.</li>
-          <li><strong>Резка и геометрия:</strong> канцелярский нож + мет. линейка + упор-шаблон для нарезки ½ (<code>7.7 мм</code>) и ¾ (<code>11.85 мм</code>) + наждачка P180–P240 + <strong>угольник 90°</strong> + полоски-калибры <strong>25.5 мм</strong> для окон + круглогубцы/бокорезы для меди.</li>
+          <li><strong>Резка и геометрия:</strong> канцелярский нож + мет. линейка + <strong>один общий упор-шаблон</strong> для нарезки ½ (<code>7.7 мм</code>) и ¾ (<code>11.85 мм</code>) — подходит и для плоского фундамента, и для стен на ребро! + наждачка P180–P240 + <strong>угольник 90°</strong> + калибры <strong>25.5 мм</strong> для окон + круглогубцы/бокорезы.</li>
         </ul>
       </div>
 
       <div class="doc-card full">
-        <h2>Полная порядовка (ряды 1–18) — кликните любой ряд для перехода в 3D и 2D</h2>
+        <h2>Полная порядовка (ряды 1–20: 4 плашмя + 16 на ребро) — кликните любой ряд для перехода в 3D и 2D</h2>
         <table class="data-table">
           <thead>
             <tr>
@@ -1297,16 +1372,17 @@
     return;
   }
 
-  const NUM_COURSES = DATA.meta.num_courses;               // 18
-  const NUM_FOUND = DATA.meta.num_foundation_courses;      // 2
-  const WIRE_BELT_LIST = DATA.meta.wire_belt_courses || [2, 8, 10, 16];
+  const NUM_COURSES = DATA.meta.num_courses;                     // 20
+  const NUM_FOUND = DATA.meta.num_foundation_courses;            // 4 (flat-laid!)
+  const WIRE_BELT_LIST = DATA.meta.wire_belt_courses || [4, 10, 12, 18];
   const WIRE_BELTS = new Set(WIRE_BELT_LIST);
-  const LINTEL_COURSES = new Set(DATA.meta.lintel_courses || [9, 17]);
-  const BRICK_H_COURSE = DATA.meta.brick_mm.H_course;      // 7.5 mm
-  const JOINT_V = DATA.meta.brick_mm.joint_v;              // 0.25 mm
+  const LINTEL_COURSES = new Set(DATA.meta.lintel_courses || [11, 19]);
+  const BRICK_H_FLAT = DATA.meta.brick_mm.H_found_course || 4.0; // 4.0 mm flat course height
+  const BRICK_H_VERT = DATA.meta.brick_mm.H_course || 7.5;       // 7.5 mm on-edge course height
+  const JOINT_V = DATA.meta.brick_mm.joint_v;                    // 0.25 mm
 
   // ==================== APP STATE ====================
-  const STORAGE_KEY = "ershov_school1_bricks_onedge_1to61_v1";
+  const STORAGE_KEY = "ershov_school1_bricks_flatfound_1to61_v2";
   let doneCourses = new Set();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -1336,16 +1412,28 @@
     return (state.seamMode === "pva_tight") ? DATA.meta.model_mm_pva_tight : DATA.meta.model_mm_pva;
   }
 
+  function isFlatCourse(c) {
+    return c <= NUM_FOUND;
+  }
+
+  function courseDz(c) {
+    return isFlatCourse(c) ? BRICK_H_FLAT : BRICK_H_VERT;
+  }
+
   function courseZ0(c, dm) {
+    const nFlat = Math.min(c - 1, NUM_FOUND);
+    const nVert = Math.max(0, c - 1 - NUM_FOUND);
     let beltsBelow = 0;
     for (let i = 0; i < WIRE_BELT_LIST.length; i++) {
       if (WIRE_BELT_LIST[i] < c) beltsBelow++;
     }
-    return (c - 1) * dm.pitch_vert + beltsBelow * dm.wire_extra;
+    const pf = (dm.pitch_flat !== undefined) ? dm.pitch_flat : 4.25;
+    const pv = (dm.pitch_vert !== undefined) ? dm.pitch_vert : 7.75;
+    return nFlat * pf + nVert * pv + beltsBelow * dm.wire_extra;
   }
 
   function courseTopHeight(c, dm) {
-    return courseZ0(c, dm) + BRICK_H_COURSE;
+    return courseZ0(c, dm) + courseDz(c);
   }
 
   function beltZCenter(bc, dm) {
@@ -1354,11 +1442,17 @@
   }
 
   // Unpack bricks: [c, part_idx, wall_id, type_idx, lintel_int, x0, y0, z0, dx, dy, dz]
-  const PART_NAMES = ["main", "collar", "interior"];
+  const PART_NAMES = ["main", "foundation", "interior"];
   const TYPE_NAMES = ["F", "H", "T"];
 
   function brickTypeLabel(b) {
-    const role = b.part === "collar" ? "Выступ фундамента · " : (b.part === "interior" ? "Перегородка · " : "");
+    if (b.flat) {
+      const role = b.part === "interior" ? "Перегородка плашмя · " : "Фундамент плашмя · ";
+      if (b.type === "F") return `${role}Целый (16×7.5×4 мм)`;
+      if (b.type === "H") return `${role}Половинка (7.7×7.5×4 мм)`;
+      return `${role}3/4 (11.85×7.5×4 мм)`;
+    }
+    const role = b.part === "interior" ? "Перегородка на ребро · " : "";
     if (b.type === "F") return `${role}Целый на ребро (16×4×7.5 мм)`;
     if (b.type === "H") return `${role}Половинка на ребро (7.7×4×7.5 мм)`;
     return `${role}3/4 на ребро (11.85×4×7.5 мм)`;
@@ -1367,6 +1461,7 @@
   const BRICKS = DATA.bricks.map((b, idx) => ({
     idx,
     c: b[0],
+    flat: b[0] <= NUM_FOUND,
     partIdx: b[1],
     part: PART_NAMES[b[1]],
     wall: b[2],
@@ -1411,7 +1506,7 @@
   }));
 
   function isPartEnabled(partIdx) {
-    if (partIdx === 0 || partIdx === 1) return true; // main + wider foundation collar always active
+    if (partIdx === 0 || partIdx === 1) return true; // main on-edge walls + flat foundation always active
     if (partIdx === 2) return state.showInterior;
     return false;
   }
@@ -1437,7 +1532,9 @@
   const elHud3dHeight = document.getElementById("hud-3d-height");
   const elPlanTip = document.getElementById("plan2d-tip");
 
-  // Build 18 course ticks
+  // Sync slider max and build 20 course ticks
+  elSlider.max = String(NUM_COURSES);
+  elSlider.value = String(NUM_COURSES);
   for (let c = 1; c <= NUM_COURSES; c++) {
     const t = document.createElement("div");
     let cls = "course-tick";
@@ -1446,8 +1543,8 @@
     if (LINTEL_COURSES.has(c)) cls += " lintel-tick";
     t.className = cls;
     t.textContent = c;
-    let tip = `Ряд ${c} (на ребро)`;
-    if (c <= NUM_FOUND) tip = `Ряд ${c} — ШИРОКИЙ ФУНДАМЕНТ 8.15 мм`;
+    let tip = `Ряд ${c} (на ребро 4×7.5 мм)`;
+    if (c <= NUM_FOUND) tip = `Ряд ${c} — ФУНДАМЕНТ ПЛАШМЯ 7.5×4 мм`;
     if (WIRE_BELTS.has(c)) tip += " + МЕДНЫЙ АРМОПОЯС Ø1 мм";
     if (LINTEL_COURSES.has(c)) tip = `Ряд ${c} — ПЕРЕМЫЧКИ НА МЕДНОЙ ПРОВОЛОКЕ`;
     t.title = tip;
@@ -1479,8 +1576,8 @@
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(-99, -99);
 
-  const MODEL_W = DATA.meta.grid_bounds.x_max; // 377.50 mm
-  const MODEL_L = DATA.meta.grid_bounds.y_max; // 1024.90 mm
+  const MODEL_W = DATA.meta.grid_bounds.x_max; // 372.90 mm
+  const MODEL_L = DATA.meta.grid_bounds.y_max; // 1020.30 mm
   const CENTER_X = MODEL_W * 0.5;
   const CENTER_Y_PLAN = MODEL_L * 0.5;
 
@@ -1725,7 +1822,7 @@
     if (preset === "north")  camera.position.set(0, 220, -1080);
     if (preset === "top")    camera.position.set(-0.5, 1460, 0);
     if (preset === "window") {
-      // Close-up on West Main Facade: wider foundation collar + 3mm windowsills + 3.5x2.5cm windows + twin copper wires!
+      // Close-up on West Main Facade: 4-course flat plinth (+1.75 mm ledge) + Belt #1 + 3mm sills + 3.5x2.5cm windows + Belt #2!
       controls.target.set(87 - CENTER_X, 50, 235 - CENTER_Y_PLAN);
       camera.position.set(-325, 76, -150);
     }
@@ -1739,11 +1836,11 @@
     if (state.colorMode === "real") {
       if (b.part === "interior") {
         col.setRGB(0.67 + b.jitter * 0.04, 0.72 + b.jitter * 0.04, 0.78 + b.jitter * 0.04);
-      } else if (b.part === "collar" || b.c <= NUM_FOUND) {
-        // Whitewashed limestone/cement foundation plinth (Courses 1-2 double-wythe!)
-        col.setRGB(0.88 + b.jitter * 0.04, 0.87 + b.jitter * 0.04, 0.83 + b.jitter * 0.04);
+      } else if (b.flat) {
+        // Whitewashed limestone/cement 4-course flat-laid plinth (Courses 1-4!)
+        col.setRGB(0.86 + b.jitter * 0.04, 0.85 + b.jitter * 0.04, 0.81 + b.jitter * 0.04);
       } else {
-        // Warm silicate/sandstone gypsum brick standing on edge
+        // Warm silicate/sandstone gypsum brick standing on edge (Courses 5-20)
         col.setRGB(0.86 + b.jitter * 0.07, 0.76 + b.jitter * 0.06, 0.61 + b.jitter * 0.05);
       }
       if (isCurrent && state.viewMode !== "single") {
@@ -1752,15 +1849,18 @@
     } else {
       if (isCurrent) {
         if (b.lintel) col.setHex(0xf97316);
-        else if (b.part === "collar") col.setHex(0x94b4d8);
-        else if (b.type === "F") col.setHex(b.part === "interior" ? 0x93c5fd : 0xe8cfa4);
         else if (b.type === "H") col.setHex(0x38bdf8);
-        else col.setHex(0xf472b6);
+        else if (b.type === "T") col.setHex(0xf472b6);
+        else if (b.flat) col.setHex(b.part === "interior" ? 0x7da4d4 : 0x94b4d8);
+        else col.setHex(b.part === "interior" ? 0x93c5fd : 0xe8cfa4);
       } else {
-        if (b.part === "interior") col.setRGB(0.50, 0.56, 0.65);
-        else if (b.part === "collar") col.setRGB(0.54 + b.jitter * 0.04, 0.64 + b.jitter * 0.04, 0.76 + b.jitter * 0.04);
-        else if (b.c <= NUM_FOUND) col.setRGB(0.66 + b.jitter * 0.04, 0.70 + b.jitter * 0.04, 0.75 + b.jitter * 0.04);
-        else col.setRGB(0.66 + b.jitter * 0.05, 0.58 + b.jitter * 0.05, 0.47 + b.jitter * 0.04);
+        if (b.part === "interior") {
+          col.setRGB(b.flat ? 0.46 : 0.50, b.flat ? 0.55 : 0.56, b.flat ? 0.68 : 0.65);
+        } else if (b.flat) {
+          col.setRGB(0.54 + b.jitter * 0.04, 0.64 + b.jitter * 0.04, 0.76 + b.jitter * 0.04);
+        } else {
+          col.setRGB(0.66 + b.jitter * 0.05, 0.58 + b.jitter * 0.05, 0.47 + b.jitter * 0.04);
+        }
       }
     }
 
@@ -1828,14 +1928,15 @@
       for (let i = 0; i < WIRES.length; i++) {
         const w = WIRES[i];
         if (!isPartEnabled(w.partIdx)) continue;
-        // Show belt on its own course (on top of beltC) AND under the next course (e.g. lintel courses 9 & 17!)
+        // Show belt on its own course (on top of beltC) AND under the next course (e.g. Course 5 & lintel courses 11 & 19!)
         const showW = (state.viewMode === "single")
           ? (w.beltC === C || w.beltC === C - 1)
           : (w.beltC <= C);
         if (!showW) continue;
 
         const wy = beltZCenter(w.beltC, dm);
-        const visRadius = 0.56; // crisp visible Ø1.12 mm specular highlight for Ø1.0 mm copper wire (zero lintel clip even in tight mode)
+        const bedGap = ((dm.joint_v !== undefined) ? dm.joint_v : JOINT_V) + dm.wire_extra;
+        const visRadius = Math.min(0.54, bedGap * 0.48); // Ø1.08 mm std / Ø1.056 mm tight — strictly inside bed gap (zero brick clip!)
         dummy.position.set((w.cx - CENTER_X) * xyScale, wy, (w.cy - CENTER_Y_PLAN) * xyScale);
         if (w.isX) {
           dummy.rotation.set(0, 0, Math.PI * 0.5);
@@ -1888,7 +1989,7 @@
       const jvFrame = (dm.joint_v !== undefined) ? dm.joint_v : JOINT_V;
       for (let i = 0; i < FRAMES.length; i++) {
         const fr = FRAMES[i];
-        const minC = fr.floor === 1 ? 8 : 16; // show preview once opening reaches full height (or in cum mode >= c)
+        const minC = fr.c + 4; // 5-course window opening (6..10 on 1F, 14..18 on 2F)
         const showF = (state.viewMode === "single") ? (C >= fr.c && C <= minC) : (C >= fr.c);
         if (!showF) continue;
         const fy = courseTopHeight(fr.c - 1, dm) + 3.0 + jvFrame + fr.dz * 0.5;
@@ -1905,7 +2006,7 @@
 
     const curH = courseTopHeight(C, dm);
     const beltNote = WIRE_BELTS.has(C) ? " + 🟠 медь Ø1 мм" : "";
-    elHud3dHeight.textContent = `Ряд ${C}${beltNote} · Высота: ${curH.toFixed(1)} мм (${(curH / 10).toFixed(2)} см)`;
+    elHud3dHeight.textContent = `Ряд ${C}${beltNote} · Высота: ${(curH + 1e-6).toFixed(1)} мм (${(curH / 10 + 1e-6).toFixed(2)} см)`;
   }
 
   function refresh3DColorsOnly() {
@@ -2065,15 +2166,18 @@
         const [x0, y0] = modelToCanvas(b.x0, b.y0);
         const rw = b.dy * cam2d.zoom;
         const rh = b.dx * cam2d.zoom;
-        ctx2d.fillStyle = (C === NUM_FOUND + 1 && b.part === "collar")
-          ? "rgba(148, 180, 216, 0.28)"
+        ctx2d.save();
+        if (state.selectedWall && b.wall !== state.selectedWall) ctx2d.globalAlpha = 0.25;
+        ctx2d.fillStyle = (C === NUM_FOUND + 1 && b.flat)
+          ? "rgba(148, 180, 216, 0.30)"
           : "rgba(148, 163, 184, 0.14)";
-        ctx2d.strokeStyle = (C === NUM_FOUND + 1 && b.part === "collar")
-          ? "rgba(148, 180, 216, 0.55)"
+        ctx2d.strokeStyle = (C === NUM_FOUND + 1 && b.flat)
+          ? "rgba(148, 180, 216, 0.62)"
           : "rgba(148, 163, 184, 0.28)";
         ctx2d.lineWidth = 0.7;
         ctx2d.fillRect(x0, y0, rw, rh);
         ctx2d.strokeRect(x0, y0, rw, rh);
+        ctx2d.restore();
       }
     }
 
@@ -2106,9 +2210,9 @@
 
       let fill = "#dcc39b";
       if (b.lintel) fill = "#f97316";
-      else if (b.part === "collar") fill = "#94b4d8";
       else if (b.type === "H") fill = "#38bdf8";
       else if (b.type === "T") fill = "#f472b6";
+      else if (b.flat) fill = (b.part === "interior") ? "#7da4d4" : "#94b4d8";
       else if (b.part === "interior") fill = "#93c5fd";
 
       ctx2d.save();
@@ -2131,7 +2235,7 @@
       ctx2d.restore();
     }
 
-    // 4. Twin Ø1.0 mm Copper Wire overlay on belt courses (2, 8, 10, 16) and under lintel/post-belt courses (3, 9, 11, 17)!
+    // 4. Twin Ø1.0 mm Copper Wire overlay on belt courses (4, 10, 12, 18) and under lintel/post-belt courses (5, 11, 13, 19)!
     if (state.showWires && (WIRE_BELTS.has(C) || WIRE_BELTS.has(C - 1))) {
       const targetBelt = WIRE_BELTS.has(C) ? C : (C - 1);
       const isTopOverlay = WIRE_BELTS.has(C);
@@ -2196,6 +2300,13 @@
     wrap2d.setPointerCapture(e.pointerId);
   });
 
+  function defaultPlan2DTip() {
+    if (WIRE_BELTS.has(state.course) && state.showWires) {
+      return "🟠 Оранжевые двойные линии — армопояс из двух медных проволок Ø1 мм поверх этого ряда!";
+    }
+    return "Колёсико — зум · Перетаскивание — сдвиг · Наведите на кирпич или выберите стену ниже";
+  }
+
   wrap2d.addEventListener("pointermove", (e) => {
     const rect = wrap2d.getBoundingClientRect();
     const cx = e.clientX - rect.left;
@@ -2220,11 +2331,14 @@
     if (hit) {
       const wm = DATA.walls[hit.wall];
       elPlanTip.textContent = `${hit.wall} (${wm ? wm.label : ""}) · ${hit.lintel ? "ПЕРЕМЫЧКА НА МЕДИ · " : ""}${brickTypeLabel(hit)} · X=${hit.x0}..${(hit.x0+hit.dx).toFixed(1)}, Y=${hit.y0}..${(hit.y0+hit.dy).toFixed(1)} мм`;
-    } else if (WIRE_BELTS.has(state.course) && state.showWires) {
-      elPlanTip.textContent = "🟠 Оранжевые двойные линии — армопояс из двух медных проволок Ø1 мм поверх этого ряда!";
     } else {
-      elPlanTip.textContent = "Колёсико — зум · Перетаскивание — сдвиг · Наведите на кирпич или выберите стену ниже";
+      elPlanTip.textContent = defaultPlan2DTip();
     }
+  });
+
+  wrap2d.addEventListener("pointerleave", () => {
+    cam2d.dragging = false;
+    elPlanTip.textContent = defaultPlan2DTip();
   });
 
   wrap2d.addEventListener("pointerup", () => { cam2d.dragging = false; });
@@ -2253,7 +2367,6 @@
     if (!wid) return false;
     const wm = DATA.walls[wid];
     if (!wm || !isPartEnabled(wm.part)) return false;
-    if (wm.part === 1 && state.course > NUM_FOUND) return false;
     return true;
   }
 
@@ -2315,10 +2428,11 @@
 
   function updateWallListUI() {
     const seqs = buildWallSequencesForCourse(state.course);
+    const isFoundCourse = isFlatCourse(state.course);
     elWallList.innerHTML = "";
     for (const s of seqs) {
       const row = document.createElement("div");
-      row.className = "wall-row" + (s.part === 1 ? " collar-row" : "") + (state.selectedWall === s.wid ? " selected-wall" : "");
+      row.className = "wall-row" + (isFoundCourse ? " collar-row" : "") + (state.selectedWall === s.wid ? " selected-wall" : "");
       row.innerHTML = `
         <div class="wall-row-top">
           <strong>${s.wid} · ${s.label}</strong>
@@ -2332,20 +2446,23 @@
   }
 
   function updateKPIsAndBOM() {
-    let totF = 0, totH = 0, totT = 0, totPieces = 0, totCollar = 0, totMain = 0, totInt = 0;
+    let totF = 0, totH = 0, totT = 0, totPieces = 0, totFound = 0, totMain = 0, totInt = 0;
+    let foundF = 0, foundH = 0, foundT = 0, wallF = 0, wallH = 0, wallT = 0;
     for (let i = 0; i < BRICKS.length; i++) {
       const b = BRICKS[i];
       if (!isPartEnabled(b.partIdx)) continue;
       totPieces++;
-      if (b.part === "collar") totCollar++;
+      if (b.part === "foundation") totFound++;
       else if (b.part === "main") totMain++;
       else totInt++;
-      if (b.type === "F") totF++;
-      else if (b.type === "H") totH++;
-      else totT++;
+      if (b.type === "F") { totF++; if (b.flat) foundF++; else wallF++; }
+      else if (b.type === "H") { totH++; if (b.flat) foundH++; else wallH++; }
+      else { totT++; if (b.flat) foundT++; else wallT++; }
     }
     const rawTotal = totF + Math.ceil(totH / 2) + totT;
     const rawReserve = Math.ceil(rawTotal * 1.10);
+    const rawFound = foundF + Math.ceil(foundH / 2) + foundT;
+    const rawWall = wallF + Math.ceil(wallH / 2) + wallT;
 
     const cw = DATA.stats.copper_wire;
     const wireNet = state.showInterior ? (cw.main_net_m + cw.interior_net_m) : cw.main_net_m;
@@ -2364,15 +2481,19 @@
     document.getElementById("kpi-bricks").textContent = `${rawTotal.toLocaleString("ru-RU")} шт (+10% = ${rawReserve.toLocaleString("ru-RU")})`;
     document.getElementById("kpi-progress").textContent = `${doneCourses.size} / ${NUM_COURSES}`;
 
-    const cfgParts = [`Литер А (${totMain} дет.)`, `Выступ фундамента (${totCollar} дет.)`];
+    const cfgParts = [`Фундамент плашмя (${totFound} дет.)`, `Стены на ребро (${totMain} дет.)`];
     if (state.showInterior) cfgParts.push(`Перегородки (${totInt} дет.)`);
     document.getElementById("bom-config-label").textContent = cfgParts.join(" + ");
 
+    const rawApprox = (rawFound + rawWall !== rawTotal) ? "~" : "";
+    const flatSplitLabel = state.showInterior
+      ? `плашмя (р. 1–4, с перег.): ${rawApprox}${rawFound} шт · на ребро (р. 5–20, с перег.): ${rawApprox}${rawWall} шт`
+      : `фундамент плашмя (р. 1–4): ${rawApprox}${rawFound} шт · стены на ребро (р. 5–20): ${rawApprox}${rawWall} шт`;
     document.getElementById("bom-summary-body").innerHTML = `
-      <tr><td><strong>Целые кирпичи на ребро (Ц)</strong></td><td class="mono">16.0 × 4.0 × 7.5</td><td class="mono">${totF} шт</td><td class="mono">${totF} шт</td></tr>
-      <tr><td><strong>Половинки на ребро (½)</strong> (1 целый = 2 половинки)</td><td class="mono">7.70 × 4.0 × 7.5</td><td class="mono">${totH} шт</td><td class="mono">${Math.ceil(totH / 2)} шт</td></tr>
-      <tr><td><strong>Три четверти на ребро (¾)</strong></td><td class="mono">11.85 × 4.0 × 7.5</td><td class="mono">${totT} шт</td><td class="mono">${totT} шт</td></tr>
-      <tr style="background:#172230"><td><strong>ИТОГО КИРПИЧЕЙ (чистый расход)</strong></td><td class="mono">100% на ребро</td><td class="mono"><strong>${totPieces} деталей</strong></td><td class="mono"><strong>${rawTotal} шт</strong></td></tr>
+      <tr><td><strong>Целые кирпичи (Ц)</strong><br><span style="color:var(--text-dim);font-size:11.5px;">плашмя (р. 1–4): ${foundF} шт · на ребро (р. 5–20): ${wallF} шт</span></td><td class="mono">16.0 × 7.5 × 4.0</td><td class="mono">${totF} шт</td><td class="mono">${totF} шт</td></tr>
+      <tr><td><strong>Половинки (½)</strong> (1 целый = 2 половинки)<br><span style="color:var(--text-dim);font-size:11.5px;">плашмя: ${foundH} шт · на ребро: ${wallH} шт</span></td><td class="mono">7.70 × 7.5 × 4.0</td><td class="mono">${totH} шт</td><td class="mono">${Math.ceil(totH / 2)} шт</td></tr>
+      <tr><td><strong>Три четверти (¾)</strong><br><span style="color:var(--text-dim);font-size:11.5px;">плашмя: ${foundT} шт · на ребро: ${wallT} шт</span></td><td class="mono">11.85 × 7.5 × 4.0</td><td class="mono">${totT} шт</td><td class="mono">${totT} шт</td></tr>
+      <tr style="background:#172230"><td><strong>ИТОГО КИРПИЧЕЙ (чистый расход)</strong><br><span style="color:var(--text-dim);font-size:11.5px;">${flatSplitLabel}</span></td><td class="mono">4 плашмя + 16 ребро</td><td class="mono"><strong>${totPieces} деталей</strong></td><td class="mono"><strong>${rawTotal} шт</strong></td></tr>
       <tr style="background:rgba(52,211,153,0.08)"><td><strong>ЗАКУПКА КИРПИЧЕЙ (+10% запас)</strong></td><td class="mono">16 × 7.5 × 4 мм</td><td class="mono">—</td><td class="mono" style="color:var(--green)"><strong>${rawReserve} шт</strong></td></tr>
       <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 Медная проволока Ø1.0 мм (4 двойных пояса)</strong></td><td class="mono">Ø1.0 мм (ММ)</td><td class="mono">${wireNet.toFixed(1)} м чист.</td><td class="mono" style="color:var(--copper-bright)"><strong>${wireBuy} м (+15%)</strong></td></tr>
       <tr><td><strong>Подоконники под окна 3.5×2.5 см</strong> (ПВХ 3 мм)</td><td class="mono">25.5 × 6.0 × 3.0</td><td class="mono">${DATA.stats.windowsills.count} шт</td><td class="mono">Обрезок ПВХ 3 мм</td></tr>
@@ -2392,7 +2513,7 @@
         if (b.lintel) cl++;
       }
       const note = DATA.courses[c - 1];
-      const topH = courseTopHeight(c, dm).toFixed(1);
+      const topH = (courseTopHeight(c, dm) + 1e-6).toFixed(1);
       const isDone = doneCourses.has(c);
       const isFound = (c <= NUM_FOUND);
       const hasBelt = WIRE_BELTS.has(c);
@@ -2401,11 +2522,11 @@
       tr.style.cursor = "pointer";
       if (isLintel) tr.style.background = "rgba(249,115,22,0.08)";
       else if (hasBelt) tr.style.background = "rgba(234,122,61,0.06)";
-      else if (isFound) tr.style.background = "rgba(148,180,216,0.05)";
+      else if (isFound) tr.style.background = "rgba(148,180,216,0.06)";
 
       let tagHtml = '<span class="tag-pill vert">На ребро 4 мм</span>';
-      if (isFound && hasBelt) tagHtml = '<span class="tag-pill collar">8.15 мм</span> <span class="tag-pill copper">+ Медь #1</span>';
-      else if (isFound) tagHtml = '<span class="tag-pill collar">Фундамент 8.15 мм</span>';
+      if (isFound && hasBelt) tagHtml = '<span class="tag-pill collar">Плашмя 7.5 мм</span> <span class="tag-pill copper">+ Медь #1</span>';
+      else if (isFound) tagHtml = '<span class="tag-pill collar">Плашмя 7.5×4 мм</span>';
       else if (hasBelt) tagHtml = `<span class="tag-pill copper">+ Медь Ø1 мм</span>`;
       else if (isLintel) tagHtml = '<span class="tag-pill copper">Перемычки на меди</span>';
 
@@ -2442,10 +2563,10 @@
 
     elCourseNum.textContent = `Ряд ${c} / ${NUM_COURSES}`;
     if (hasBelt) {
-      elCourseTag.textContent = isFound ? "ФУНД. 8.15 + МЕДЬ Ø1" : "🟠 + МЕДЬ Ø1 мм";
+      elCourseTag.textContent = isFound ? "ПЛАШМЯ 7.5 + МЕДЬ Ø1" : "🟠 + МЕДЬ Ø1 мм";
       elCourseTag.className = "tag-pill copper";
     } else if (isFound) {
-      elCourseTag.textContent = "ФУНДАМЕНТ 8.15 мм";
+      elCourseTag.textContent = "ФУНДАМЕНТ ПЛАШМЯ 7.5 мм";
       elCourseTag.className = "tag-pill collar";
     } else if (isLintel) {
       elCourseTag.textContent = "ПЕРЕМЫЧКИ НА МЕДИ";
@@ -2455,7 +2576,15 @@
       elCourseTag.className = "tag-pill vert";
     }
     elCourseStage.textContent = note.stage;
-    elPlanTitle.textContent = `2D-схема: Ряд ${c}` + (hasBelt ? " (+ МЕДЬ Ø1 мм!)" : (isLintel ? " (ПЕРЕМЫЧКИ)" : (isFound ? " (Фундамент +4.15 мм)" : "")));
+    elPlanTitle.textContent = `2D-схема: Ряд ${c}` + (
+      hasBelt ? " (+ МЕДЬ Ø1 мм!)" : (
+        isLintel ? " (ПЕРЕМЫЧКИ)" : (
+          isFound ? " (Фундамент плашмя 7.5 мм)" : (
+            c === NUM_FOUND + 1 ? " (Старт стен на ребро ±1.75 мм)" : ""
+          )
+        )
+      )
+    );
     elCourseTitle.textContent = note.title;
     elCourseDesc.textContent = note.desc;
 
@@ -2487,6 +2616,7 @@
     document.getElementById("cnt-l").textContent = cl;
     document.getElementById("cnt-total-row").textContent = `${cf + ch + ct} шт`;
 
+    elPlanTip.textContent = defaultPlan2DTip();
     updateWallListUI();
     update3DScene();
     render2D();
@@ -2529,6 +2659,7 @@
 
   document.getElementById("chk-wires").addEventListener("change", (e) => {
     state.showWires = e.target.checked;
+    elPlanTip.textContent = defaultPlan2DTip();
     update3DScene();
     render2D();
   });
