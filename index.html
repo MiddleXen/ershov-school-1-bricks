@@ -3,18 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Школа № 1 г. Ершова (1939) — Пошаговый 3D-макет из гипсовых кирпичиков 16×7.5×4 мм</title>
+<title>Школа № 1 г. Ершова (1939) — 100% НА РЕБРО (1:61 · окна 3.5×2.5 см · медь Ø1 мм)</title>
 <style>
   :root {
-    --bg: #0c1118;
-    --bg-card: #141c26;
-    --bg-elev: #1b2533;
-    --border: #273446;
-    --border-bright: #3a4d66;
+    --bg: #0b1017;
+    --bg-card: #131b26;
+    --bg-elev: #1a2433;
+    --border: #263447;
+    --border-bright: #3a4f6b;
     --text: #e8eef6;
     --text-dim: #94a6bd;
-    --accent: #e58a48;
-    --accent-soft: rgba(229, 138, 72, 0.16);
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.16);
+    --copper: #ea7a3d;
+    --copper-bright: #fb923c;
+    --copper-soft: rgba(234, 122, 61, 0.18);
+    --amber: #e58a48;
+    --amber-soft: rgba(229, 138, 72, 0.16);
     --blue: #38bdf8;
     --blue-soft: rgba(56, 189, 248, 0.14);
     --green: #34d399;
@@ -25,6 +30,8 @@
     --brick-h: #38bdf8;
     --brick-t: #f472b6;
     --brick-lintel: #f97316;
+    --brick-collar: #94b4d8;
+    --brick-sill: #e2e8f0;
     --radius: 12px;
     --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
     --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
@@ -43,7 +50,7 @@
 
   /* ==================== HEADER ==================== */
   header {
-    background: linear-gradient(180deg, #131b26 0%, #0e141d 100%);
+    background: linear-gradient(180deg, #121c29 0%, #0d141e 100%);
     border-bottom: 1px solid var(--border);
     padding: 12px 20px;
     position: sticky;
@@ -52,7 +59,7 @@
   }
 
   .header-inner {
-    max-width: 1720px;
+    max-width: 1740px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -68,16 +75,16 @@
   }
 
   .brand-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #e58a48, #b8561e);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ea7a3d, #0284c7);
     display: grid;
     place-items: center;
     font-weight: 800;
-    font-size: 16px;
+    font-size: 17px;
     color: #fff;
-    box-shadow: 0 4px 14px rgba(229, 138, 72, 0.35);
+    box-shadow: 0 4px 16px rgba(234, 122, 61, 0.35);
     flex-shrink: 0;
   }
 
@@ -113,7 +120,8 @@
 
   .kpi-pill span.k { color: var(--text-dim); }
   .kpi-pill strong { font-family: var(--mono); color: var(--text); font-weight: 600; }
-  .kpi-pill.accent strong { color: var(--accent); }
+  .kpi-pill.accent strong { color: var(--blue); }
+  .kpi-pill.copper strong { color: var(--copper-bright); }
   .kpi-pill.green strong { color: var(--green); }
 
   nav.tabs {
@@ -126,7 +134,7 @@
     background: transparent;
     border: 1px solid var(--border);
     color: var(--text-dim);
-    padding: 7px 14px;
+    padding: 7px 13px;
     border-radius: 8px;
     font-size: 13px;
     font-weight: 600;
@@ -144,71 +152,64 @@
   nav.tabs button.active {
     background: var(--accent-soft);
     border-color: var(--accent);
-    color: #ffd5b5;
-  }
-
-  /* Variant page switcher (Flat vs On-Edge) */
-  .variant-switch {
-    display: inline-flex;
-    background: #0c121a;
-    border: 1px solid var(--border-bright);
-    border-radius: 10px;
-    padding: 3px;
-    gap: 4px;
-  }
-
-  .variant-switch a.v-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 11px;
-    border-radius: 7px;
-    text-decoration: none;
-    color: var(--text-dim);
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.2;
-    border: 1px solid transparent;
-    transition: all 0.15s ease;
-  }
-
-  .variant-switch a.v-link small {
-    display: block;
-    font-size: 10.5px;
-    font-weight: 500;
-    color: var(--text-dim);
-    font-family: var(--mono);
-  }
-
-  .variant-switch a.v-link .v-icon {
-    font-size: 14px;
-    opacity: 0.8;
-  }
-
-  .variant-switch a.v-link:hover {
-    background: var(--bg-elev);
-    color: var(--text);
-  }
-
-  .variant-switch a.v-link.active {
-    background: linear-gradient(135deg, rgba(229, 138, 72, 0.22), rgba(229, 138, 72, 0.10));
-    border-color: var(--accent);
-    color: #ffe2c9;
-  }
-
-  .variant-switch a.v-link.active small {
-    color: #f6b98b;
+    color: #bae6fd;
   }
 
   /* ==================== MAIN LAYOUT ==================== */
   main {
-    max-width: 1720px;
+    max-width: 1740px;
     margin: 0 auto;
-    padding: 16px 20px 40px;
+    padding: 16px 20px 44px;
   }
 
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
+
+  .mode-banner {
+    background: linear-gradient(135deg, rgba(234, 122, 61, 0.13), rgba(56, 189, 248, 0.10));
+    border: 1px solid rgba(234, 122, 61, 0.42);
+    border-radius: var(--radius);
+    padding: 10px 15px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.8px;
+    color: #dbe8f7;
+  }
+
+  .mode-banner strong { color: #fff; }
+
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--mono);
+  }
+
+  .tag-pill.collar {
+    background: rgba(148, 180, 216, 0.22);
+    border: 1px solid rgba(148, 180, 216, 0.55);
+    color: #dbeafe;
+  }
+
+  .tag-pill.vert {
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.50);
+    color: #7dd3fc;
+  }
+
+  .tag-pill.copper {
+    background: rgba(234, 122, 61, 0.24);
+    border: 1px solid rgba(251, 146, 60, 0.70);
+    color: #fed7aa;
+  }
 
   /* ==================== WORKSPACE CONTROLS ==================== */
   .controls-bar {
@@ -257,26 +258,27 @@
   .btn:hover { background: #233043; border-color: var(--border-bright); }
   .btn:active { transform: translateY(1px); }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #120a04; }
-  .btn.primary:hover { background: #f09a5b; }
-  .btn.active-btn { background: var(--blue-soft); border-color: var(--blue); color: #bae6fd; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #051624; }
+  .btn.primary:hover { background: #60ccf9; }
+  .btn.copper-btn { background: var(--copper-soft); border-color: var(--copper); color: #fed7aa; }
   .btn.done-btn { background: var(--green-soft); border-color: var(--green); color: #a7f3d0; }
 
   .course-badge {
     background: #101620;
-    border: 1px solid var(--accent);
+    border: 1px solid var(--blue);
     border-radius: 9px;
-    padding: 5px 14px;
+    padding: 5px 13px;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
 
   .course-badge .num {
     font-family: var(--mono);
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
-    color: var(--accent);
+    color: var(--blue);
   }
 
   .course-badge .stage {
@@ -286,7 +288,7 @@
 
   .slider-wrap {
     flex: 1;
-    min-width: 260px;
+    min-width: 280px;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -294,40 +296,43 @@
 
   input[type="range"].course-slider {
     width: 100%;
-    accent-color: var(--accent);
+    accent-color: var(--blue);
     cursor: pointer;
     height: 6px;
   }
 
   .course-ticks {
     display: grid;
-    grid-template-columns: repeat(17, 1fr);
+    grid-template-columns: repeat(18, 1fr);
     gap: 2px;
   }
 
   .course-tick {
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 10.5px;
     text-align: center;
     padding: 2px 0;
     border-radius: 4px;
     color: var(--text-dim);
     cursor: pointer;
     border: 1px solid transparent;
+    position: relative;
     transition: 0.12s;
   }
 
   .course-tick:hover { background: var(--bg-elev); color: var(--text); }
+  .course-tick.found-tick { color: #bfdbfe; background: rgba(148, 180, 216, 0.14); border-color: rgba(148, 180, 216, 0.30); }
+  .course-tick.belt-tick { box-shadow: inset 0 -2px 0 #ea7a3d; }
   .course-tick.lintel-tick { color: #fb923c; font-weight: 700; }
   .course-tick.done-tick { background: rgba(52, 211, 153, 0.18); color: var(--green); }
-  .course-tick.active-tick { background: var(--accent); color: #120a04; font-weight: 800; }
+  .course-tick.active-tick { background: var(--blue); color: #051624; font-weight: 800; border-color: var(--blue); }
 
   .toggles-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    font-size: 12.5px;
+    gap: 8px;
+    font-size: 12.2px;
   }
 
   .toggle-chip {
@@ -342,7 +347,13 @@
     user-select: none;
   }
 
-  .toggle-chip input { accent-color: var(--accent); cursor: pointer; }
+  .toggle-chip.copper-chip {
+    border-color: rgba(234, 122, 61, 0.45);
+    background: rgba(234, 122, 61, 0.10);
+  }
+
+  .toggle-chip input { accent-color: var(--blue); cursor: pointer; }
+  .toggle-chip.copper-chip input { accent-color: var(--copper); }
 
   .seg-group {
     display: inline-flex;
@@ -427,10 +438,11 @@
   }
 
   .cam-presets button:hover { color: var(--text); border-color: var(--border-bright); }
+  .cam-presets button.hi-btn { border-color: rgba(234, 122, 61, 0.55); color: #fdba74; }
 
   #viewport3d {
     width: 100%;
-    height: 560px;
+    height: 580px;
     position: relative;
     background: radial-gradient(circle at 50% 35%, #1c2636 0%, #0d131c 100%);
     overflow: hidden;
@@ -451,7 +463,7 @@
   }
 
   .hud-pill {
-    background: rgba(12, 17, 24, 0.86);
+    background: rgba(12, 17, 24, 0.90);
     border: 1px solid var(--border-bright);
     backdrop-filter: blur(6px);
     padding: 6px 11px;
@@ -480,15 +492,24 @@
     border: 1px solid rgba(255,255,255,0.25);
     display: inline-block;
   }
+  .swatch-wire {
+    width: 16px;
+    height: 5px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #ffb07c 0%, #ea7a3d 55%, #9a3f15 100%);
+    border: 1px solid rgba(255, 196, 148, 0.55);
+    display: inline-block;
+  }
 
   /* ==================== 2D PLAN CANVAS + COURSE INFO ==================== */
   #plan2d-wrap {
     width: 100%;
-    height: 360px;
+    height: 365px;
     position: relative;
     background: #0b1017;
     overflow: hidden;
     cursor: grab;
+    touch-action: none;
   }
 
   #plan2d-wrap:active { cursor: grabbing; }
@@ -498,7 +519,7 @@
     position: absolute;
     top: 10px;
     left: 10px;
-    background: rgba(12, 17, 24, 0.90);
+    background: rgba(12, 17, 24, 0.92);
     border: 1px solid var(--border-bright);
     padding: 5px 10px;
     border-radius: 7px;
@@ -561,7 +582,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    max-height: 290px;
+    max-height: 295px;
     overflow-y: auto;
     padding-right: 4px;
   }
@@ -577,6 +598,7 @@
 
   .wall-row:hover { border-color: var(--border-bright); background: #16202e; }
   .wall-row.selected-wall { border-color: var(--blue); background: rgba(56, 189, 248, 0.10); }
+  .wall-row.collar-row { border-left: 3px solid var(--brick-collar); }
 
   .wall-row-top {
     display: flex;
@@ -607,7 +629,7 @@
   .chip.F { background: rgba(220, 195, 155, 0.22); color: #f3dfc1; border: 1px solid rgba(220, 195, 155, 0.45); }
   .chip.H { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
   .chip.T { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.45); }
-  .chip.L { background: rgba(249, 115, 22, 0.28); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.7); }
+  .chip.L { background: rgba(249, 115, 22, 0.28); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.72); }
   .chip.W { background: rgba(14, 165, 233, 0.12); color: #38bdf8; border: 1px dashed rgba(56, 189, 248, 0.55); }
   .chip.D { background: rgba(52, 211, 153, 0.12); color: #34d399; border: 1px dashed rgba(52, 211, 153, 0.6); }
 
@@ -628,6 +650,7 @@
     border-radius: var(--radius);
     padding: 18px 20px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .doc-card.full { grid-column: 1 / -1; }
@@ -644,7 +667,7 @@
   .doc-card h3 {
     font-size: 14px;
     margin: 14px 0 6px;
-    color: #ffd5b5;
+    color: #bae6fd;
   }
 
   .doc-card p, .doc-card li {
@@ -655,9 +678,19 @@
 
   .doc-card ul, .doc-card ol { padding-left: 20px; }
 
+  .doc-card code {
+    background: #0e1520;
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 12.2px;
+    color: #fdba74;
+  }
+
   .callout {
-    background: rgba(229, 138, 72, 0.10);
-    border-left: 3px solid var(--accent);
+    background: var(--copper-soft);
+    border-left: 3px solid var(--copper);
     padding: 11px 14px;
     border-radius: 0 8px 8px 0;
     margin: 10px 0;
@@ -679,6 +712,7 @@
     border-bottom: 1px solid var(--border);
     padding: 8px 10px;
     text-align: left;
+    vertical-align: top;
   }
 
   table.data-table th {
@@ -701,21 +735,10 @@
     white-space: nowrap;
   }
 
-  @media (max-width: 960px) {
-    header { position: static; padding: 10px 14px; }
-    main { padding: 12px 12px 32px; }
-    nav.tabs button { padding: 6px 10px; font-size: 12px; }
-  }
-
-  @media (max-width: 720px) {
-    #viewport3d { height: 380px; }
-    #plan2d-wrap { height: 280px; }
-    .course-counts { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  .badge.best { background: var(--green-soft); color: var(--green); border: 1px solid rgba(52,211,153,0.4); }
-  .badge.warn { background: var(--accent-soft); color: #fdba74; border: 1px solid rgba(229,138,72,0.4); }
-  .badge.bad  { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(248,113,113,0.4); }
+  .badge.best { background: var(--green-soft); color: var(--green); border: 1px solid rgba(52,211,153,0.45); }
+  .badge.warn { background: var(--amber-soft); color: #fdba74; border: 1px solid rgba(229,138,72,0.45); }
+  .badge.info { background: var(--blue-soft); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
+  .badge.bad  { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(248,113,113,0.45); }
 
   .print-banner {
     display: flex;
@@ -723,11 +746,36 @@
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(229,138,72,0.12));
+    background: linear-gradient(135deg, rgba(234,122,61,0.14), rgba(56,189,248,0.12));
     border: 1px solid var(--border-bright);
     border-radius: var(--radius);
     padding: 16px 20px;
     margin-bottom: 16px;
+  }
+
+  .cross-section-svg {
+    width: 100%;
+    max-width: 560px;
+    background: #0d131c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0;
+    display: block;
+  }
+
+  @media (max-width: 960px) {
+    header { position: static; padding: 10px 14px; }
+    main { padding: 12px 12px 32px; }
+    nav.tabs button { padding: 6px 10px; font-size: 12px; }
+  }
+
+  @media (max-width: 720px) {
+    #viewport3d { height: 390px; }
+    #plan2d-wrap { height: 280px; }
+    .course-counts { grid-template-columns: repeat(2, 1fr); }
+    .course-ticks { grid-template-columns: repeat(9, 1fr); }
+    .doc-card { padding: 14px 13px; }
   }
 
   ::-webkit-scrollbar { width: 7px; height: 7px; }
@@ -741,35 +789,25 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <div class="brand-icon">№1</div>
+      <div class="brand-icon">▮</div>
       <div>
-        <h1>Старая школа № 1 г. Ершова (1939 г.) — Макет из кирпичиков</h1>
-        <div class="sub">ул. XXII съезда партии, д. 23 · Коробка без крыши и окон (проёмы оставлены) · Кирпич 16×7.5×4 мм</div>
+        <h1>Старая школа № 1 г. Ершова (1939 г.) — 100% НА РЕБРО</h1>
+        <div class="sub">Кирпич 16×7.5×4 мм только на ребро · Широкий двойной фундамент (+4.15 мм) · Окна 3.5×2.5 см · 4 армопояса медь Ø1 мм · Платформа ПВХ</div>
       </div>
     </div>
 
-    <div class="variant-switch" aria-label="Вариант кладки кирпича">
-      <a href="./index.html" class="v-link active" title="Классическая кладка плашмя (высота ряда 4 мм)">
-        <span class="v-icon">▬</span>
-        <span>Плашмя<small>17 рядов · 7.1 см</small></span>
-      </a>
-      <a href="./vertical.html" class="v-link" title="Вертикальная кладка на ребро (высота ряда 7.5 мм + фундамент плашмя)">
-        <span class="v-icon">▮</span>
-        <span>На ребро<small>14 рядов · 10.1 см</small></span>
-      </a>
-    </div>
-
     <div class="kpi-strip">
-      <div class="kpi-pill accent"><span class="k">Масштаб:</span> <strong id="kpi-scale">1:122</strong></div>
-      <div class="kpi-pill"><span class="k">Габарит:</span> <strong id="kpi-dims">51.1 × 18.9 × 7.1 см</strong></div>
-      <div class="kpi-pill"><span class="k">Кирпичей:</span> <strong id="kpi-bricks">1 313 шт</strong></div>
-      <div class="kpi-pill green"><span class="k">Прогресс:</span> <strong id="kpi-progress">0 / 17</strong></div>
+      <div class="kpi-pill accent"><span class="k">Масштаб:</span> <strong id="kpi-scale">1:61</strong></div>
+      <div class="kpi-pill"><span class="k">Габарит:</span> <strong id="kpi-dims">102.5 × 37.8 × 14.3 см</strong></div>
+      <div class="kpi-pill copper"><span class="k">Медь Ø1 мм:</span> <strong id="kpi-wire">27 м</strong></div>
+      <div class="kpi-pill"><span class="k">Кирпичей:</span> <strong id="kpi-bricks">2 878 шт</strong></div>
+      <div class="kpi-pill green"><span class="k">Прогресс:</span> <strong id="kpi-progress">0 / 18</strong></div>
     </div>
 
     <nav class="tabs" id="main-tabs">
-      <button class="active" data-tab="workspace">1. 3D и Сборка по рядам</button>
-      <button data-tab="glue">2. Чем склеивать гипс и советы</button>
-      <button data-tab="blueprints">3. Разбор чертежей и карандаша</button>
+      <button class="active" data-tab="workspace">1. 3D и Сборка (1–18)</button>
+      <button data-tab="wire">2. Медь Ø1 мм vs Картон, Окна и Фундамент</button>
+      <button data-tab="platform">3. Платформа (Пластик vs Дерево) и Клей</button>
       <button data-tab="bom">4. Ведомость и печать 1:1</button>
     </nav>
   </div>
@@ -778,13 +816,24 @@
 <main>
   <!-- ==================== TAB 1: INTERACTIVE WORKSPACE ==================== -->
   <section class="tab-panel active" id="tab-workspace">
+    <div class="mode-banner">
+      <div>
+        <strong>100% кладка НА РЕБРО (без плашмя!) под окна 3.5×2.5 см:</strong>
+        Ряды <strong>1–2</strong> — усиленный <strong>двойной фундамент 8.15 мм</strong> (основная стена 4 мм + наружный выступ <strong>+4.15 мм рядом</strong> по всему периметру);
+        все 94 окна по БТИ имеют проём <strong>25.5 × 35.5 мм</strong> (5 рядов на ребро + 3-мм подоконник);
+        над окнами и по поясам идут <strong>4 армопояса из двойной медной проволоки Ø1 мм</strong> (ряды 2, 8, 10, 16) — без провисания перемычек и качания стен!
+      </div>
+      <button class="btn copper-btn" id="btn-cam-window" style="padding:5px 11px;font-size:12px;">🔍 Приблизить окна + медь Ø1 мм</button>
+    </div>
+
     <div class="controls-bar">
       <div class="controls-row">
         <div class="course-nav">
           <button class="btn" id="btn-prev" title="Предыдущий ряд (стрелка влево)">◀ Пред.</button>
           <div class="course-badge">
-            <span class="num" id="lbl-course-num">Ряд 1 / 17</span>
-            <span class="stage" id="lbl-course-stage">Цоколь и разметка</span>
+            <span class="num" id="lbl-course-num">Ряд 1 / 18</span>
+            <span class="tag-pill collar" id="lbl-course-tag">ФУНДАМЕНТ 8.15 мм</span>
+            <span class="stage" id="lbl-course-stage">—</span>
           </div>
           <button class="btn" id="btn-next" title="Следующий ряд (стрелка вправо)">След. ▶</button>
           <button class="btn primary" id="btn-play">▶ Анимация</button>
@@ -792,18 +841,30 @@
         </div>
 
         <div class="slider-wrap">
-          <input type="range" min="1" max="17" value="1" class="course-slider" id="course-slider">
+          <input type="range" min="1" max="18" value="18" class="course-slider" id="course-slider">
           <div class="course-ticks" id="course-ticks"></div>
         </div>
       </div>
 
       <div class="controls-row">
         <div class="toggles-group">
-          <label class="toggle-chip" title="4 опциональные поперечные перегородки жёсткости по осям уступов и ризалита (с проходами по коридору)">
-            <input type="checkbox" id="chk-interior">
-            Внутр. перегородки жёсткости
+          <label class="toggle-chip copper-chip" title="Показать 4 двойных армопояса из медной проволоки Ø1.0 мм (поверх рядов 2, 8, 10, 16) в 3D и 2D">
+            <input type="checkbox" id="chk-wires" checked>
+            Медная проволока Ø1 мм (4 пояса)
           </label>
-          <label class="toggle-chip" title="Показать полупрозрачный контур предыдущего ряда в 2D-схеме для контроля перевязки">
+          <label class="toggle-chip" title="Показать 94 подоконника толщиной 3.0 мм из ПВХ — формируют чистую высоту 35.5 мм под окна 3.5×2.5 см">
+            <input type="checkbox" id="chk-sills" checked>
+            Подоконники 3 мм
+          </label>
+          <label class="toggle-chip" title="Показать полупрозрачную примерку ваших окон 2.5×3.5 см в каждом из 94 проёмов (для проверки посадки)">
+            <input type="checkbox" id="chk-frames">
+            Примерка окон 3.5×2.5 см
+          </label>
+          <label class="toggle-chip" title="4 поперечные внутренние перегородки жёсткости (очень рекомендуются при длине 102 см и толщине стен 4 мм!)">
+            <input type="checkbox" id="chk-interior">
+            Внутр. перегородки
+          </label>
+          <label class="toggle-chip" title="Показать контур предыдущего ряда на 2D-схеме">
             <input type="checkbox" id="chk-ghost-prev" checked>
             Подложка пред. ряда (2D)
           </label>
@@ -821,9 +882,9 @@
             <button data-color="real">Реалистичный гипс</button>
           </div>
 
-          <div class="seg-group" id="seg-seam" title="Расчёт габаритов под выбранный клей (по умолчанию ПВА Столяр)">
-            <button class="active" data-seam="pva">ПВА Столяр (~0.5 мм)</button>
-            <button data-seam="mortar">Раствор (1 мм)</button>
+          <div class="seg-group" id="seg-seam" title="Расчёт габаритов под шов ПВА Столяр">
+            <button class="active" data-seam="pva">ПВА Столяр (станд.)</button>
+            <button data-seam="pva_tight">ПВА впритык</button>
           </div>
         </div>
       </div>
@@ -833,11 +894,12 @@
       <!-- LEFT: 3D VIEWPORT -->
       <div class="panel-card">
         <div class="panel-head">
-          <h2>Интерактивная 3D-модель (коробка без крыши и окон)</h2>
+          <h2 id="lbl-3d-title">Интерактивная 3D-модель 1:61 (102.5 × 37.8 × 14.3 см · без крыши и окон)</h2>
           <div class="cam-presets" id="cam-presets">
             <button data-cam="iso">Изометрия</button>
-            <button data-cam="west">Запад (главный)</button>
-            <button data-cam="east">Восток (двор)</button>
+            <button data-cam="window" class="hi-btn">Окна + медь</button>
+            <button data-cam="west">Запад (гл.)</button>
+            <button data-cam="east">Восток</button>
             <button data-cam="south">Юг (вход)</button>
             <button data-cam="north">Север</button>
             <button data-cam="top">Сверху</button>
@@ -847,23 +909,25 @@
         <div id="viewport3d">
           <div class="hud-3d-bottom">
             <div class="hud-pill" id="hud-3d-info">ЛКМ — вращение · Колесо — зум · ПКМ — сдвиг · Клик по кирпичу выделяет стену</div>
-            <div class="hud-pill" id="hud-3d-height" style="font-family:var(--mono);">Высота: 4.0 мм</div>
+            <div class="hud-pill" id="hud-3d-height" style="font-family:var(--mono);">Высота: 143.3 мм</div>
           </div>
         </div>
 
         <div class="legend-row">
-          <span class="leg-item"><span class="swatch" style="background:var(--brick-f)"></span> Целый (Ц) 16×7.5×4 мм</span>
-          <span class="leg-item"><span class="swatch" style="background:var(--brick-h)"></span> Половинка (½) 7.5×7.5×4 мм</span>
-          <span class="leg-item"><span class="swatch" style="background:var(--brick-t)"></span> Три четверти (¾) 11.75≈12 мм</span>
-          <span class="leg-item"><span class="swatch" style="background:var(--brick-lintel)"></span> Перемычка (целый 16 мм над проёмом, опора 3.25 мм с обеих сторон)</span>
-          <span class="leg-item"><span class="swatch" style="background:#93c5fd"></span> Перегородки (опц.)</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--brick-collar)"></span> Наружный выступ фундамента (+4.15 мм, ряды 1–2)</span>
+          <span class="leg-item"><span class="swatch-wire"></span> Медная проволока Ø1 мм (двойная, 4 армопояса)</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--brick-f)"></span> Целый на ребро (Ц) 16×4×7.5 мм</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--brick-h)"></span> Половинка (½) 7.7 мм</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--brick-t)"></span> 3/4 (¾) 11.85 мм</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--brick-lintel)"></span> Перемычка на меди (ряды 9 и 17)</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--brick-sill)"></span> Подоконник 3 мм</span>
         </div>
       </div>
 
       <!-- RIGHT: 2D LAYER PLAN + PER-WALL SEQUENCE -->
       <div class="panel-card">
         <div class="panel-head">
-          <h2 id="lbl-plan-title">2D-схема кладки: Ряд 1</h2>
+          <h2 id="lbl-plan-title">2D-схема кладки: Ряд 18</h2>
           <div class="cam-presets">
             <button id="btn-2d-zin" title="Приблизить">＋</button>
             <button id="btn-2d-zout" title="Отдалить">－</button>
@@ -885,9 +949,9 @@
 
           <div class="course-counts">
             <div class="cnt-box"><span class="v" id="cnt-f" style="color:var(--brick-f)">0</span><span class="l">Целых (16 мм)</span></div>
-            <div class="cnt-box"><span class="v" id="cnt-h" style="color:var(--brick-h)">0</span><span class="l">Половинок (7.5 мм)</span></div>
-            <div class="cnt-box"><span class="v" id="cnt-t" style="color:var(--brick-t)">0</span><span class="l">3/4 (12 мм)</span></div>
-            <div class="cnt-box"><span class="v" id="cnt-l" style="color:var(--brick-lintel)">0</span><span class="l">Перемычек</span></div>
+            <div class="cnt-box"><span class="v" id="cnt-h" style="color:var(--brick-h)">0</span><span class="l">Половинок (7.7 мм)</span></div>
+            <div class="cnt-box"><span class="v" id="cnt-t" style="color:var(--brick-t)">0</span><span class="l">3/4 (11.85 мм)</span></div>
+            <div class="cnt-box"><span class="v" id="cnt-l" style="color:var(--brick-lintel)">0</span><span class="l">На меди (перем.)</span></div>
           </div>
 
           <div class="wall-seq-wrap">
@@ -902,167 +966,250 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 2: ADHESIVE & GYPSUM BUILDING GUIDE ==================== -->
-  <section class="tab-panel" id="tab-glue">
+  <!-- ==================== TAB 2: WIRE VS CARDBOARD, WINDOWS 3.5x2.5 & WIDER FOUNDATION ==================== -->
+  <section class="tab-panel" id="tab-wire">
     <div class="doc-grid">
       <div class="doc-card full">
-        <h2>Чем лучше склеивать гипсовые мини-кирпичики 16×7.5×4 мм</h2>
-        <p>Гипс — пористый материал: он очень быстро «выпивает» воду из жидких клеев. Поэтому выбор клея напрямую влияет на прочность коробки и толщину швов. Ниже — проверенное сравнение для макетов из гипсовых мини-кирпичей 1:16:</p>
+        <h2>Честный инженерный разбор: Медная проволока Ø1 мм vs Картон vs Ничего — что класть между рядами?</h2>
+        <p>Вы абсолютно правильно задумались об армировании: при кладке <strong>на ребро</strong> толщина стены составляет всего <strong>4.0 мм</strong>, длина фасада под ваши окна <strong>3.5×2.5 см</strong> вырастает до <strong>102.5 см</strong>, а ширина каждого оконного проёма (<strong>25.5 мм</strong>) больше длины целого кирпича (<strong>16.0 мм</strong>) — то есть перемычка из одних кирпичей просто провалится в окно! Но класть прослойку <strong>перед КАЖДЫМ рядом</strong> — серьёзная ошибка. Вот честное сравнение всех вариантов:</p>
 
         <table class="data-table">
           <thead>
             <tr>
-              <th>Вариант клея / раствора</th>
-              <th>Оценка</th>
-              <th>Толщина шва</th>
+              <th>Вариант между рядами</th>
+              <th>Вердикт</th>
               <th>Плюсы</th>
-              <th>Минусы и нюансы</th>
+              <th>Физика и скрытые проблемы</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Густой ПВА Столяр / ПВА-М</strong><br><span style="color:var(--text-dim);font-size:12px;">(Момент Столяр, Titebond II, строительный ПВА D2/D3)</span></td>
-              <td><span class="badge best">Лучший для старта</span></td>
-              <td class="mono">0.3–0.6 мм</td>
-              <td>Безопасен, без запаха, прозрачный после высыхания, держит гипс очень прочно, легко наносить из шприца или зубочисткой, не застывает в миске за 3 минуты.</td>
-              <td>Перед склейкой лучше не заливать водой: наносите тонкую полоску на нижний ряд. Схватывается за 5–10 мин, полная прочность — через 12–24 ч. Габарит модели получится чуть плотнее (~51.1 × 18.9 × 7.1 см).</td>
+              <td><strong>1. Двойная медная проволока Ø1 мм в 4 ключевых армопоясах</strong><br><span style="color:var(--text-dim);font-size:12px;">(Реализовано в 3D и 2D: поверх рядов 2, 8, 10, 16; в обычных рядах — чистый гипс-на-гипс ПВА Столяр)</span></td>
+              <td><span class="badge best">🏆 Лучший выбор</span></td>
+              <td>
+                <strong>1)</strong> Несёт всю кладку над 94 окнами и 2 дверьми шириной 25.5 мм без малейшего провисания.<br>
+                <strong>2)</strong> <strong>Две параллельные жилы</strong> (на расстоянии 2 мм внутри 4-мм стены) работают как <strong>два рельса</strong> — верхний кирпич лежит идеально горизонтально и НЕ качается!<br>
+                <strong>3)</strong> На обычных рядах сохраняется сверхпрочный прямой шов <strong>гипс–ПВА–гипс</strong>.<br>
+                <strong>4)</strong> Отожжённая медь Ø1 мм (ММ) легко гнётся под 90° на всех 12 углах, не пружинит и не ржавеет. Расход всего ~27 м!
+              </td>
+              <td>
+                <strong>Важный секрет склейки:</strong> чистый ПВА плохо липнет к гладкому металлу! Поэтому в 4 рядах с медью проволоку сначала прихватываем микрокаплями <strong>суперклея-геля (цианоакрилата)</strong> к углам/простенкам, а затем укладываем в густую пасту <strong>ПВА Столяр + гипсовая пыль (1:1)</strong> — она намертво обволакивает обе жилы механически!
+              </td>
             </tr>
             <tr>
-              <td><strong>2. Финишная гипсовая шпатлёвка + ПВА</strong><br><span style="color:var(--text-dim);font-size:12px;">(Knauf Фуген / Ротбанд-Финиш / алебастр + вода с ПВА 3:1)</span></td>
-              <td><span class="badge best">Макс. реализм</span></td>
-              <td class="mono">0.8–1.0 мм</td>
-              <td>Абсолютная монолитность («гипс к гипсу»), настоящая фактура кладочных швов (можно добавить каплю серого колера), точно попадает в наш расчётный шов 1.0 мм (52.6 × 19.5 × 7.6 см).</td>
-              <td>Замешивать строго микропорциями (на 1–2 стены). Добавление ПВА (1 часть ПВА на 3 части воды) замедляет схватывание гипса с 3 мин до ~12 мин и резко повышает прочность! Излишки снимайте влажной кистью.</td>
+              <td><strong>2. Медная проволока Ø1 мм между КАЖДЫМ слоем (17 слоёв)</strong></td>
+              <td><span class="badge bad">Не рекомендуется</span></td>
+              <td>Максимум металла в стене.</td>
+              <td>
+                <strong>1) Ухудшает прочность обычных рядов!</strong> ПВА Столяр впитывается в гипс и склеивает «гипс-гипс» прочнее самого кирпича. Проволока в каждом ряду разрывает прямой контакт гипса.<br>
+                <strong>2) Качание на круглой жиле:</strong> одна круглая проволока Ø1 мм по центру 4-мм ребра создаёт «качели» — кирпич заваливается влево-вправо.<br>
+                <strong>3) Перерасход и кривизна:</strong> уйдёт 60–110 м меди и +17 мм неровных швов.
+              </td>
             </tr>
             <tr>
-              <td><strong>3. Суперклей-ГЕЛЬ (цианакрилат гель)</strong><br><span style="color:var(--text-dim);font-size:12px;">(Момент Супер-Гель, Cosmofen Gel)</span></td>
-              <td><span class="badge warn">Точечно</span></td>
-              <td class="mono">0.1–0.3 мм</td>
-              <td>Схватывает за 5–10 секунд — удобно прихватывать угловые маячные кирпичи и крайние перемычки, пока сохнет ПВА.</td>
-              <td>Дорогой на 1 300+ кирпичей; обычный <em>жидкий</em> суперклей НЕ берите — он мгновенно впитывается в гипс и оставляет белый налёт на фасаде.</td>
+              <td><strong>3. Картон между каждым слоем кирпичей</strong></td>
+              <td><span class="badge bad">Худший вариант</span></td>
+              <td>Дешёвый и доступный.</td>
+              <td>
+                <strong>1) Разбухает и коробится от влаги в ПВА Столяр</strong> (в клее ~50% воды!).<br>
+                <strong>2) Расслаивается внутри!</strong> Бумажные слои картона легко отрываются друг от друга — стена держится с прочностью мокрой бумаги.<br>
+                <strong>3) Провисает над окнами 25.5 мм</strong> сразу после намокания от клея.<br>
+                <strong>4)</strong> Ворсистые лохматые торцы портят внешний вид кладки.
+              </td>
             </tr>
             <tr>
-              <td><strong>4. Обычный канцелярский ПВА (школьный)</strong></td>
-              <td><span class="badge bad">Не советую</span></td>
-              <td class="mono">—</td>
-              <td>Дешёвый.</td>
-              <td>Слишком много воды: гипс втягивает влагу, клей не образует прочной плёнки, стены легко рассыпаются при переноске.</td>
+              <td><strong>4. Вообще без проволоки и без картона</strong></td>
+              <td><span class="badge bad">Физически невозможно</span></td>
+              <td>Быстро на глухих участках.</td>
+              <td>
+                <strong>Окна шириной 25.5 мм шире кирпича 16 мм!</strong> На рядах 9 и 17 (перемычки 1-го и 2-го этажа) кирпич физически проваливается в проём — без жёсткой перемычки (меди Ø1 мм) собрать здание невозможно.
+              </td>
             </tr>
             <tr>
-              <td><strong>5. Термоклей (клеевой пистолет)</strong></td>
-              <td><span class="badge bad">Не подходит</span></td>
-              <td class="mono">1.5–3 мм</td>
-              <td>Быстро схватывает.</td>
-              <td>Для кирпичиков высотой всего 4 мм капля термоклея слишком толстая — стены сразу «поплывут», перекосятся ряды и полезут нити клея.</td>
+              <td><strong>5. Альтернатива: тонкая стальная проволока / стеклосетка-серпянка / полоска ПВХ</strong></td>
+              <td><span class="badge warn">Уступает меди</span></td>
+              <td>Сталь жёстче; ПВХ-полоска 1×4 мм плоская.</td>
+              <td>
+                Сталь Ø1 мм сильно пружинит на 12 углах и ржавеет от воды в ПВА; серпянка мягкая и не держит пролёт 25.5 мм; плоская полоска латуни/меди 0.5×3 мм хороша, но редкая — а <strong>медная проволока Ø1 мм (жила из кабеля ВВГ/ПВ-1 0.75–1.0 мм²)</strong> продаётся в любом хозмаге за копейки!
+              </td>
             </tr>
           </tbody>
         </table>
 
         <div class="callout green">
-          <strong>Идеальная рабочая связка (совет):</strong> клейте основную кладку на <strong>густой ПВА Столяр (Момент Столяр)</strong> с помощью медицинского шприца (без иглы, 5–10 мл) — это быстро, чисто и намертво. Если хотите настоящие серые швы как в реальной кладке — используйте рецепт <strong>финишная гипсовая шпатлёвка + вода с ПВА (3:1) + капля серой краски</strong>.
+          <strong>Итоговый выбор для этой модели:</strong> <strong>Двойная медная проволока Ø1.0 мм в 4 непрерывных армопоясах</strong> (поверх рядов <strong>2, 8, 10 и 16</strong> — все они отображены в 3D-модели и на 2D-схемах!). На остальных 13 переходах клеим чистый гипс-на-гипс на ПВА Столяр. Вы получаете и бронебойные перемычки над всеми 94 окнами, и жёсткий скелет для метровой 4-мм коробки, и монолитный контакт гипса!
         </div>
       </div>
 
       <div class="doc-card">
-        <h2>Подготовка основания (фундамент макета)</h2>
+        <h2>Как именно укладывать двойную медь Ø1 мм (сечение 4-мм стены)</h2>
+        <p>Почему <strong>две параллельные жилы Ø1.0 мм</strong> вместо одной — это инженерный прорыв для 4-мм стены:</p>
+
+        <svg class="cross-section-svg" viewBox="0 0 560 206" xmlns="http://www.w3.org/2000/svg">
+          <!-- Upper brick -->
+          <rect x="148" y="14" width="244" height="58" rx="4" fill="#dcc39b" stroke="#6e5736" stroke-width="2"/>
+          <text x="270" y="39" fill="#1b150e" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">Верхний кирпич на ребро</text>
+          <text x="270" y="57" fill="#473720" font-size="11.5" font-weight="600" text-anchor="middle" font-family="Consolas, monospace">толщина стены 4.0 мм</text>
+          <!-- Paste bed -->
+          <rect x="150" y="72" width="240" height="44" fill="rgba(226,232,240,0.16)" stroke="#64748b" stroke-dasharray="4 3"/>
+          <text x="476" y="90" fill="#cbd5e1" font-size="11.5" font-weight="600" text-anchor="middle" font-family="Segoe UI, sans-serif">Паста 1.25 мм:</text>
+          <text x="476" y="106" fill="#94a6bd" font-size="11" text-anchor="middle" font-family="Segoe UI, sans-serif">ПВА Столяр + гипс 1:1</text>
+          <!-- Twin copper wires -->
+          <circle cx="210" cy="94" r="18" fill="url(#cuGrad)" stroke="#ffcfb0" stroke-width="1.5"/>
+          <circle cx="330" cy="94" r="18" fill="url(#cuGrad)" stroke="#ffcfb0" stroke-width="1.5"/>
+          <text x="210" y="98" fill="#1e0d04" font-size="11" font-weight="800" text-anchor="middle" font-family="Consolas, monospace">Ø1</text>
+          <text x="330" y="98" fill="#1e0d04" font-size="11" font-weight="800" text-anchor="middle" font-family="Consolas, monospace">Ø1</text>
+          <!-- Dimension line -->
+          <line x1="148" y1="184" x2="392" y2="184" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="270" y="199" fill="#7dd3fc" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">← 0.5 → [Ø1.0] ← 1.0 → [Ø1.0] ← 0.5 →  (итого 4.0 мм)</text>
+          <!-- Lower brick -->
+          <rect x="148" y="116" width="244" height="58" rx="4" fill="#c7ae87" stroke="#6e5736" stroke-width="2"/>
+          <text x="270" y="141" fill="#1b150e" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">Нижний кирпич / простенок</text>
+          <text x="270" y="159" fill="#473720" font-size="11.5" font-weight="600" text-anchor="middle" font-family="Consolas, monospace">толщина стены 4.0 мм</text>
+          <!-- Callout left -->
+          <text x="74" y="88" fill="#fb923c" font-size="12" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">2 рельса =</text>
+          <text x="74" y="104" fill="#fed7aa" font-size="11.5" text-anchor="middle" font-family="Segoe UI, sans-serif">0° качания!</text>
+          <defs>
+            <radialGradient id="cuGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffd0a8"/>
+              <stop offset="55%" stop-color="#ea7a3d"/>
+              <stop offset="100%" stop-color="#8c360e"/>
+            </radialGradient>
+          </defs>
+        </svg>
+
         <ul>
-          <li><strong>Материал подложки:</strong> фанера толщиной 6–10 мм, плотный МДФ/ХДФ или лист экструдированного пеноплекса (20–30 мм). Картон лучше НЕ брать — от клея ПВА его поведёт дугой!</li>
-          <li><strong>Размер подложки:</strong> минимум <strong>60 × 28 см</strong> (запас по ~4 см со всех сторон от контура 52.6 × 19.5 см).</li>
-          <li><strong>Разметка 1-го ряда без единой ошибки:</strong> распечатайте готовый файл <code>base_template_1to1_A4.pdf</code> (вкладка «Ведомость и печать 1:1») на 3 листах А4 строго в масштабе <strong>100%</strong>, склейте по синим меткам, приклейте к фанере клеем-карандашом (или переведите контур через копирку) и укладывайте <strong>Ряд 1</strong> прямо по рисунку! <em>Важно:</em> шаблон начерчен под расчётный зазор <strong>1.0 мм</strong> (526 × 194.5 мм) — даже если клеите на ПВА, ставьте кирпичики точно в нарисованные рамки, чтобы не «убежали» углы.</li>
+          <li><strong>Какую проволоку купить:</strong> мягкая отожжённая медная проволока <strong>ММ Ø1.0 мм</strong> (или просто зачистите одножильный медный провод <strong>ВВГнг / ПВ-1 сечением 0.75 мм²</strong> [Ø0.98 мм] либо <strong>1.0 мм²</strong> [Ø1.13 мм] — есть в любом строительном магазине!).</li>
+          <li><strong>Как выровнять перед укладкой:</strong> зажмите один конец проволоки в тиски/пассатижи, потяните с усилием за второй конец на 1–2% удлинения — проволока станет идеально прямой как струна!</li>
+          <li><strong>Укладка на углах:</strong> делайте два замкнутых контура (наружный и внутренний на расстоянии 2 мм), аккуратно загибая проволоку круглогубцами/плоскогубцами под 90° на каждом из 12 углов; стык концов делайте внахлёст 3–4 см на глухом участке стены (НЕ над окном!).</li>
+          <li><strong>Фиксация к гипсу:</strong> прихватите обе жилы микрокаплями <strong>суперклея-геля</strong> к вершинам простенков, затем промажьте поверх густой сметанообразной пастой из <strong>ПВА Столяр + гипсовой пыли (1:1)</strong> (натрите пару обломков кирпича наждачкой) и ставьте следующий ряд!</li>
         </ul>
       </div>
 
       <div class="doc-card">
-        <h2>Как ровно резать гипсовые кирпичики (½ и ¾)</h2>
-        <p>В нашем проекте резка сведена к минимуму: <strong>~74.5% всех деталей основного здания — это целые кирпичи 16 мм</strong>, а 5 сплошных рядов (8, 9, 10, 16, 17) собираются вообще без единой резки!</p>
-        <ol>
-          <li><strong>Половинки (½ = 7.5 мм):</strong> положите целый кирпичик на твёрдую доску, приложите металлическую линейку ровно на 7.5–8 мм, 3–4 раза легко прочертите канцелярским ножом по кругу и аккуратно надломите — гипс ломается идеально ровно! Торец подровняйте одним движением о мелкую наждачку (зерно P180–P240). Из 1 целого кирпича сразу получаются <strong>2 половинки</strong>.</li>
-          <li><strong>Три четверти (¾ = 11.75 ≈ 12 мм):</strong> нужны ТОЛЬКО в двух рядах с перемычками (Ряд 7 и Ряд 15 — всего 44 шт. на основное здание!). Отмеряйте 12 мм от края и надрезайте точно так же.</li>
-          <li><strong>Калибр для окон (лайфхак!):</strong> вырежьте из плотного картона или тонкой фанеры 3–4 полоски шириной ровно <strong>9.5 мм</strong>. Вставляйте их временно в оконные проёмы при выкладке рядов 3–6 и 11–14 — тогда ВСЕ 94 окна будут строго одинаковыми и идеально вертикальными!</li>
-        </ol>
-      </div>
-
-      <div class="doc-card">
-        <h2>Перемычки (Ряд 7 и Ряд 15) — почему ничего не провалится</h2>
-        <p>В обычных макетах над окнами приходится прятать проволоку или картонки. Мы спроектировали шаг кладки так, чтобы <strong>каждый оконный и дверной проём шириной 9.5 мм перекрывался одним ЦЕЛЫМ кирпичом 16 мм</strong>:</p>
-        <div class="callout">
-          <strong>3.25 мм (левая опора) + 9.5 мм (проём) + 3.25 мм (правая опора) = 16.0 мм!</strong><br>
-          Каждая перемычка уверенно лежит сразу на двух простенках — она держится сама по себе даже насухую, а на клее после укладки сплошного ряда 8 (и 16) образует каменный монолит!
-        </div>
-        <p><strong>Важно:</strong> перед укладкой перемычек (Ряд 7 и Ряд 15) дайте простенкам (Ряды 3–6 и 11–14) подсохнуть 15–20 минут, чтобы они не шатались под пальцами.</p>
-      </div>
-
-      <div class="doc-card">
-        <h2>Задел на будущее: окна, крыша и покраска</h2>
+        <h2>Точная математика окон 3.5 × 2.5 см и расширенного фундамента</h2>
+        <h3>1. Подгонка под ваши окна 35 × 25 мм (масштаб ровно 1:61!)</h3>
         <ul>
-          <li><strong>Окна (потом):</strong> все проёмы имеют точный единый размер <strong>9.5 × 17.5 мм</strong> (в свету). Позже вы сможете вклеить изнутри прозрачный пластик от блистера/упаковки с тонкой белой/мятной раскладкой из полосок бумаги или напечатать рамы на 3D-принтере (в оригинале на 1-м этаже были белые наличники и бирюзово-мятные рамы, на 2-м — серо-белые).</li>
-          <li><strong>Съёмная крыша (потом):</strong> Ряд 17 образует абсолютно ровный горизонтальный верхний периметр на высоте <strong>7.2–7.6 см</strong>. На него легко посадить съёмную вальмовую крышу из картона/пенокартона с внутренним ограничительным бортиком — при желании внутрь даже можно поставить тёплую светодиодную гирлянду!</li>
-          <li><strong>Финишная окраска:</strong> старое здание школы №1 (1939 г.) сложено из светлого силикатного/песчаного кирпича с побеленным цоколем (первые 2 ряда можно покрасить белым акрилом!). После сборки покройте гипс матовым акриловым лаком — перестанет пылить и пачкать руки.</li>
+          <li><strong>Ширина проёма:</strong> <code>6Q + 0.60 мм = 25.50 мм</code> — ваши окна шириной <strong>25.0 мм</strong> входят с идеальным монтажным зазором <strong>0.25 мм с каждой стороны</strong> под клей!</li>
+          <li><strong>Почему 5 рядов в высоту, а не 4?</strong> 4 ряда на ребро дают <code>4 × 7.75 = 31.0 мм</code> (даже с проволокой 1 мм между каждым слоем вышло бы всего <code>34.0 мм</code> — окно <strong>35.0 мм физически не влезет!</strong>). А <strong>5 рядов</strong> дают черновой проём <strong>38.75 мм</strong>.</li>
+          <li><strong>Секрет точной высоты 35.5 мм — подоконник 3.0 мм!</strong> В нижнюю часть каждого оконного проёма вклеивается полоска <strong>25.5 × 6.0 × 3.0 мм</strong> из 3-мм ПВХ (или слегка сточенного наждачкой плоского кирпича): <code>38.75 − 3.0 − 0.25 = 35.50 мм</code>! Вы получаете и <strong>настоящие выступающие белые подоконники</strong> как у реальной школы 1939 г., и гарантированный запас 0.5 мм под ваши окна 3.5 см!</li>
+          <li><strong>Идеальный масштаб по всем 3 осям:</strong> 62.5 м → <code>102.5 см</code> (<strong>1:61.0</strong>), 22.85 м → <code>37.8 см</code> (<strong>1:60.5</strong>), 8.8 м → <code>14.3 см</code> (<strong>1:61.4</strong>)! Включите галочку <strong>«Примерка окон 3.5×2.5 см»</strong> в 3D, чтобы убедиться своими глазами!</li>
         </ul>
+
+        <h3>2. Расширенный фундамент «чуть больше рядом» (Ряды 1–2, 100% на ребро!)</h3>
+        <ul>
+          <li>Вся кладка <strong>на 100% НА РЕБРО</strong> — ни одного плоского кирпича!</li>
+          <li>В рядах <strong>1–2</strong> (высота цоколя <code>15.25 мм ≈ 0.93 м</code> в реале) вдоль ВСЕХ 12 наружных стен вплотную снаружи приклеивается второй замкнутый контур фундамента <strong>F1–F12</strong> (тоже на ребро, толщина 4.0 мм + 0.15 мм клеевой шов = <strong>выступ +4.15 мм наружу по всему периметру!</strong>).</li>
+          <li>Общая ширина подошвы фундамента — <strong>8.15 мм</strong> (в 2 раза устойчивее 4-мм стены!), все 12 наружных и 12 основных углов перевязаны между 1-м и 2-м рядом, а сверху фундамент стянут <strong>Армопоясом №1 из двойной меди Ø1 мм</strong>!</li>
+        </ul>
+      </div>
+
+      <div class="doc-card full">
+        <h2>Разбивка здания по высоте (18 рядов на ребро + 4 медных армопояса = 143.3 мм / 14.3 см)</h2>
+        <table class="data-table">
+          <thead>
+            <tr><th>Ярус здания</th><th>Ряды</th><th>Конструкция</th><th>Высота участка</th><th>Отметка верха</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Широкий двойной фундамент / цоколь</strong></td><td class="mono">1–2</td><td>2 ряда на ребро, двойная стена <strong>8.15 мм</strong> (выступ +4.15 мм рядом)</td><td class="mono">15.25 мм</td><td class="mono">15.3 мм</td></tr>
+            <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 АРМОПОЯС №1 (Цокольный)</strong></td><td class="mono">над 2</td><td>Двойная медная проволока Ø1 мм в пасте ПВА+гипс</td><td class="mono">1.25 мм</td><td class="mono">16.5 мм</td></tr>
+            <tr><td><strong>Подоконный ряд 1-го этажа</strong> (двери открыты)</td><td class="mono">3</td><td>1 ряд на ребро 4.0 мм (выступ фундамента остаётся снаружи!)</td><td class="mono">7.50 мм</td><td class="mono">24.0 мм</td></tr>
+            <tr><td><strong>Окна 1-го этажа</strong> (45 окон + 2 двери по БТИ)</td><td class="mono">4–8</td><td>5 рядов на ребро (<strong>38.75 мм</strong> черн. − 3 мм подоконник = <strong>35.5 × 25.5 мм</strong>!)</td><td class="mono">38.75 мм</td><td class="mono">62.8 мм</td></tr>
+            <tr style="background:rgba(234,122,61,0.14)"><td><strong>🟠 АРМОПОЯС №2 (ПЕРЕМЫЧКИ 1-го этажа!)</strong></td><td class="mono">над 8</td><td><strong>ОБЯЗАТЕЛЬНО!</strong> Двойная медь Ø1 мм несёт кладку над 47 проёмами 25.5 мм</td><td class="mono">1.25 мм</td><td class="mono">64.0 мм</td></tr>
+            <tr><td><strong>Перемычки 1-го эт. + Междуэтажный пояс</strong></td><td class="mono">9–10</td><td>2 сплошных ряда на ребро поверх медного армопояса</td><td class="mono">15.25 мм</td><td class="mono">79.3 мм</td></tr>
+            <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 АРМОПОЯС №3 (Междуэтажный)</strong></td><td class="mono">над 10</td><td>Двойная медь Ø1 мм — жёсткость метровой стены на середине высоты</td><td class="mono">1.25 мм</td><td class="mono">80.5 мм</td></tr>
+            <tr><td><strong>Подоконный ряд 2-го этажа</strong></td><td class="mono">11</td><td>Сплошной наружный ряд (внутр. перегородки — проходы)</td><td class="mono">7.50 мм</td><td class="mono">88.0 мм</td></tr>
+            <tr><td><strong>Окна 2-го этажа</strong> (49 окон по БТИ)</td><td class="mono">12–16</td><td>5 рядов на ребро (<strong>38.75 мм</strong> черн. − 3 мм подоконник = <strong>35.5 × 25.5 мм</strong>!)</td><td class="mono">38.75 мм</td><td class="mono">126.8 мм</td></tr>
+            <tr style="background:rgba(234,122,61,0.14)"><td><strong>🟠 АРМОПОЯС №4 (ПЕРЕМЫЧКИ 2-го этажа!)</strong></td><td class="mono">над 16</td><td><strong>ОБЯЗАТЕЛЬНО!</strong> Двойная медь Ø1 мм несёт верх над 49 окнами</td><td class="mono">1.25 мм</td><td class="mono">128.0 мм</td></tr>
+            <tr><td><strong>Перемычки 2-го эт. + Карниз под крышу</strong></td><td class="mono">17–18</td><td>2 сплошных ряда на ребро — идеально ровный верхний обрез</td><td class="mono">15.25 мм</td><td class="mono" style="color:var(--green);font-weight:800;">143.3 мм (14.3 см)</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TAB 3: BLUEPRINT & PENCIL NOTES ANALYSIS ==================== -->
-  <section class="tab-panel" id="tab-blueprints">
+  <!-- ==================== TAB 3: BASE PLATFORM (PLASTIC VS WOOD) & ADHESIVE ==================== -->
+  <section class="tab-panel" id="tab-platform">
     <div class="doc-grid">
       <div class="doc-card full">
-        <h2>Разбор прикреплённых чертежей БТИ и карандашных пометок учительницы</h2>
+        <h2>На чём клеить макет 102.5 × 37.8 см: Пластиковая платформа vs Дерево (честный разбор!)</h2>
+        <p>Ваша мысль взять <strong>пластиковую платформу вместо дерева — абсолютно правильная!</strong> На длине больше метра (<strong>рекомендуемый размер основания: минимум 114 × 48 см</strong>) обычная дешёвая фанера (ФК) или ДСП действительно набирает влагу из воздуха и от клея ПВА, со временем «идёт винтом» (выгибается дугой) и может разорвать хрупкие гипсовые стены.</p>
         <div class="callout red">
-          <strong>Важнейшая находка при проверке чертежей!</strong> На полях скана плана 1-го этажа карандашом написано:<br>
-          <em>«1 см на бумаге, 1 м — в реалии. Здесь длина 20 см = 20 м. Масштаб м. [можно] этот оставить 1 см : 1 м (будет такой же), м. взять 1:50, т.е. получ. макет в 2 р. больше — дл. 40 см. Ширина 5,2 см, высота 6 м?»</em> (а слева на полях — замер окон на бумаге: <em>«окна 0,6 × 1,5 см»</em>).<br><br>
-          <strong>В этих расчётах закралась скрытая ошибка ксерокопии почти в 3 раза!</strong> Вот почему:
-          <ul style="margin-top:6px;">
-            <li>На исходном крупноформатном чертеже БТИ в штампе действительно стоит <code>масштаб 1:100</code> — но когда его <strong>отксерокопировали и уменьшили на лист А4</strong>, длина чертежа сжалась с ~62 см до ~20 см (фактический масштаб на бумаге А4 стал примерно <strong>1:300</strong>, а не 1:100!).</li>
-            <li>Это доказывают два официальных числа прямо внутри ваших PDF-файлов:
-              <ol style="margin-top:4px;">
-                <li>На плане 2-го этажа вдоль коридора напечатан официальный обмер БТИ: <strong><code>47,9</code> м</strong> (длина одного только центрального коридора!).</li>
-                <li>В <strong>Экспликации (раздел IX)</strong> площадь 1-го этажа основного здания (Литер «А») равна <strong>679.1 м²</strong>, 2-го этажа — <strong>672.3 м²</strong> (итого <strong>1 351.4 м²</strong>). Здание 20 × 5.2 м имело бы площадь всего ~104 м² на этаж — в 6.5 раз меньше!</li>
-              </ol>
-            </li>
-          </ul>
+          <strong>⚠️ ГЛАВНАЯ ЛОВУШКА ПЛАСТИКА, О КОТОРОЙ НАДО ЗНАТЬ ДО СТАРТА:</strong><br>
+          1) <strong>ПВА Столяр НЕ КЛЕИТ гладкий пластик!</strong> Если вы приклеите 1-й ряд гипсовых кирпичей к гладкому акрилу/ПЭ/АБС обычным ПВА, после высыхания вся школа просто отщёлкнется от листа целиком!<br>
+          2) <strong>Тонкий пластик 2–4 мм гнётся!</strong> Если лист длиной 114 см прогнётся при переноске хотя бы на 2–3 мм, 4-мм гипсовые стены треснут пополам. Поэтому платформе нужны либо <strong>толщина 10 мм + рёбра жёсткости снизу</strong>, либо жёсткий композит (АКП)!
         </div>
-        <p><strong>Что это значит для вас?</strong> Учительница интуитивно хотела получить отличный настольный макет длиной около <strong>40–50 см</strong> — и это правильная цель! Просто реальный масштаб макета длиной ~52 см для школы длиной <strong>62.5 м</strong> составляет не 1:50, а <strong>~1:119 (с ПВА ~1:122)</strong>. А высота 2-этажного кирпичного здания 1939 года (изначально строившегося под госпиталь с высокими потолками 3+ м — см. обрезанную правую колонку высот «3,…» в экспликации) с учётом цоколя, перекрытия и верхнего фриза составляет не 6 м, а ориентировочно <strong>~8.5–9.0 м</strong> (~7.1–7.6 см в макете, 17 рядов кирпича).</p>
-      </div>
 
-      <div class="doc-card">
-        <h2>Точные реальные размеры школы (откалиброваны по всем комнатам БТИ)</h2>
-        <p>Мы программно выровняли сканы 1-го и 2-го этажей и сопоставили площади всех 22 прямоугольных помещений (классы по 48.0–50.5 м², спортзал 91.2 м², коридор 168.4 м²) с пиксельной геометрией чертежей. Погрешность калибровки составила менее <strong>0.3%</strong> (расчётная длина коридора 47.78 м совпала с напечатанными 47.9 м!):</p>
         <table class="data-table">
           <thead>
-            <tr><th>Элемент здания</th><th>Реал (БТИ)</th><th>В макете (1:119)</th><th>Модуль (½ кирп.)</th></tr>
+            <tr>
+              <th>Материал платформы (мин. 114 × 48 см)</th>
+              <th>Оценка</th>
+              <th>Влагостойкость</th>
+              <th>Жёсткость на 1.15 м</th>
+              <th>Чем клеить 1-й ряд к платформе!</th>
+            </tr>
           </thead>
           <tbody>
-            <tr><td>Общая длина Литера «А» (С–Ю)</td><td class="mono">62.50 м</td><td class="mono">526.0 мм (52.6 см)</td><td class="mono">62 полкирп.</td></tr>
-            <tr><td>Ширина торцевых крыльев (З–В)</td><td class="mono">16.00 м</td><td class="mono">135.0 мм (13.5 см)</td><td class="mono">16 полкирп.</td></tr>
-            <tr><td>Ширина средней части (классы + коридор)</td><td class="mono">11.20 м</td><td class="mono">93.5 мм (9.4 см)</td><td class="mono">11 полкирп.</td></tr>
-            <tr><td>Выступ западных крыльев (СЗ и ЮЗ)</td><td class="mono">4.80 м</td><td class="mono">42.5 мм (4.3 см)</td><td class="mono">5 полкирп.</td></tr>
-            <tr><td>Выступ восточного ризалита (спортзал)</td><td class="mono">6.85 м</td><td class="mono">59.5 мм (6.0 см)</td><td class="mono">7 полкирп.</td></tr>
-            <tr><td>Максимальная ширина (с ризалитом)</td><td class="mono">22.85 м</td><td class="mono">194.5 мм (19.5 см)</td><td class="mono">23 полкирп.</td></tr>
-            <tr><td>Длина восточного ризалита (спортзал)</td><td class="mono">16.60 м</td><td class="mono">135.0 мм (13.5 см)</td><td class="mono">16 полкирп.</td></tr>
-            <tr><td>Глубина торцевых крыльев (С–Ю)</td><td class="mono">10.15 м</td><td class="mono">84.0 мм (8.4 см)</td><td class="mono">10 полкирп.</td></tr>
-            <tr><td>Высота стен до карниза (2 этажа, оценка)</td><td class="mono">~8.5–9.0 м</td><td class="mono">71.2–76.0 мм (17 рядов)</td><td class="mono">17 × 4.2–4.5 мм</td></tr>
+            <tr>
+              <td><strong>1. Вспененный ПВХ-пластик (Forex) 8–10 мм + 2 ребра жёсткости снизу</strong><br><span style="color:var(--text-dim);font-size:12px;">(Продаётся в Леруа/Озон/рекламных фирмах, легко режется ножом)</span></td>
+              <td><span class="badge best">🏆 Лучший пластик</span></td>
+              <td>100% не гниёт, не разбухает, воды не боится!</td>
+              <td>Хорошая; с 2 продольными рёбрами снизу (алюминиевый П-профиль 15×15 мм или полосы того же ПВХ на ребро) — <strong>каменная!</strong></td>
+              <td><strong>Зашкурить след фундамента наждачкой P80–P120</strong> + обезжирить спиртом → клеить 1-й ряд на <strong>полимерный клей («Титан Wild» / MS-полимер / жидкие гвозди полимерные / эпоксидка / суперклей-гель)</strong>!</td>
+            </tr>
+            <tr>
+              <td><strong>2. Алюминиевая композитная панель (АКП / Dibond / Алюкобонд) 3–4 мм</strong><br><span style="color:var(--text-dim);font-size:12px;">(2 листа алюминия + полиэтилен внутри — материал уличных вывесок)</span></td>
+              <td><span class="badge best">🥈 Макс. жёсткость</span></td>
+              <td>100% уличная вечная влагостойкость!</td>
+              <td><strong>Идеальная плоскость</strong>, не гнётся, очень лёгкая и тонкая!</td>
+              <td>Обязательно <strong>сильно поцарапать краску по линии фундамента наждачкой P60–P80</strong>, обезжирить → клеить 1-й ряд на <strong>MS-полимер / 2К эпоксидку / полиуретановый клей</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Пеноплекс (XPS) 30–50 мм</strong><br><span style="color:var(--text-dim);font-size:12px;">(Экструдированный пенополистирол в любом строймаге, ~250 ₽)</span></td>
+              <td><span class="badge info">🥉 Бюджет / диорама</span></td>
+              <td>100% не гниёт, не сыреет, невесомый!</td>
+              <td>Высокая при толщине 30–50 мм (можно оформить газон и рельеф двора).</td>
+              <td>Снять глянец наждачкой P80 → клеить на <strong>«Титан Wild» / клей для пенопласта БЕЗ растворителей</strong> (растворитель расплавит XPS!) или густой ПВА Столяр (держит средне, полимерный лучше). Минус: мягкие края (лучше обклеить пластиковым уголком).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Оргстекло (акрил) / Монолитный поликарбонат 6–8 мм</strong></td>
+              <td><span class="badge warn">Сложно клеить</span></td>
+              <td>100% влагостойкий.</td>
+              <td>Жёсткий при 6–8 мм, но тяжёлый и дорогой.</td>
+              <td>Очень скользкий — требует глубокой насечки P60 + <strong>эпоксидка / MS-полимер</strong>; легко трескается при сверлении.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Влагостойкая берёзовая фанера ФСФ 10–12 мм (с 2-сторонней пропиткой лаком)</strong></td>
+              <td><span class="badge warn">Только с защитой</span></td>
+              <td>Сырая ФК/ДСП — <strong>НЕТ!</strong> Только ФСФ, покрытая акриловым лаком с ОБЕИХ сторон.</td>
+              <td>Отличная жёсткость, ПВА Столяр липнет напрямую идеально.</td>
+              <td>ПВА Столяр напрямую на зашкуренный грунт/дерево — но при хранении в сыром подвале/гараже всё равно уступает пластику ПВХ/АКП.</td>
+            </tr>
           </tbody>
         </table>
       </div>
 
       <div class="doc-card">
-        <h2>Почему масштаб ~1:119 — математически идеальный под кирпичик 16×7.5×4 мм</h2>
+        <h2>Пошаговая инструкция склейки на пластиковой платформе (Вспененный ПВХ 10 мм / АКП)</h2>
         <ol>
-          <li><strong>Идеальная формула шва:</strong> ваш кирпичик имеет размер <code>16 × 7.5 × 4 мм</code> (это стандартный модельный масштаб 1:16 от советского кирпича 250×120×65 мм). При шве 1 мм выполняется точное равенство: <code>7.5 + 1.0 + 7.5 = 16.0 мм</code>! Благодаря этому на всех 12 углах здания автоматически получается идеальная перевязка в полкирпича без подрезки.</li>
-          <li><strong>1 полкирпича (8.5 мм) = ровно 1.00 метр реальной школы!</strong> А 1 целый кирпич с швом (17 мм) = ровно <strong>2.00 метра</strong>. Поэтому все пропорции здания совпали с чертежами БТИ с точностью <strong>1–3%</strong>!</li>
-          <li><strong>Все 12 стен имеют чётную длину в полкирпичах</strong> (44, 24, 16, 10, 8, 6; общая длина 62) — значит сплошные ряды (8, 9, 10, 16, 17) собираются из <strong>100% целых кирпичей вообще без резки</strong>.</li>
-          <li><strong>Реальные отличия 1-го и 2-го этажей сохранены 1 в 1 по БТИ:</strong>
-            <ul>
-              <li><em>Главный западный фасад:</em> <strong>14 окон на 1-м этаже</strong> (среднее узкое помещение №11 на 1-м этаже глухое!) и <strong>15 окон на 2-м этаже</strong> (5 классных групп по 3 окна).</li>
-              <li><em>Западная стена СЗ-крыла:</em> <strong>1 окно на 1-м этаже</strong> (пом. №15) и <strong>2 окна на 2-м этаже</strong> (каб. №13 и №11).</li>
-              <li><em>Южный фасад (главный вход):</em> 4 окна + входная дверь (1 эт.) и 5 окон (2 эт.).</li>
-              <li><em>Северный торец (W1):</em> по 4 окна на 1-м и 2-м этажах, правая часть торца (лестничная клетка) выполнена сплошной кладкой без дверных проёмов.</li>
-              <li><em>Восточный ризалит (спортзал):</em> северная стена <strong>глухая</strong> (0 окон на обоих этажах!), южная — 2+2 окна, восточная — 4 окна + дверь во двор (1 эт.) и 5 окон (2 эт.).</li>
-              <li><em>Восточные коридорные стены:</em> по 6+6 окон и глухие торцы лестничных клеток.</li>
-            </ul>
-          </li>
+          <li><strong>Усильте платформу ДО кладки:</strong> к нижней стороне листа ПВХ 10 мм (размер ~<code>114 × 48 см</code>) приклейте 2 продольных ребра жёсткости (алюминиевый профиль 15×15 мм или две полосы ПВХ 10×40 мм на ребро по длине 105 см). Проверьте, что лист лежит идеально ровно на столе и не прогибается при поднятии за края!</li>
+          <li><strong>Перенесите шаблон 1:1 (8 листов А4):</strong> склейте 8 листов шаблона по синим перекрестиям, проверьте линейкой шкалу <code>100.0 мм</code>, положите поверх платформы и обведите тонким маркером контур 1-го ряда (либо наклейте шаблон на платформу, но учтите: клеить кирпич поверх бумаги слабо — лучше перевести контур через копирку/иголкой по углам прямо на пластик!).</li>
+          <li><strong>Подготовьте пластик под 1-й ряд:</strong> полоску шириной ~12 мм строго под фундаментом <strong>зашкурьте грубой наждачкой P80</strong> до матовых царапин и протрите спиртом/обезжиривателем.</li>
+          <li><strong>Приклейте ТОЛЬКО Ряд 1 полимерным клеем:</strong> наносите «Титан Wild» / MS-полимер / 2К-эпоксидку на нижнюю грань кирпичей 1-го ряда (основная стена + наружный выступ F1–F12) — он намертво спаяет гипс с зашкуренным пластиком! Между торцами самих кирпичей 1-го ряда и между внутренней и наружной стенкой фундамента можно сразу капать <strong>ПВА Столяр</strong>. Дайте 1-му ряду полностью застыть (2–4 часа или на ночь!).</li>
+          <li><strong>Ряды 2–18 — работаем любимым ПВА Столяр:</strong> со 2-го ряда идёт чистый контакт <strong>гипс-на-гипс</strong> — здесь густой <strong>ПВА Столяр (Момент Столяр D2/D3, Titebond II)</strong> из шприца 10 мл без иглы — абсолютный чемпион!</li>
+          <li><strong>4 армопояса меди Ø1 мм (над рядами 2, 8, 10, 16):</strong> прихватите двойную медную проволоку каплями суперклея-геля, замажьте тонким слоем пасты <strong>ПВА Столяр + гипсовая пыль (1:1)</strong> и ставьте следующий ряд!</li>
         </ol>
+      </div>
+
+      <div class="doc-card">
+        <h2>Советы по сборке 1-метровой коробки из 4-мм стен</h2>
+        <ul>
+          <li><strong>Внутренние перегородки жёсткости (очень рекомендуем!):</strong> при длине главного западного фасада W9 ~73 см и высоте 14.3 см 4 поперечные перегородки <strong>I1–I4</strong> (галочка в 3D) превращают длинный узкий корпус в монолитную пространственную ферму, которую невозможно сжать или выгнуть!</li>
+          <li><strong>Калибр для окон 25.5 мм (маст-хэв!):</strong> вырежьте 4–5 аккуратных брусков/полосок из плотного ПВХ или картона шириной ровно <strong>25.5 мм</strong> и вставляйте в оконные проёмы при выкладке рядов 4–8 и 12–16 — все 94 окна получатся строго одинаковыми, и ваши рамы 25×35 мм войдут без подгонки!</li>
+          <li><strong>Паузы на схватывание:</strong> обязательно делайте паузу <strong>20–30 минут</strong> после Ряда 2 (перед Медью #1), после Ряда 8 (перед Медью #2 и перемычками 1-го эт.) и после Ряда 16 (перед Медью #4 и перемычками 2-го эт.).</li>
+          <li><strong>Чистая покраска и защита гипса:</strong> после полной сборки можно покрыть весь макет 1–2 слоями <strong>матового акрилового лака на водной основе</strong> (или грунтовкой глубокого проникновения) — гипс перестанет пылить и тоже станет защищён от влажности в помещении! А выступающий 2-рядный фундамент (+4.15 мм) и 3-мм подоконники шикарно смотрятся покрашенными белым матовым акрилом!</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1071,60 +1218,61 @@
   <section class="tab-panel" id="tab-bom">
     <div class="print-banner">
       <div>
-        <h2 style="font-size:16px;margin-bottom:4px;">Готовые файлы для печати и 3D-просмотра</h2>
-        <p style="font-size:13px;color:#c5d2e1;">Распечатайте шаблон 1-го ряда в масштабе <strong>1:1 на 3 листах А4</strong>, склейте по синим меткам и выкладывайте 1-й ряд прямо по нарисованным кирпичикам — геометрия всех 12 углов будет идеальной!</p>
+        <h2 style="font-size:16px;margin-bottom:4px;">Готовые файлы для 100% модели «НА РЕБРО» (1:61 · окна 3.5×2.5 см · 102.5 × 37.8 см)</h2>
+        <p style="font-size:13px;color:#c5d2e1;">Шаблон 1:1 на <strong>8 листах А4 (2 ряда × 4 листа: A1–A4 сверху, B1–B4 снизу)</strong> с синими перекрестиями совмещения и контрольной линейкой 100.0 мм на каждом листе: показаны <strong>основная стена 4 мм (бежевая)</strong> + <strong>наружный выступ фундамента +4.15 мм (синий)</strong> + перегородки!</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn primary" href="./base_template_1to1_A4.pdf" target="_blank">🖨 Открыть шаблон 1:1 (PDF, 3×А4)</a>
-        <a class="btn" href="./ershov_school1_bricks_shell.obj" download>📦 Скачать 3D-модель (.OBJ, по кирпичикам)</a>
+        <a class="btn primary" href="./base_template_1to1_A4.pdf" target="_blank">🖨 Открыть шаблон 1:1 (PDF, 8×А4)</a>
+        <a class="btn" href="./ershov_school1_bricks_shell.obj" download>📦 Скачать 3D-модель с медью (.OBJ)</a>
       </div>
     </div>
 
     <div class="doc-grid">
       <div class="doc-card">
-        <h2>Ведомость кирпичей (обновляется под ваши галочки)</h2>
-        <p style="font-size:12.5px;color:var(--text-dim);margin-bottom:10px;">Текущая конфигурация: <strong id="bom-config-label" style="color:var(--text);">Литер А (основное)</strong></p>
+        <h2>Ведомость материалов (обновляется под галочки)</h2>
+        <p style="font-size:12.5px;color:var(--text-dim);margin-bottom:10px;">Конфигурация: <strong id="bom-config-label" style="color:var(--text);">Литер А + широкий фундамент</strong></p>
         <table class="data-table">
           <thead>
-            <tr><th>Позиция</th><th>Размер (мм)</th><th>Кол-во деталей</th><th>Целых кирпичей на закупку</th></tr>
+            <tr><th>Позиция</th><th>Размер (мм)</th><th>Деталей / Длина</th><th>Закупка</th></tr>
           </thead>
           <tbody id="bom-summary-body"></tbody>
         </table>
-        <div class="callout blue" style="margin-top:12px;">
-          <strong>Сколько покупать?</strong> На маркетплейсах (Ozon / Wildberries) гипсовые мини-кирпичики 16×7.5×4 мм обычно продаются упаковками по <strong>250, 500 или 1 000 шт.</strong>
+        <div class="callout green" style="margin-top:12px;">
+          <strong>Сколько покупать кирпичей 16×7.5×4 мм и меди Ø1 мм?</strong>
           <ul style="margin-top:6px;">
-            <li>Только основное здание (Литер А): нужно <strong>1 313 шт.</strong> → берите <strong>1 500 шт.</strong> (с запасом ~14% на сколы и резку).</li>
-            <li>С внутренними перегородками жёсткости: нужно <strong>1 601 шт.</strong> → берите <strong>1 750–2 000 шт.</strong></li>
+            <li><strong>Литер А + широкий двойной фундамент:</strong> чистый расход <strong>2 878 шт.</strong> → берите <strong>3 200–3 500 шт.</strong> (с +10% запасом на резку и сколы).</li>
+            <li><strong>Если добавите 4 внутренние перегородки жёсткости:</strong> нужно <strong>3 526 шт.</strong> → берите <strong>3 900–4 000 шт.</strong></li>
+            <li><strong>Медная проволока Ø1.0 мм (мягкая ММ или жила 0.75–1.0 мм²):</strong> чистый расход на 4 двойных пояса <strong>23.4 м</strong> → берите бухту <strong>30 м</strong> (с перегородками — <strong>35 м</strong>).</li>
+            <li><strong>Подоконники 3 мм:</strong> <strong>94 полоски</strong> <code>25.5 × 6.0 × 3.0 мм</code> — вырезаются из одного обрезка 3-мм ПВХ размером всего 25×15 см!</li>
           </ul>
         </div>
       </div>
 
       <div class="doc-card">
-        <h2>Сопутствующие материалы и инструменты</h2>
+        <h2>Полный список инструментов и расходников</h2>
         <ul>
-          <li><strong>Клей:</strong> ПВА Столяр (Момент Столяр 250 г — 1–2 флакона) <em>или</em> финишная гипсовая шпатлёвка (~1 кг) + ПВА.</li>
-          <li><strong>Основание:</strong> фанера 6–10 мм или пеноплекс 20–30 мм размером минимум <strong>60 × 28 см</strong>.</li>
-          <li><strong>Шприц медицинский 10 мл</strong> (без иглы) — для аккуратной дозировки ПВА тонкой змейкой.</li>
-          <li><strong>Канцелярский нож</strong> с новым лезвием + металлическая линейка + наждачка P180–P240 для нарезки половинок (7.5 мм) и 3/4 (12 мм).</li>
-          <li><strong>Угольник 90°</strong> и полоска-калибр шириной ровно <strong>9.5 мм</strong> для проверки оконных проёмов.</li>
-          <li><strong>Пинцет</strong> (удобно укладывать простенки и половинки на 2-м этаже).</li>
-          <li><strong>Влажная тонкая кисть / ватные палочки</strong> — сразу убирать капли клея с лицевой стороны.</li>
+          <li><strong>Платформа:</strong> вспененный ПВХ <strong>8–10 мм</strong> (или АКП 4 мм) размером минимум <strong>114 × 48 см</strong> + 2 продольных ребра жёсткости снизу.</li>
+          <li><strong>Клей для 1-го ряда к пластику:</strong> полимерный клей («Титан Wild» / MS-полимер / жидкие гвозди полимерные / эпоксидка) + наждачка <strong>P80</strong> + спирт.</li>
+          <li><strong>Основной клей (ряды 2–18):</strong> густой <strong>ПВА Столяр</strong> (Момент Столяр D2/D3 или Titebond II — 2–3 флакона по 250 г) + шприц 10 мл без иглы.</li>
+          <li><strong>Армирование:</strong> медная проволока <strong>Ø1.0 мм</strong> (бухта 30–35 м) + 1–2 тюбика <strong>суперклея-геля</strong> для прихватки + гипсовая пыль для пасты 1:1 с ПВА.</li>
+          <li><strong>Резка и геометрия:</strong> канцелярский нож + мет. линейка + упор-шаблон для нарезки ½ (<code>7.7 мм</code>) и ¾ (<code>11.85 мм</code>) + наждачка P180–P240 + <strong>угольник 90°</strong> + полоски-калибры <strong>25.5 мм</strong> для окон + круглогубцы/бокорезы для меди.</li>
         </ul>
       </div>
 
       <div class="doc-card full">
-        <h2>Полная порядовка (ряды 1–17) — кликните любой ряд для перехода в 3D и 2D</h2>
+        <h2>Полная порядовка (ряды 1–18) — кликните любой ряд для перехода в 3D и 2D</h2>
         <table class="data-table">
           <thead>
             <tr>
               <th>Ряд</th>
+              <th>Особенности</th>
               <th>Этап</th>
               <th>Высота верха (мм)</th>
               <th>Целые (16 мм)</th>
-              <th>Половинки (7.5 мм)</th>
-              <th>3/4 (12 мм)</th>
-              <th>Перемычки</th>
-              <th>Всего деталей</th>
+              <th>Половинки (7.7 мм)</th>
+              <th>3/4 (11.85 мм)</th>
+              <th>На меди (перем.)</th>
+              <th>Всего</th>
               <th>Статус</th>
             </tr>
           </thead>
@@ -1135,7 +1283,7 @@
   </section>
 </main>
 
-<!-- Local offline scripts (no internet / no CORS issues on file://) -->
+<!-- Local offline scripts (works on GitHub Pages and file:// without CORS) -->
 <script src="./vendor/three.min.js"></script>
 <script src="./vendor/OrbitControls.js"></script>
 <script src="./model_data.js"></script>
@@ -1149,32 +1297,72 @@
     return;
   }
 
+  const NUM_COURSES = DATA.meta.num_courses;               // 18
+  const NUM_FOUND = DATA.meta.num_foundation_courses;      // 2
+  const WIRE_BELT_LIST = DATA.meta.wire_belt_courses || [2, 8, 10, 16];
+  const WIRE_BELTS = new Set(WIRE_BELT_LIST);
+  const LINTEL_COURSES = new Set(DATA.meta.lintel_courses || [9, 17]);
+  const BRICK_H_COURSE = DATA.meta.brick_mm.H_course;      // 7.5 mm
+  const JOINT_V = DATA.meta.brick_mm.joint_v;              // 0.25 mm
+
   // ==================== APP STATE ====================
-  const STORAGE_KEY = "ershov_school1_bricks_done_v1";
+  const STORAGE_KEY = "ershov_school1_bricks_onedge_1to61_v1";
   let doneCourses = new Set();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    if (Array.isArray(saved)) saved.forEach(c => doneCourses.add(Number(c)));
+    if (Array.isArray(saved)) saved.forEach(c => {
+      const n = Number(c);
+      if (n >= 1 && n <= NUM_COURSES) doneCourses.add(n);
+    });
   } catch (e) {}
 
   const state = {
-    course: 1,
+    course: NUM_COURSES,
+    showWires: true,
+    showSills: true,
+    showFrames: false,
     showInterior: false,
     ghostPrev2D: true,
     viewMode: "cum",       // 'cum' | 'single' | 'xray'
     colorMode: "scheme",   // 'scheme' | 'real'
-    seamMode: "pva",       // 'pva' (ПВА Столяр по умолчанию) | 'mortar'
-    selectedWall: null,    // wall id highlight or null
+    seamMode: "pva",       // 'pva' | 'pva_tight'
+    selectedWall: null,
     hoveredBrickIdx: -1,
     playing: false,
     playTimer: null,
   };
 
-  // Unpack bricks into structured objects once for fast access
-  // Format: [c, part_idx, wall_id, type_idx, lintel_int, x0, y0, z0, dx, dy, dz]
-  const PART_NAMES = ["main", "interior"];
+  function getActiveMetrics() {
+    return (state.seamMode === "pva_tight") ? DATA.meta.model_mm_pva_tight : DATA.meta.model_mm_pva;
+  }
+
+  function courseZ0(c, dm) {
+    let beltsBelow = 0;
+    for (let i = 0; i < WIRE_BELT_LIST.length; i++) {
+      if (WIRE_BELT_LIST[i] < c) beltsBelow++;
+    }
+    return (c - 1) * dm.pitch_vert + beltsBelow * dm.wire_extra;
+  }
+
+  function courseTopHeight(c, dm) {
+    return courseZ0(c, dm) + BRICK_H_COURSE;
+  }
+
+  function beltZCenter(bc, dm) {
+    const jv = (dm.joint_v !== undefined) ? dm.joint_v : JOINT_V;
+    return courseTopHeight(bc, dm) + (jv + dm.wire_extra) * 0.5;
+  }
+
+  // Unpack bricks: [c, part_idx, wall_id, type_idx, lintel_int, x0, y0, z0, dx, dy, dz]
+  const PART_NAMES = ["main", "collar", "interior"];
   const TYPE_NAMES = ["F", "H", "T"];
-  const TYPE_LABELS = { F: "Целый (16×7.5×4 мм)", H: "Половинка (7.5×7.5×4 мм)", T: "Три четверти (11.75≈12×7.5×4 мм)" };
+
+  function brickTypeLabel(b) {
+    const role = b.part === "collar" ? "Выступ фундамента · " : (b.part === "interior" ? "Перегородка · " : "");
+    if (b.type === "F") return `${role}Целый на ребро (16×4×7.5 мм)`;
+    if (b.type === "H") return `${role}Половинка на ребро (7.7×4×7.5 мм)`;
+    return `${role}3/4 на ребро (11.85×4×7.5 мм)`;
+  }
 
   const BRICKS = DATA.bricks.map((b, idx) => ({
     idx,
@@ -1190,13 +1378,41 @@
     cx: b[5] + b[8] * 0.5,
     cy: b[6] + b[9] * 0.5,
     cz: b[7] + b[10] * 0.5,
-    // Deterministic subtle gypsum shade variation per brick
     jitter: (((idx * 2654435761) >>> 0) % 100) / 100 - 0.5,
   }));
 
+  // Unpack copper wires: [belt_c, part_idx, wall_id, strand_idx, x0, y0, x1, y1, z, r]
+  const WIRES = (DATA.wires || []).map((w, idx) => ({
+    idx,
+    beltC: w[0],
+    partIdx: w[1],
+    part: PART_NAMES[w[1]],
+    wall: w[2],
+    strand: w[3],
+    x0: w[4], y0: w[5], x1: w[6], y1: w[7],
+    z: w[8], r: w[9],
+    isX: Math.abs(w[6] - w[4]) >= Math.abs(w[7] - w[5]),
+    len: Math.hypot(w[6] - w[4], w[7] - w[5]),
+    cx: (w[4] + w[6]) * 0.5,
+    cy: (w[5] + w[7]) * 0.5,
+  }));
+
+  // Unpack windowsills & 25x35 mm preview frames: [c, floor, wall_id, x0, y0, z0, dx, dy, dz]
+  const SILLS = (DATA.sills || []).map(s => ({
+    c: s[0], floor: s[1], wall: s[2],
+    x0: s[3], y0: s[4], z0: s[5], dx: s[6], dy: s[7], dz: s[8],
+    cx: s[3] + s[6] * 0.5, cy: s[4] + s[7] * 0.5,
+  }));
+
+  const FRAMES = (DATA.frames || []).map(fr => ({
+    c: fr[0], floor: fr[1], wall: fr[2],
+    x0: fr[3], y0: fr[4], z0: fr[5], dx: fr[6], dy: fr[7], dz: fr[8],
+    cx: fr[3] + fr[6] * 0.5, cy: fr[4] + fr[7] * 0.5,
+  }));
+
   function isPartEnabled(partIdx) {
-    if (partIdx === 0) return true;
-    if (partIdx === 1) return state.showInterior;
+    if (partIdx === 0 || partIdx === 1) return true; // main + wider foundation collar always active
+    if (partIdx === 2) return state.showInterior;
     return false;
   }
 
@@ -1208,6 +1424,7 @@
   const elSlider = document.getElementById("course-slider");
   const elTicks = document.getElementById("course-ticks");
   const elCourseNum = document.getElementById("lbl-course-num");
+  const elCourseTag = document.getElementById("lbl-course-tag");
   const elCourseStage = document.getElementById("lbl-course-stage");
   const elPlanTitle = document.getElementById("lbl-plan-title");
   const elCourseTitle = document.getElementById("course-title");
@@ -1220,40 +1437,52 @@
   const elHud3dHeight = document.getElementById("hud-3d-height");
   const elPlanTip = document.getElementById("plan2d-tip");
 
-  // Build 17 course ticks
-  for (let c = 1; c <= 17; c++) {
+  // Build 18 course ticks
+  for (let c = 1; c <= NUM_COURSES; c++) {
     const t = document.createElement("div");
-    t.className = "course-tick" + ((c === 7 || c === 15) ? " lintel-tick" : "");
+    let cls = "course-tick";
+    if (c <= NUM_FOUND) cls += " found-tick";
+    if (WIRE_BELTS.has(c)) cls += " belt-tick";
+    if (LINTEL_COURSES.has(c)) cls += " lintel-tick";
+    t.className = cls;
     t.textContent = c;
-    t.title = (c === 7 || c === 15) ? `Ряд ${c} — ПЕРЕМЫЧКИ` : `Перейти к ряду ${c}`;
+    let tip = `Ряд ${c} (на ребро)`;
+    if (c <= NUM_FOUND) tip = `Ряд ${c} — ШИРОКИЙ ФУНДАМЕНТ 8.15 мм`;
+    if (WIRE_BELTS.has(c)) tip += " + МЕДНЫЙ АРМОПОЯС Ø1 мм";
+    if (LINTEL_COURSES.has(c)) tip = `Ряд ${c} — ПЕРЕМЫЧКИ НА МЕДНОЙ ПРОВОЛОКЕ`;
+    t.title = tip;
     t.dataset.c = c;
     t.addEventListener("click", () => setCourse(c));
     elTicks.appendChild(t);
   }
 
   // ==================== TABS ====================
+  let workspaceActive = true;
+
   document.querySelectorAll("#main-tabs button").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#main-tabs button").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      if (btn.dataset.tab === "workspace") {
-        setTimeout(() => { resize3D(); resize2D(); render2D(); }, 30);
+      workspaceActive = (btn.dataset.tab === "workspace");
+      if (workspaceActive) {
+        requestAnimationFrame(() => { resize3D(); resize2D(); render2D(); });
       }
     });
   });
 
   // ==================== THREE.JS 3D VIEWER ====================
-  let scene, camera, renderer, controls, brickMesh, ghostMesh, basePlateGroup;
+  let scene, camera, renderer, controls, brickMesh, ghostMesh, wireMesh, sillMesh, frameMesh, basePlateGroup;
   let webglOK = false;
-  let visibleIndices = []; // maps instancedMesh instanceId -> BRICKS[idx]
+  let visibleIndices = [];
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(-99, -99);
 
-  // Center of model in world mm (X: 0..194.5, Y_plan: 0..526.0 -> centered!)
-  const CENTER_X = 97.25;
-  const CENTER_Y_PLAN = 263.0; // maps to Three.js Z
+  const MODEL_W = DATA.meta.grid_bounds.x_max; // 377.50 mm
+  const MODEL_L = DATA.meta.grid_bounds.y_max; // 1024.90 mm
+  const CENTER_X = MODEL_W * 0.5;
+  const CENTER_Y_PLAN = MODEL_L * 0.5;
 
   function makeBrickTexture() {
     const cv = document.createElement("canvas");
@@ -1261,7 +1490,6 @@
     const ctx = cv.getContext("2d");
     ctx.fillStyle = "#f2eee8";
     ctx.fillRect(0, 0, 128, 64);
-    // Subtle plaster/gypsum pores
     for (let i = 0; i < 420; i++) {
       const x = (i * 53) % 128;
       const y = (i * 29) % 64;
@@ -1269,8 +1497,7 @@
       ctx.fillStyle = (i % 2 === 0) ? `rgba(60,45,30,${a})` : `rgba(255,255,255,${a})`;
       ctx.fillRect(x, y, 2, 2);
     }
-    // Crisp subtle dark bevel border so every individual brick stands out clearly
-    ctx.strokeStyle = "rgba(24, 18, 12, 0.42)";
+    ctx.strokeStyle = "rgba(24, 18, 12, 0.44)";
     ctx.lineWidth = 4;
     ctx.strokeRect(2, 2, 124, 60);
     ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
@@ -1283,22 +1510,22 @@
 
   function makeCompassLabel(text, bgColor, fgColor) {
     const cv = document.createElement("canvas");
-    cv.width = 512; cv.height = 72;
+    cv.width = 640; cv.height = 84;
     const ctx = cv.getContext("2d");
     ctx.fillStyle = bgColor;
-    ctx.fillRect(0, 0, 512, 72);
+    ctx.fillRect(0, 0, 640, 84);
     ctx.strokeStyle = "rgba(255,255,255,0.28)";
     ctx.lineWidth = 4;
-    ctx.strokeRect(2, 2, 508, 68);
+    ctx.strokeRect(2, 2, 636, 80);
     ctx.fillStyle = fgColor;
-    ctx.font = "bold 28px Segoe UI, sans-serif";
+    ctx.font = "bold 30px Segoe UI, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(text, 256, 37);
+    ctx.fillText(text, 320, 43);
     const tex = new THREE.CanvasTexture(cv);
     tex.encoding = THREE.sRGBEncoding;
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(176, 25), mat);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(290, 38), mat);
     mesh.rotation.x = -Math.PI / 2;
     return mesh;
   }
@@ -1323,73 +1550,79 @@
     }
 
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x101722);
+    scene.background = new THREE.Color(0x0f1621);
 
-    camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 2, 3000);
+    camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 3, 5000);
     controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.maxPolarAngle = Math.PI * 0.495;
-    controls.minDistance = 80;
-    controls.maxDistance = 1200;
+    controls.minDistance = 85;
+    controls.maxDistance = 2400;
 
-    // Warm studio 3-point lighting
-    const hemi = new THREE.HemisphereLight(0xdce8ff, 0x2a231c, 0.72);
+    const hemi = new THREE.HemisphereLight(0xe0ecff, 0x2a231c, 0.76);
     scene.add(hemi);
 
-    const sun = new THREE.DirectionalLight(0xfff4e2, 1.15);
-    sun.position.set(-280, 420, 260);
+    const sun = new THREE.DirectionalLight(0xfff4e2, 1.18);
+    sun.position.set(-480, 760, 480);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    sun.shadow.camera.left = -420;
-    sun.shadow.camera.right = 420;
-    sun.shadow.camera.top = 420;
-    sun.shadow.camera.bottom = -420;
-    sun.shadow.camera.near = 50;
-    sun.shadow.camera.far = 1100;
+    sun.shadow.camera.left = -740;
+    sun.shadow.camera.right = 740;
+    sun.shadow.camera.top = 740;
+    sun.shadow.camera.bottom = -740;
+    sun.shadow.camera.near = 100;
+    sun.shadow.camera.far = 2100;
     sun.shadow.bias = -0.0005;
     scene.add(sun);
 
-    const fill = new THREE.DirectionalLight(0x8bb8ff, 0.38);
-    fill.position.set(320, 220, -240);
+    const fill = new THREE.DirectionalLight(0x8bb8ff, 0.44);
+    fill.position.set(560, 360, -420);
     scene.add(fill);
 
-    // Base board (plywood/drafting pad) + 17 mm grid + compass labels
+    // Matte Dark Foamed PVC Plastic Base Platform (1140 x 490 x 10 mm)
     basePlateGroup = new THREE.Group();
-    const boardGeo = new THREE.BoxGeometry(360, 8, 660);
-    const boardMat = new THREE.MeshStandardMaterial({ color: 0x252d3a, roughness: 0.92, metalness: 0.02 });
+    const boardGeo = new THREE.BoxGeometry(520, 10, 1180);
+    const boardMat = new THREE.MeshStandardMaterial({ color: 0x1e2633, roughness: 0.78, metalness: 0.08 });
     const board = new THREE.Mesh(boardGeo, boardMat);
-    board.position.set(0, -4.2, 0);
+    board.position.set(0, -5.2, 0);
     board.receiveShadow = true;
     basePlateGroup.add(board);
 
-    const grid = new THREE.GridHelper(660, 38, 0x3b4d66, 0x1d2735);
-    grid.position.set(0, -0.05, 0);
-    grid.scale.set(360 / 660, 1, 1);
+    // Subtle light PVC edge trim
+    const trimGeo = new THREE.BoxGeometry(524, 2, 1184);
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6, metalness: 0.15 });
+    const trim = new THREE.Mesh(trimGeo, trimMat);
+    trim.position.set(0, -9.5, 0);
+    basePlateGroup.add(trim);
+
+    const grid = new THREE.GridHelper(1160, 58, 0x3b4d66, 0x1b2432);
+    grid.position.set(0, -0.08, 0);
+    grid.scale.set(500 / 1160, 1, 1);
     basePlateGroup.add(grid);
 
-    const lblW = makeCompassLabel("ЗАПАД · ГЛАВНЫЙ ФАСАД", "rgba(18,26,38,0.94)", "#f59e56");
-    lblW.position.set(-148, 0.25, 0);
+    const lblW = makeCompassLabel("ЗАПАД · ГЛАВНЫЙ ФАСАД (ПВХ 10 мм)", "rgba(15,22,33,0.94)", "#38bdf8");
+    lblW.position.set(-228, 0.3, 0);
     lblW.rotation.z = -Math.PI / 2;
     basePlateGroup.add(lblW);
 
-    const lblE = makeCompassLabel("ВОСТОК · ДВОР / РИЗАЛИТ", "rgba(18,26,38,0.94)", "#7dd3fc");
-    lblE.position.set(148, 0.25, 0);
+    const lblE = makeCompassLabel("ВОСТОК · ДВОР / СПОРТЗАЛ", "rgba(15,22,33,0.94)", "#7dd3fc");
+    lblE.position.set(228, 0.3, 0);
     lblE.rotation.z = Math.PI / 2;
     basePlateGroup.add(lblE);
 
-    const lblS = makeCompassLabel("ЮГ · ГЛАВНЫЙ ВХОД", "rgba(18,26,38,0.94)", "#34d399");
-    lblS.position.set(0, 0.25, 300);
+    const lblS = makeCompassLabel("ЮГ · ГЛАВНЫЙ ВХОД", "rgba(15,22,33,0.94)", "#34d399");
+    lblS.position.set(0, 0.3, 552);
     basePlateGroup.add(lblS);
 
-    const lblN = makeCompassLabel("СЕВЕР · ТОРЕЦ", "rgba(18,26,38,0.94)", "#cbd5e1");
-    lblN.position.set(0, 0.25, -300);
+    const lblN = makeCompassLabel("СЕВЕР · ТОРЕЦ", "rgba(15,22,33,0.94)", "#cbd5e1");
+    lblN.position.set(0, 0.3, -552);
     lblN.rotation.z = Math.PI;
     basePlateGroup.add(lblN);
 
     scene.add(basePlateGroup);
 
-    // InstancedMesh for solid bricks
+    // 1. Bricks InstancedMesh
     const brickGeo = new THREE.BoxGeometry(1, 1, 1);
     const brickTex = makeBrickTexture();
     const brickMat = new THREE.MeshStandardMaterial({
@@ -1401,17 +1634,16 @@
     brickMesh.castShadow = true;
     brickMesh.receiveShadow = true;
     brickMesh.frustumCulled = false;
-    // IMPORTANT for Three.js r128: initialize instanceColor BEFORE first render so shader compiles with USE_INSTANCING_COLOR!
     brickMesh.setColorAt(0, new THREE.Color(0xffffff));
     brickMesh.instanceColor.needsUpdate = true;
     brickMesh.count = 0;
     scene.add(brickMesh);
 
-    // InstancedMesh for translucent upper ghost courses (in 'xray' mode)
+    // 2. X-ray Ghost Bricks InstancedMesh
     const ghostMat = new THREE.MeshStandardMaterial({
       color: 0x64748b,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.14,
       roughness: 0.9,
       depthWrite: false,
     });
@@ -1420,9 +1652,55 @@
     ghostMesh.count = 0;
     scene.add(ghostMesh);
 
+    // 3. Gleaming Metallic Ø1.0 mm Copper Wire Belts InstancedMesh (cylinders!)
+    const wireGeo = new THREE.CylinderGeometry(1, 1, 1, 10);
+    const wireMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.26,
+      metalness: 0.82,
+      emissive: 0x3b1506,
+      emissiveIntensity: 0.35,
+    });
+    wireMesh = new THREE.InstancedMesh(wireGeo, wireMat, Math.max(1, WIRES.length));
+    wireMesh.castShadow = false;
+    wireMesh.receiveShadow = false;
+    wireMesh.frustumCulled = false;
+    wireMesh.setColorAt(0, new THREE.Color(0xea7a3d));
+    wireMesh.instanceColor.needsUpdate = true;
+    wireMesh.count = 0;
+    scene.add(wireMesh);
+
+    // 4. 3.0 mm Projecting Windowsills InstancedMesh
+    const sillMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.65,
+      metalness: 0.05,
+    });
+    sillMesh = new THREE.InstancedMesh(brickGeo, sillMat, Math.max(1, SILLS.length));
+    sillMesh.castShadow = true;
+    sillMesh.receiveShadow = true;
+    sillMesh.frustumCulled = false;
+    sillMesh.setColorAt(0, new THREE.Color(0xe2e8f0));
+    sillMesh.instanceColor.needsUpdate = true;
+    sillMesh.count = 0;
+    scene.add(sillMesh);
+
+    // 5. Optional Translucent 25x35 mm Window Frame Fit Preview InstancedMesh
+    const frameMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.34,
+      roughness: 0.2,
+      metalness: 0.1,
+      depthWrite: false,
+    });
+    frameMesh = new THREE.InstancedMesh(brickGeo, frameMat, Math.max(1, FRAMES.length));
+    frameMesh.frustumCulled = false;
+    frameMesh.count = 0;
+    scene.add(frameMesh);
+
     setCameraPreset("iso");
 
-    // Hover, drag-guarded click, and clean pointerleave on 3D bricks
     renderer.domElement.addEventListener("pointerdown", (ev) => {
       pointerDownPos = { x: ev.clientX, y: ev.clientY };
     });
@@ -1437,15 +1715,20 @@
 
   function setCameraPreset(preset) {
     if (!webglOK) return;
-    const pitch = (state.seamMode === "mortar") ? 4.5 : 4.2;
-    const ty = (state.course * pitch) * 0.45;
+    const dm = getActiveMetrics();
+    const ty = courseTopHeight(state.course, dm) * 0.48;
     controls.target.set(0, ty, 0);
-    if (preset === "iso")   camera.position.set(-395, 315, 420);
-    if (preset === "west")  camera.position.set(-540, 120, 0);
-    if (preset === "east")  camera.position.set(540, 130, 0);
-    if (preset === "south") camera.position.set(0, 120, 560);
-    if (preset === "north") camera.position.set(0, 120, -560);
-    if (preset === "top")   camera.position.set(-0.5, 700, 0);
+    if (preset === "iso")    camera.position.set(-890, 580, 960);
+    if (preset === "west")   camera.position.set(-1240, 230, 0);
+    if (preset === "east")   camera.position.set(1240, 235, 0);
+    if (preset === "south")  camera.position.set(0, 220, 1080);
+    if (preset === "north")  camera.position.set(0, 220, -1080);
+    if (preset === "top")    camera.position.set(-0.5, 1460, 0);
+    if (preset === "window") {
+      // Close-up on West Main Facade: wider foundation collar + 3mm windowsills + 3.5x2.5cm windows + twin copper wires!
+      controls.target.set(87 - CENTER_X, 50, 235 - CENTER_Y_PLAN);
+      camera.position.set(-325, 76, -150);
+    }
     controls.update();
   }
 
@@ -1454,35 +1737,34 @@
     const wallDim = (state.selectedWall && b.wall !== state.selectedWall);
 
     if (state.colorMode === "real") {
-      // Realistic light buff/terracotta gypsum miniature brick with subtle piece variation
-      if (b.partIdx === 1) {
+      if (b.part === "interior") {
         col.setRGB(0.67 + b.jitter * 0.04, 0.72 + b.jitter * 0.04, 0.78 + b.jitter * 0.04);
+      } else if (b.part === "collar" || b.c <= NUM_FOUND) {
+        // Whitewashed limestone/cement foundation plinth (Courses 1-2 double-wythe!)
+        col.setRGB(0.88 + b.jitter * 0.04, 0.87 + b.jitter * 0.04, 0.83 + b.jitter * 0.04);
       } else {
-        // Plinth courses 1-2 slightly paler limestone/whitewash tone
-        const baseR = (b.c <= 2) ? 0.88 : 0.86;
-        const baseG = (b.c <= 2) ? 0.86 : 0.77;
-        const baseB = (b.c <= 2) ? 0.80 : 0.62;
-        col.setRGB(baseR + b.jitter * 0.07, baseG + b.jitter * 0.06, baseB + b.jitter * 0.05);
+        // Warm silicate/sandstone gypsum brick standing on edge
+        col.setRGB(0.86 + b.jitter * 0.07, 0.76 + b.jitter * 0.06, 0.61 + b.jitter * 0.05);
       }
       if (isCurrent && state.viewMode !== "single") {
-        // Warm subtle highlight on current course
-        col.lerp(new THREE.Color(0xffb470), 0.28);
+        col.lerp(new THREE.Color(0x7dd3fc), 0.24);
       }
     } else {
-      // Assembly cut-scheme color coding
       if (isCurrent) {
         if (b.lintel) col.setHex(0xf97316);
-        else if (b.type === "F") col.setHex(b.partIdx === 1 ? 0x93c5fd : 0xe8cfa4);
+        else if (b.part === "collar") col.setHex(0x94b4d8);
+        else if (b.type === "F") col.setHex(b.part === "interior" ? 0x93c5fd : 0xe8cfa4);
         else if (b.type === "H") col.setHex(0x38bdf8);
         else col.setHex(0xf472b6);
       } else {
-        // Completed lower courses: warm muted sandstone so active course pops out
-        if (b.partIdx === 1) col.setRGB(0.50, 0.55, 0.64);
+        if (b.part === "interior") col.setRGB(0.50, 0.56, 0.65);
+        else if (b.part === "collar") col.setRGB(0.54 + b.jitter * 0.04, 0.64 + b.jitter * 0.04, 0.76 + b.jitter * 0.04);
+        else if (b.c <= NUM_FOUND) col.setRGB(0.66 + b.jitter * 0.04, 0.70 + b.jitter * 0.04, 0.75 + b.jitter * 0.04);
         else col.setRGB(0.66 + b.jitter * 0.05, 0.58 + b.jitter * 0.05, 0.47 + b.jitter * 0.04);
       }
     }
 
-    if (wallDim) col.multiplyScalar(0.32);
+    if (wallDim) col.multiplyScalar(0.30);
     if (b.idx === state.hoveredBrickIdx) col.setHex(0xffffff);
     return col;
   }
@@ -1494,18 +1776,21 @@
     let visCount = 0;
     let ghostCount = 0;
     const C = state.course;
-    const pitch = (state.seamMode === "mortar") ? 4.5 : 4.2;
+    const dm = getActiveMetrics();
+    const xyScale = (dm.xy_scale !== undefined) ? dm.xy_scale : 1.0;
 
+    // 1. Bricks (physical brick size stays constant; center-to-center pitch scales with xyScale in tight mode)
     for (let i = 0; i < BRICKS.length; i++) {
       const b = BRICKS[i];
       if (!isPartEnabled(b.partIdx)) continue;
 
       const showSolid = (state.viewMode === "single") ? (b.c === C) : (b.c <= C);
       const showGhost = (state.viewMode === "xray" && b.c > C);
-      const yCenter = (b.c - 1) * pitch + b.dz * 0.5;
+      const yCenter = courseZ0(b.c, dm) + b.dz * 0.5;
 
       if (showSolid) {
-        dummy.position.set(b.cx - CENTER_X, yCenter, b.cy - CENTER_Y_PLAN);
+        dummy.rotation.set(0, 0, 0);
+        dummy.position.set((b.cx - CENTER_X) * xyScale, yCenter, (b.cy - CENTER_Y_PLAN) * xyScale);
         dummy.scale.set(b.dx, b.dz, b.dy);
         dummy.updateMatrix();
         brickMesh.setMatrixAt(visCount, dummy.matrix);
@@ -1513,7 +1798,8 @@
         visibleIndices.push(i);
         visCount++;
       } else if (showGhost) {
-        dummy.position.set(b.cx - CENTER_X, yCenter, b.cy - CENTER_Y_PLAN);
+        dummy.rotation.set(0, 0, 0);
+        dummy.position.set((b.cx - CENTER_X) * xyScale, yCenter, (b.cy - CENTER_Y_PLAN) * xyScale);
         dummy.scale.set(b.dx, b.dz, b.dy);
         dummy.updateMatrix();
         ghostMesh.setMatrixAt(ghostCount, dummy.matrix);
@@ -1533,8 +1819,93 @@
     ghostMesh.count = ghostCount;
     ghostMesh.instanceMatrix.needsUpdate = true;
 
-    const curH = ((C - 1) * pitch + 4.0).toFixed(1);
-    elHud3dHeight.textContent = `Ряд ${C} · Высота: ${curH} мм (${(curH / 10).toFixed(2)} см)`;
+    // 2. Twin Ø1.0 mm Copper Wire Belts
+    let wireCount = 0;
+    if (state.showWires) {
+      const colActive = new THREE.Color(0xff9b54);
+      const colDone = new THREE.Color(0xd96b30);
+      const colDim = new THREE.Color(0x5a2d15);
+      for (let i = 0; i < WIRES.length; i++) {
+        const w = WIRES[i];
+        if (!isPartEnabled(w.partIdx)) continue;
+        // Show belt on its own course (on top of beltC) AND under the next course (e.g. lintel courses 9 & 17!)
+        const showW = (state.viewMode === "single")
+          ? (w.beltC === C || w.beltC === C - 1)
+          : (w.beltC <= C);
+        if (!showW) continue;
+
+        const wy = beltZCenter(w.beltC, dm);
+        const visRadius = 0.56; // crisp visible Ø1.12 mm specular highlight for Ø1.0 mm copper wire (zero lintel clip even in tight mode)
+        dummy.position.set((w.cx - CENTER_X) * xyScale, wy, (w.cy - CENTER_Y_PLAN) * xyScale);
+        if (w.isX) {
+          dummy.rotation.set(0, 0, Math.PI * 0.5);
+        } else {
+          dummy.rotation.set(Math.PI * 0.5, 0, 0);
+        }
+        dummy.scale.set(visRadius, w.len * xyScale + visRadius * 2, visRadius);
+        dummy.updateMatrix();
+        wireMesh.setMatrixAt(wireCount, dummy.matrix);
+
+        const wallDim = (state.selectedWall && w.wall !== state.selectedWall);
+        const isCurrentBelt = (w.beltC === C || w.beltC === C - 1);
+        wireMesh.setColorAt(wireCount, wallDim ? colDim : (isCurrentBelt ? colActive : colDone));
+        wireCount++;
+      }
+    }
+    wireMesh.count = wireCount;
+    wireMesh.instanceMatrix.needsUpdate = true;
+    if (wireMesh.instanceColor) wireMesh.instanceColor.needsUpdate = true;
+
+    // 3. 3.0 mm Projecting Windowsills
+    let sillCount = 0;
+    if (state.showSills) {
+      const sillColNorm = new THREE.Color(state.colorMode === "real" ? 0xf1f5f9 : 0xe2e8f0);
+      const sillColDim = new THREE.Color(0x475569);
+      for (let i = 0; i < SILLS.length; i++) {
+        const s = SILLS[i];
+        const showS = (state.viewMode === "single") ? (s.c === C) : (s.c <= C);
+        if (!showS) continue;
+        const sy = courseTopHeight(s.c - 1, dm) + 0.05 + s.dz * 0.5;
+        const sdx = (s.dx > s.dy) ? s.dx * xyScale : s.dx;
+        const sdy = (s.dy > s.dx) ? s.dy * xyScale : s.dy;
+        dummy.rotation.set(0, 0, 0);
+        dummy.position.set((s.cx - CENTER_X) * xyScale, sy, (s.cy - CENTER_Y_PLAN) * xyScale);
+        dummy.scale.set(sdx, s.dz, sdy);
+        dummy.updateMatrix();
+        sillMesh.setMatrixAt(sillCount, dummy.matrix);
+        const wallDim = (state.selectedWall && s.wall !== state.selectedWall);
+        sillMesh.setColorAt(sillCount, wallDim ? sillColDim : sillColNorm);
+        sillCount++;
+      }
+    }
+    sillMesh.count = sillCount;
+    sillMesh.instanceMatrix.needsUpdate = true;
+    if (sillMesh.instanceColor) sillMesh.instanceColor.needsUpdate = true;
+
+    // 4. Optional Translucent 25x35 mm Window Frame Fit Preview
+    let frameCount = 0;
+    if (state.showFrames) {
+      const jvFrame = (dm.joint_v !== undefined) ? dm.joint_v : JOINT_V;
+      for (let i = 0; i < FRAMES.length; i++) {
+        const fr = FRAMES[i];
+        const minC = fr.floor === 1 ? 8 : 16; // show preview once opening reaches full height (or in cum mode >= c)
+        const showF = (state.viewMode === "single") ? (C >= fr.c && C <= minC) : (C >= fr.c);
+        if (!showF) continue;
+        const fy = courseTopHeight(fr.c - 1, dm) + 3.0 + jvFrame + fr.dz * 0.5;
+        dummy.rotation.set(0, 0, 0);
+        dummy.position.set((fr.cx - CENTER_X) * xyScale, fy, (fr.cy - CENTER_Y_PLAN) * xyScale);
+        dummy.scale.set(fr.dx, fr.dz, fr.dy);
+        dummy.updateMatrix();
+        frameMesh.setMatrixAt(frameCount, dummy.matrix);
+        frameCount++;
+      }
+    }
+    frameMesh.count = frameCount;
+    frameMesh.instanceMatrix.needsUpdate = true;
+
+    const curH = courseTopHeight(C, dm);
+    const beltNote = WIRE_BELTS.has(C) ? " + 🟠 медь Ø1 мм" : "";
+    elHud3dHeight.textContent = `Ряд ${C}${beltNote} · Высота: ${curH.toFixed(1)} мм (${(curH / 10).toFixed(2)} см)`;
   }
 
   function refresh3DColorsOnly() {
@@ -1549,23 +1920,36 @@
 
   const DEFAULT_3D_HUD = "ЛКМ — вращение · Колесо — зум · ПКМ — сдвиг · Клик по кирпичу выделяет стену";
 
-  function on3DPointerMove(ev) {
-    if (!webglOK || !brickMesh || brickMesh.count === 0) return;
-    if (ev.buttons !== 0) return; // Skip raycasting while orbiting/panning
+  function raycastBrickAt(clientX, clientY) {
+    if (!webglOK || !brickMesh || brickMesh.count === 0) return null;
     const rect = renderer.domElement.getBoundingClientRect();
-    pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObject(brickMesh, false);
     if (hits.length > 0 && hits[0].instanceId !== undefined && hits[0].instanceId < visibleIndices.length) {
-      const b = BRICKS[visibleIndices[hits[0].instanceId]];
+      return BRICKS[visibleIndices[hits[0].instanceId]];
+    }
+    return null;
+  }
+
+  function updateHudForBrick(b) {
+    const wm = DATA.walls[b.wall];
+    elHud3dInfo.innerHTML =
+      `<strong>Ряд ${b.c}</strong> · ${b.wall} (${wm ? wm.label : ""}) · ` +
+      `${b.lintel ? "<span style='color:#fb923c'>ПЕРЕМЫЧКА НА МЕДИ</span> " : ""}${brickTypeLabel(b)} · ` +
+      `<span style="font-family:var(--mono);color:#94a6bd">X=${b.x0} Y=${b.y0} мм</span>`;
+  }
+
+  function on3DPointerMove(ev) {
+    if (!webglOK || !brickMesh || brickMesh.count === 0) return;
+    if (ev.buttons !== 0) return;
+    const b = raycastBrickAt(ev.clientX, ev.clientY);
+    if (b) {
       if (state.hoveredBrickIdx !== b.idx) {
         state.hoveredBrickIdx = b.idx;
-        const wm = DATA.walls[b.wall];
-        elHud3dInfo.innerHTML =
-          `<strong>Ряд ${b.c}</strong> · ${b.wall} (${wm ? wm.label : ""}) · ` +
-          `${b.lintel ? "<span style='color:#fb923c'>ПЕРЕМЫЧКА</span> " : ""}${TYPE_LABELS[b.type]} · ` +
-          `<span style="font-family:var(--mono);color:#94a6bd">X=${b.x0} Y=${b.y0} мм</span>`;
+        updateHudForBrick(b);
         refresh3DColorsOnly();
       }
     } else if (state.hoveredBrickIdx !== -1) {
@@ -1586,10 +1970,12 @@
   function on3DClick(ev) {
     if (pointerDownPos) {
       const dist = Math.hypot(ev.clientX - pointerDownPos.x, ev.clientY - pointerDownPos.y);
-      if (dist > 5) return; // Ignore orbit/pan drag release!
+      if (dist > 5) return;
     }
-    if (state.hoveredBrickIdx >= 0) {
-      const b = BRICKS[state.hoveredBrickIdx];
+    const b = raycastBrickAt(ev.clientX, ev.clientY);
+    if (b) {
+      state.hoveredBrickIdx = b.idx;
+      updateHudForBrick(b);
       toggleWallHighlight(b.wall);
     }
   }
@@ -1608,6 +1994,7 @@
   function animate3D() {
     if (!webglOK) return;
     requestAnimationFrame(animate3D);
+    if (!workspaceActive) return;
     controls.update();
     renderer.render(scene, camera);
   }
@@ -1621,7 +2008,7 @@
   function resize2D() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = wrap2d.clientWidth || 500;
-    const h = wrap2d.clientHeight || 360;
+    const h = wrap2d.clientHeight || 365;
     cv2d.width = Math.floor(w * dpr);
     cv2d.height = Math.floor(h * dpr);
     ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1629,21 +2016,16 @@
 
   function fit2D() {
     const w = wrap2d.clientWidth || 500;
-    const h = wrap2d.clientHeight || 360;
-    // Rotate plan horizontally on canvas: building Y (0..526 mm) -> canvas X, building X (0..194.5 mm) -> canvas Y.
-    // Reserve fixed screen-pixel margins so "← СЕВЕР" and "ЮГ (вход) →" never clip at any viewport width.
-    const padL = 58, padR = 78, padT = 56, padB = 28;
-    const yMin = 0, yMax = 526;
-    const xMin = 0, xMax = 194.5;
-    const scale = Math.max(0.25, Math.min((w - padL - padR) / (yMax - yMin), (h - padT - padB) / (xMax - xMin)));
+    const h = wrap2d.clientHeight || 365;
+    const padL = 56, padR = 76, padT = 54, padB = 28;
+    const scale = Math.max(0.18, Math.min((w - padL - padR) / MODEL_L, (h - padT - padB) / MODEL_W));
     cam2d.zoom = scale;
-    cam2d.panX = padL + ((w - padL - padR) - (yMax - yMin) * scale) * 0.5 - yMin * scale;
-    cam2d.panY = padT + ((h - padT - padB) - (xMax - xMin) * scale) * 0.5 - xMin * scale;
+    cam2d.panX = padL + ((w - padL - padR) - MODEL_L * scale) * 0.5;
+    cam2d.panY = padT + ((h - padT - padB) - MODEL_W * scale) * 0.5;
     render2D();
   }
 
   function modelToCanvas(mx, my) {
-    // mx = West->East (0..195) -> canvas Y; my = North->South (0..526) -> canvas X
     return [my * cam2d.zoom + cam2d.panX, mx * cam2d.zoom + cam2d.panY];
   }
 
@@ -1653,20 +2035,20 @@
 
   function render2D() {
     const w = wrap2d.clientWidth || 500;
-    const h = wrap2d.clientHeight || 360;
+    const h = wrap2d.clientHeight || 365;
     ctx2d.clearRect(0, 0, w, h);
 
-    // Subtle 17mm brick module grid
-    ctx2d.strokeStyle = "rgba(56, 75, 102, 0.25)";
+    // Subtle 33.2 mm (2 full bricks = 2 m real) grid
+    ctx2d.strokeStyle = "rgba(56, 75, 102, 0.24)";
     ctx2d.lineWidth = 1;
-    const step = 17.0;
-    for (let gy = 0; gy <= 544; gy += step) {
+    const step = 33.2;
+    for (let gy = 0; gy <= MODEL_L + 34; gy += step) {
       const [px] = modelToCanvas(0, gy);
       if (px >= -20 && px <= w + 20) {
         ctx2d.beginPath(); ctx2d.moveTo(px, 0); ctx2d.lineTo(px, h); ctx2d.stroke();
       }
     }
-    for (let gx = 0; gx <= 204; gx += step) {
+    for (let gx = 0; gx <= MODEL_W + 34; gx += step) {
       const [, py] = modelToCanvas(gx, 0);
       if (py >= -20 && py <= h + 20) {
         ctx2d.beginPath(); ctx2d.moveTo(0, py); ctx2d.lineTo(w, py); ctx2d.stroke();
@@ -1675,7 +2057,7 @@
 
     const C = state.course;
 
-    // 1. Ghost of previous course (c - 1) to visualize corner & lintel overlap!
+    // 1. Ghost of previous course (c - 1)
     if (state.ghostPrev2D && C > 1) {
       for (let i = 0; i < BRICKS.length; i++) {
         const b = BRICKS[i];
@@ -1683,15 +2065,19 @@
         const [x0, y0] = modelToCanvas(b.x0, b.y0);
         const rw = b.dy * cam2d.zoom;
         const rh = b.dx * cam2d.zoom;
-        ctx2d.fillStyle = "rgba(148, 163, 184, 0.14)";
-        ctx2d.strokeStyle = "rgba(148, 163, 184, 0.30)";
-        ctx2d.lineWidth = 0.8;
+        ctx2d.fillStyle = (C === NUM_FOUND + 1 && b.part === "collar")
+          ? "rgba(148, 180, 216, 0.28)"
+          : "rgba(148, 163, 184, 0.14)";
+        ctx2d.strokeStyle = (C === NUM_FOUND + 1 && b.part === "collar")
+          ? "rgba(148, 180, 216, 0.55)"
+          : "rgba(148, 163, 184, 0.28)";
+        ctx2d.lineWidth = 0.7;
         ctx2d.fillRect(x0, y0, rw, rh);
         ctx2d.strokeRect(x0, y0, rw, rh);
       }
     }
 
-    // 2. Openings on current course (cyan = window, green = door)
+    // 2. Openings on current course (25.5 mm wide!)
     const opens = DATA.openings[String(C)] || [];
     for (let i = 0; i < opens.length; i++) {
       const [pidx, wid, isDoor, ox0, oy0, odx, ody] = opens[i];
@@ -1700,10 +2086,10 @@
       const rw = ody * cam2d.zoom;
       const rh = odx * cam2d.zoom;
       ctx2d.save();
-      ctx2d.fillStyle = isDoor ? "rgba(52, 211, 153, 0.16)" : "rgba(56, 189, 248, 0.15)";
+      ctx2d.fillStyle = isDoor ? "rgba(52, 211, 153, 0.26)" : "rgba(56, 189, 248, 0.24)";
       ctx2d.strokeStyle = isDoor ? "#34d399" : "#38bdf8";
       ctx2d.setLineDash([3, 2]);
-      ctx2d.lineWidth = 1.2;
+      ctx2d.lineWidth = 1.1;
       ctx2d.fillRect(px, py, rw, rh);
       ctx2d.strokeRect(px, py, rw, rh);
       ctx2d.restore();
@@ -1720,22 +2106,23 @@
 
       let fill = "#dcc39b";
       if (b.lintel) fill = "#f97316";
+      else if (b.part === "collar") fill = "#94b4d8";
       else if (b.type === "H") fill = "#38bdf8";
       else if (b.type === "T") fill = "#f472b6";
-      else if (b.partIdx === 1) fill = "#93c5fd";
+      else if (b.part === "interior") fill = "#93c5fd";
 
       ctx2d.save();
-      if (dim) ctx2d.globalAlpha = 0.22;
+      if (dim) ctx2d.globalAlpha = 0.20;
       ctx2d.fillStyle = fill;
       ctx2d.fillRect(px, py, rw, rh);
-      ctx2d.strokeStyle = (state.selectedWall === b.wall) ? "#ffffff" : "#111827";
-      ctx2d.lineWidth = (state.selectedWall === b.wall) ? 1.5 : 0.9;
+      const minSide = Math.min(rw, rh);
+      ctx2d.strokeStyle = (state.selectedWall === b.wall) ? "#ffffff" : "#0b1017";
+      ctx2d.lineWidth = (state.selectedWall === b.wall) ? 1.5 : (minSide < 4.5 ? 0.45 : 0.75);
       ctx2d.strokeRect(px, py, rw, rh);
 
-      // Draw crisp brick type symbol inside when zoomed enough
-      if (Math.max(rw, rh) >= 13 && Math.min(rw, rh) >= 7) {
+      if (Math.max(rw, rh) >= 13 && minSide >= 6.5) {
         ctx2d.fillStyle = "#0c1118";
-        ctx2d.font = `bold ${Math.min(11, Math.floor(Math.min(rw, rh) * 0.78))}px ${getComputedStyle(document.body).getPropertyValue("--mono")}`;
+        ctx2d.font = `bold ${Math.min(10, Math.floor(minSide * 0.75))}px ${getComputedStyle(document.body).getPropertyValue("--mono")}`;
         ctx2d.textAlign = "center";
         ctx2d.textBaseline = "middle";
         const sym = b.lintel ? "П" : (b.type === "F" ? "Ц" : (b.type === "H" ? "½" : "¾"));
@@ -1744,23 +2131,45 @@
       ctx2d.restore();
     }
 
-    // 4. Outer millimeter dimension annotations & compass markers (synced to active seam mode!)
-    const dm2d = (state.seamMode === "mortar") ? DATA.meta.model_mm_mortar : DATA.meta.model_mm_pva;
+    // 4. Twin Ø1.0 mm Copper Wire overlay on belt courses (2, 8, 10, 16) and under lintel/post-belt courses (3, 9, 11, 17)!
+    if (state.showWires && (WIRE_BELTS.has(C) || WIRE_BELTS.has(C - 1))) {
+      const targetBelt = WIRE_BELTS.has(C) ? C : (C - 1);
+      const isTopOverlay = WIRE_BELTS.has(C);
+      ctx2d.save();
+      ctx2d.strokeStyle = isTopOverlay ? "#ff8c42" : "rgba(251, 146, 60, 0.78)";
+      ctx2d.lineWidth = Math.max(1.1, 1.05 * cam2d.zoom);
+      if (!isTopOverlay) ctx2d.setLineDash([4, 2]);
+      for (let i = 0; i < WIRES.length; i++) {
+        const wr = WIRES[i];
+        if (wr.beltC !== targetBelt || !isPartEnabled(wr.partIdx)) continue;
+        if (state.selectedWall && wr.wall !== state.selectedWall) continue;
+        const [x0, y0] = modelToCanvas(wr.x0, wr.y0);
+        const [x1, y1] = modelToCanvas(wr.x1, wr.y1);
+        ctx2d.beginPath();
+        ctx2d.moveTo(x0, y0);
+        ctx2d.lineTo(x1, y1);
+        ctx2d.stroke();
+      }
+      ctx2d.restore();
+    }
+
+    // 5. Outer millimeter dimension annotations & compass markers
+    const dm2d = getActiveMetrics();
     ctx2d.fillStyle = "rgba(148, 163, 184, 0.88)";
     ctx2d.font = "600 10.5px Segoe UI, sans-serif";
-    const [nx, ny] = modelToCanvas(-14, 263);
+    const [nx, ny] = modelToCanvas(-22, CENTER_Y_PLAN);
     ctx2d.textAlign = "center";
     ctx2d.fillText(`↑ ЗАПАД (главный фасад, ${dm2d.length_A} мм)`, nx, Math.max(36, ny - 4));
 
-    const [ex, ey] = modelToCanvas(208, 263);
-    ctx2d.fillText(`↓ ВОСТОК (двор + ризалит, макс. ширина ${dm2d.width_max} мм)`, ex, Math.min(h - 8, ey + 8));
+    const [ex, ey] = modelToCanvas(MODEL_W + 22, CENTER_Y_PLAN);
+    ctx2d.fillText(`↓ ВОСТОК (двор + ризалит, ширина ${dm2d.width_max} мм)`, ex, Math.min(h - 8, ey + 8));
 
-    const [sx, sy] = modelToCanvas(95, 526);
+    const [sx, sy] = modelToCanvas(CENTER_X, MODEL_L);
     ctx2d.textAlign = "left";
     ctx2d.fillStyle = "#34d399";
     ctx2d.fillText("ЮГ (вход) →", sx + 8, sy);
 
-    const [ax, ay] = modelToCanvas(95, 0);
+    const [ax, ay] = modelToCanvas(CENTER_X, 0);
     ctx2d.textAlign = "right";
     ctx2d.fillStyle = "#94a6bd";
     ctx2d.fillText("← СЕВЕР", ax - 8, ay);
@@ -1772,8 +2181,8 @@
     const rect = wrap2d.getBoundingClientRect();
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
-    const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-    const newZ = Math.max(0.4, Math.min(6.0, cam2d.zoom * factor));
+    const factor = e.deltaY < 0 ? 1.20 : 1 / 1.20;
+    const newZ = Math.max(0.22, Math.min(8.0, cam2d.zoom * factor));
     cam2d.panX = mx - (mx - cam2d.panX) * (newZ / cam2d.zoom);
     cam2d.panY = my - (my - cam2d.panY) * (newZ / cam2d.zoom);
     cam2d.zoom = newZ;
@@ -1799,7 +2208,6 @@
       render2D();
       return;
     }
-    // Hit test active course bricks
     const [mx, my] = canvasToModel(cx, cy);
     let hit = null;
     for (let i = 0; i < BRICKS.length; i++) {
@@ -1811,17 +2219,20 @@
     }
     if (hit) {
       const wm = DATA.walls[hit.wall];
-      elPlanTip.textContent = `${hit.wall} (${wm ? wm.label : ""}) · ${hit.lintel ? "ПЕРЕМЫЧКА " : ""}${TYPE_LABELS[hit.type]} · X=${hit.x0}..${(hit.x0+hit.dx).toFixed(1)}, Y=${hit.y0}..${(hit.y0+hit.dy).toFixed(1)} мм`;
+      elPlanTip.textContent = `${hit.wall} (${wm ? wm.label : ""}) · ${hit.lintel ? "ПЕРЕМЫЧКА НА МЕДИ · " : ""}${brickTypeLabel(hit)} · X=${hit.x0}..${(hit.x0+hit.dx).toFixed(1)}, Y=${hit.y0}..${(hit.y0+hit.dy).toFixed(1)} мм`;
+    } else if (WIRE_BELTS.has(state.course) && state.showWires) {
+      elPlanTip.textContent = "🟠 Оранжевые двойные линии — армопояс из двух медных проволок Ø1 мм поверх этого ряда!";
     } else {
       elPlanTip.textContent = "Колёсико — зум · Перетаскивание — сдвиг · Наведите на кирпич или выберите стену ниже";
     }
   });
 
   wrap2d.addEventListener("pointerup", () => { cam2d.dragging = false; });
+  wrap2d.addEventListener("pointercancel", () => { cam2d.dragging = false; });
 
   document.getElementById("btn-2d-zin").addEventListener("click", () => {
     const w = wrap2d.clientWidth, h = wrap2d.clientHeight;
-    const nz = Math.min(6.0, cam2d.zoom * 1.25);
+    const nz = Math.min(8.0, cam2d.zoom * 1.28);
     cam2d.panX = w/2 - (w/2 - cam2d.panX) * (nz / cam2d.zoom);
     cam2d.panY = h/2 - (h/2 - cam2d.panY) * (nz / cam2d.zoom);
     cam2d.zoom = nz;
@@ -1829,7 +2240,7 @@
   });
   document.getElementById("btn-2d-zout").addEventListener("click", () => {
     const w = wrap2d.clientWidth, h = wrap2d.clientHeight;
-    const nz = Math.max(0.4, cam2d.zoom / 1.25);
+    const nz = Math.max(0.22, cam2d.zoom / 1.28);
     cam2d.panX = w/2 - (w/2 - cam2d.panX) * (nz / cam2d.zoom);
     cam2d.panY = h/2 - (h/2 - cam2d.panY) * (nz / cam2d.zoom);
     cam2d.zoom = nz;
@@ -1842,6 +2253,7 @@
     if (!wid) return false;
     const wm = DATA.walls[wid];
     if (!wm || !isPartEnabled(wm.part)) return false;
+    if (wm.part === 1 && state.course > NUM_FOUND) return false;
     return true;
   }
 
@@ -1873,12 +2285,7 @@
   });
 
   function buildWallSequencesForCourse(c) {
-    // Group active course bricks + openings per wall, sorted along wall axis!
-    const wallIds = Object.keys(DATA.walls).filter(wid => {
-      const wm = DATA.walls[wid];
-      if (!isPartEnabled(wm.part)) return false;
-      return true;
-    });
+    const wallIds = Object.keys(DATA.walls).filter(wid => isPartEnabled(DATA.walls[wid].part));
 
     const opensByWall = {};
     for (const o of (DATA.openings[String(c)] || [])) {
@@ -1886,7 +2293,7 @@
       if (!isPartEnabled(pidx)) continue;
       if (!opensByWall[wid]) opensByWall[wid] = [];
       const pos = DATA.walls[wid].dir === "H" ? ox0 : oy0;
-      opensByWall[wid].push({ pos, kind: isDoor ? "D" : "W", label: isDoor ? "ДВЕРЬ" : "ОКНО" });
+      opensByWall[wid].push({ pos, kind: isDoor ? "D" : "W", label: isDoor ? "ДВЕРЬ 25.5" : "ОКНО 25.5" });
     }
 
     const result = [];
@@ -1897,11 +2304,11 @@
       const items = wBricks.map(b => ({
         pos: wm.dir === "H" ? b.x0 : b.y0,
         kind: b.lintel ? "L" : b.type,
-        label: b.lintel ? "ПЕРЕМ" : (b.type === "F" ? "Ц" : (b.type === "H" ? "½" : "¾")),
+        label: b.lintel ? (b.type === "F" ? "П·Ц" : (b.type === "H" ? "П·½" : "П·¾")) : (b.type === "F" ? "Ц" : (b.type === "H" ? "½" : "¾")),
       }));
       if (opensByWall[wid]) items.push(...opensByWall[wid]);
       items.sort((a, b) => a.pos - b.pos);
-      result.push({ wid, label: wm.label, count: wBricks.length, items });
+      result.push({ wid, label: wm.label, part: wm.part, count: wBricks.length, items });
     }
     return result;
   }
@@ -1911,7 +2318,7 @@
     elWallList.innerHTML = "";
     for (const s of seqs) {
       const row = document.createElement("div");
-      row.className = "wall-row" + (state.selectedWall === s.wid ? " selected-wall" : "");
+      row.className = "wall-row" + (s.part === 1 ? " collar-row" : "") + (state.selectedWall === s.wid ? " selected-wall" : "");
       row.innerHTML = `
         <div class="wall-row-top">
           <strong>${s.wid} · ${s.label}</strong>
@@ -1925,12 +2332,14 @@
   }
 
   function updateKPIsAndBOM() {
-    // Compute live totals from enabled parts
-    let totF = 0, totH = 0, totT = 0, totPieces = 0;
+    let totF = 0, totH = 0, totT = 0, totPieces = 0, totCollar = 0, totMain = 0, totInt = 0;
     for (let i = 0; i < BRICKS.length; i++) {
       const b = BRICKS[i];
       if (!isPartEnabled(b.partIdx)) continue;
       totPieces++;
+      if (b.part === "collar") totCollar++;
+      else if (b.part === "main") totMain++;
+      else totInt++;
       if (b.type === "F") totF++;
       else if (b.type === "H") totH++;
       else totT++;
@@ -1938,34 +2347,41 @@
     const rawTotal = totF + Math.ceil(totH / 2) + totT;
     const rawReserve = Math.ceil(rawTotal * 1.10);
 
-    const dm = (state.seamMode === "mortar") ? DATA.meta.model_mm_mortar : DATA.meta.model_mm_pva;
+    const cw = DATA.stats.copper_wire;
+    const wireNet = state.showInterior ? (cw.main_net_m + cw.interior_net_m) : cw.main_net_m;
+    const wireBuy = state.showInterior ? cw.all_with_15pct_m : cw.main_with_15pct_m;
+
+    const dm = getActiveMetrics();
     const lenCm = (dm.length_A / 10 + 1e-6).toFixed(1);
     const widCm = (dm.width_max / 10 + 1e-6).toFixed(1);
     const hgtCm = (dm.height / 10 + 1e-6).toFixed(1);
 
     document.getElementById("kpi-scale").textContent = dm.scale;
     document.getElementById("kpi-dims").textContent = `${lenCm} × ${widCm} × ${hgtCm} см`;
+    const el3dTitle = document.getElementById("lbl-3d-title");
+    if (el3dTitle) el3dTitle.textContent = `Интерактивная 3D-модель ${dm.scale} (${lenCm} × ${widCm} × ${hgtCm} см · без крыши и окон)`;
+    document.getElementById("kpi-wire").textContent = `${wireBuy} м`;
     document.getElementById("kpi-bricks").textContent = `${rawTotal.toLocaleString("ru-RU")} шт (+10% = ${rawReserve.toLocaleString("ru-RU")})`;
-    document.getElementById("kpi-progress").textContent = `${doneCourses.size} / 17`;
+    document.getElementById("kpi-progress").textContent = `${doneCourses.size} / ${NUM_COURSES}`;
 
-    const cfgParts = ["Литер А (основное)"];
-    if (state.showInterior) cfgParts.push("Внутр. перегородки");
+    const cfgParts = [`Литер А (${totMain} дет.)`, `Выступ фундамента (${totCollar} дет.)`];
+    if (state.showInterior) cfgParts.push(`Перегородки (${totInt} дет.)`);
     document.getElementById("bom-config-label").textContent = cfgParts.join(" + ");
 
-    // BOM Summary Table
     document.getElementById("bom-summary-body").innerHTML = `
-      <tr><td><strong>Целые кирпичи (Ц)</strong> (включая перемычки)</td><td class="mono">16.0 × 7.5 × 4.0</td><td class="mono">${totF} шт</td><td class="mono">${totF} шт</td></tr>
-      <tr><td><strong>Половинки (½)</strong> (1 целый = 2 половинки)</td><td class="mono">7.5 × 7.5 × 4.0</td><td class="mono">${totH} шт</td><td class="mono">${Math.ceil(totH / 2)} шт</td></tr>
-      <tr><td><strong>Три четверти (¾)</strong> (концы перемычек)</td><td class="mono">11.75 ≈ 12 × 7.5 × 4.0</td><td class="mono">${totT} шт</td><td class="mono">${totT} шт</td></tr>
-      <tr style="background:#172230"><td><strong>ИТОГО ПО ПРОЕКТУ (чистый расход)</strong></td><td class="mono">—</td><td class="mono"><strong>${totPieces} деталей</strong></td><td class="mono"><strong>${rawTotal} шт</strong></td></tr>
-      <tr style="background:rgba(52,211,153,0.08)"><td><strong>РЕКОМЕНДУЕМАЯ ЗАКУПКА (+10% запас)</strong></td><td class="mono">16 × 7.5 × 4</td><td class="mono">—</td><td class="mono" style="color:var(--green)"><strong>${rawReserve} шт</strong></td></tr>
+      <tr><td><strong>Целые кирпичи на ребро (Ц)</strong></td><td class="mono">16.0 × 4.0 × 7.5</td><td class="mono">${totF} шт</td><td class="mono">${totF} шт</td></tr>
+      <tr><td><strong>Половинки на ребро (½)</strong> (1 целый = 2 половинки)</td><td class="mono">7.70 × 4.0 × 7.5</td><td class="mono">${totH} шт</td><td class="mono">${Math.ceil(totH / 2)} шт</td></tr>
+      <tr><td><strong>Три четверти на ребро (¾)</strong></td><td class="mono">11.85 × 4.0 × 7.5</td><td class="mono">${totT} шт</td><td class="mono">${totT} шт</td></tr>
+      <tr style="background:#172230"><td><strong>ИТОГО КИРПИЧЕЙ (чистый расход)</strong></td><td class="mono">100% на ребро</td><td class="mono"><strong>${totPieces} деталей</strong></td><td class="mono"><strong>${rawTotal} шт</strong></td></tr>
+      <tr style="background:rgba(52,211,153,0.08)"><td><strong>ЗАКУПКА КИРПИЧЕЙ (+10% запас)</strong></td><td class="mono">16 × 7.5 × 4 мм</td><td class="mono">—</td><td class="mono" style="color:var(--green)"><strong>${rawReserve} шт</strong></td></tr>
+      <tr style="background:rgba(234,122,61,0.10)"><td><strong>🟠 Медная проволока Ø1.0 мм (4 двойных пояса)</strong></td><td class="mono">Ø1.0 мм (ММ)</td><td class="mono">${wireNet.toFixed(1)} м чист.</td><td class="mono" style="color:var(--copper-bright)"><strong>${wireBuy} м (+15%)</strong></td></tr>
+      <tr><td><strong>Подоконники под окна 3.5×2.5 см</strong> (ПВХ 3 мм)</td><td class="mono">25.5 × 6.0 × 3.0</td><td class="mono">${DATA.stats.windowsills.count} шт</td><td class="mono">Обрезок ПВХ 3 мм</td></tr>
+      <tr><td><strong>Платформа-основание</strong> (ПВХ 10 мм или АКП 4 мм)</td><td class="mono">мин. 1140 × 480</td><td class="mono">1 лист + 2 ребра</td><td class="mono">114 × 48 см</td></tr>
     `;
 
-    // BOM Per-Course Table
-    const pitch = (state.seamMode === "mortar") ? 4.5 : 4.2;
     const tbody = document.getElementById("bom-courses-body");
     tbody.innerHTML = "";
-    for (let c = 1; c <= 17; c++) {
+    for (let c = 1; c <= NUM_COURSES; c++) {
       let cf = 0, ch = 0, ct = 0, cl = 0;
       for (let i = 0; i < BRICKS.length; i++) {
         const b = BRICKS[i];
@@ -1976,13 +2392,26 @@
         if (b.lintel) cl++;
       }
       const note = DATA.courses[c - 1];
-      const topH = ((c - 1) * pitch + 4.0).toFixed(1);
+      const topH = courseTopHeight(c, dm).toFixed(1);
       const isDone = doneCourses.has(c);
+      const isFound = (c <= NUM_FOUND);
+      const hasBelt = WIRE_BELTS.has(c);
+      const isLintel = LINTEL_COURSES.has(c);
       const tr = document.createElement("tr");
       tr.style.cursor = "pointer";
-      if (c === 7 || c === 15) tr.style.background = "rgba(249,115,22,0.07)";
+      if (isLintel) tr.style.background = "rgba(249,115,22,0.08)";
+      else if (hasBelt) tr.style.background = "rgba(234,122,61,0.06)";
+      else if (isFound) tr.style.background = "rgba(148,180,216,0.05)";
+
+      let tagHtml = '<span class="tag-pill vert">На ребро 4 мм</span>';
+      if (isFound && hasBelt) tagHtml = '<span class="tag-pill collar">8.15 мм</span> <span class="tag-pill copper">+ Медь #1</span>';
+      else if (isFound) tagHtml = '<span class="tag-pill collar">Фундамент 8.15 мм</span>';
+      else if (hasBelt) tagHtml = `<span class="tag-pill copper">+ Медь Ø1 мм</span>`;
+      else if (isLintel) tagHtml = '<span class="tag-pill copper">Перемычки на меди</span>';
+
       tr.innerHTML = `
         <td class="mono"><strong>Ряд ${c}</strong></td>
+        <td>${tagHtml}</td>
         <td>${note.stage}</td>
         <td class="mono">${topH} мм</td>
         <td class="mono">${cf}</td>
@@ -1993,30 +2422,46 @@
         <td>${isDone ? '<span class="badge best">✓ Собран</span>' : '<span style="color:var(--text-dim)">Ожидает</span>'}</td>
       `;
       tr.addEventListener("click", () => {
-        setCourse(c);
         document.querySelector('#main-tabs button[data-tab="workspace"]').click();
+        setCourse(c);
       });
       tbody.appendChild(tr);
     }
   }
 
   function setCourse(c) {
-    c = Math.max(1, Math.min(17, Number(c)));
+    c = Math.max(1, Math.min(NUM_COURSES, Number(c)));
     state.course = c;
     elSlider.value = c;
     validateSelectedWall();
 
     const note = DATA.courses[c - 1];
-    elCourseNum.textContent = `Ряд ${c} / 17`;
+    const isFound = (c <= NUM_FOUND);
+    const hasBelt = WIRE_BELTS.has(c);
+    const isLintel = LINTEL_COURSES.has(c);
+
+    elCourseNum.textContent = `Ряд ${c} / ${NUM_COURSES}`;
+    if (hasBelt) {
+      elCourseTag.textContent = isFound ? "ФУНД. 8.15 + МЕДЬ Ø1" : "🟠 + МЕДЬ Ø1 мм";
+      elCourseTag.className = "tag-pill copper";
+    } else if (isFound) {
+      elCourseTag.textContent = "ФУНДАМЕНТ 8.15 мм";
+      elCourseTag.className = "tag-pill collar";
+    } else if (isLintel) {
+      elCourseTag.textContent = "ПЕРЕМЫЧКИ НА МЕДИ";
+      elCourseTag.className = "tag-pill copper";
+    } else {
+      elCourseTag.textContent = "НА РЕБРО 4×7.5 мм";
+      elCourseTag.className = "tag-pill vert";
+    }
     elCourseStage.textContent = note.stage;
-    elPlanTitle.textContent = `2D-схема кладки: Ряд ${c}` + ((c === 7 || c === 15) ? " (ПЕРЕМЫЧКИ!)" : "");
+    elPlanTitle.textContent = `2D-схема: Ряд ${c}` + (hasBelt ? " (+ МЕДЬ Ø1 мм!)" : (isLintel ? " (ПЕРЕМЫЧКИ)" : (isFound ? " (Фундамент +4.15 мм)" : "")));
     elCourseTitle.textContent = note.title;
     elCourseDesc.textContent = note.desc;
 
     document.getElementById("btn-prev").disabled = (c === 1);
-    document.getElementById("btn-next").disabled = (c === 17);
+    document.getElementById("btn-next").disabled = (c === NUM_COURSES);
 
-    // Update done button & tick states
     const isDone = doneCourses.has(c);
     elBtnMarkDone.textContent = isDone ? "✓ Ряд собран" : "☐ Отметить ряд собранным";
     elBtnMarkDone.className = isDone ? "btn done-btn" : "btn";
@@ -2027,7 +2472,6 @@
       el.classList.toggle("done-tick", doneCourses.has(tc) && tc !== c);
     });
 
-    // Update current course piece counts
     let cf = 0, ch = 0, ct = 0, cl = 0;
     for (let i = 0; i < BRICKS.length; i++) {
       const b = BRICKS[i];
@@ -2053,6 +2497,10 @@
   document.getElementById("btn-prev").addEventListener("click", () => setCourse(state.course - 1));
   document.getElementById("btn-next").addEventListener("click", () => setCourse(state.course + 1));
 
+  document.getElementById("btn-cam-window").addEventListener("click", () => {
+    setCameraPreset("window");
+  });
+
   elBtnMarkDone.addEventListener("click", () => {
     if (doneCourses.has(state.course)) doneCourses.delete(state.course);
     else doneCourses.add(state.course);
@@ -2072,11 +2520,27 @@
     if (state.playing) { stopPlay(); return; }
     state.playing = true;
     elBtnPlay.textContent = "⏸ Пауза";
-    if (state.course >= 17) setCourse(1);
+    if (state.course >= NUM_COURSES) setCourse(1);
     state.playTimer = setInterval(() => {
-      if (state.course >= 17) { stopPlay(); return; }
+      if (state.course >= NUM_COURSES) { stopPlay(); return; }
       setCourse(state.course + 1);
-    }, 850);
+    }, 800);
+  });
+
+  document.getElementById("chk-wires").addEventListener("change", (e) => {
+    state.showWires = e.target.checked;
+    update3DScene();
+    render2D();
+  });
+
+  document.getElementById("chk-sills").addEventListener("change", (e) => {
+    state.showSills = e.target.checked;
+    update3DScene();
+  });
+
+  document.getElementById("chk-frames").addEventListener("change", (e) => {
+    state.showFrames = e.target.checked;
+    update3DScene();
   });
 
   document.getElementById("chk-interior").addEventListener("change", (e) => {
@@ -2136,7 +2600,7 @@
   init3D();
   resize2D();
   updateKPIsAndBOM();
-  setCourse(17); // Start on completed 17th course so user immediately sees full 3D school shell, ready to step from 1..17!
+  setCourse(NUM_COURSES);
   fit2D();
 })();
 </script>
